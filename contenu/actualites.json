@@ -1,0 +1,25 @@
+{
+  "actualites": [
+    {
+      "titre": "Bienvenue sur le nouveau site",
+      "date": "2026-12-03",
+      "texte": "Adhérents, agenda des animations, photos : tout est maintenant au même endroit.",
+      "photo": "",
+      "publie": true
+    },
+    {
+      "titre": "L'Escale du Père Noël se prépare",
+      "date": "2026-11-28",
+      "texte": "Le programme arrive bientôt. [Texte d'exemple, à remplacer par le bureau.]",
+      "photo": "",
+      "publie": true
+    },
+    {
+      "titre": "Adhérents : envoyez vos photos",
+      "date": "2026-11-20",
+      "texte": "Pour la galerie, envoyez au bureau vos plus belles photos des animations de l'année.",
+      "photo": "",
+      "publie": true
+    }
+  ]
+}

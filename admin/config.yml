@@ -1,0 +1,146 @@
+# Espace bureau de l'UCAA (Decap CMS)
+# Le bureau se connecte sur https://<adresse-du-site>/admin/ avec son e-mail (via DecapBridge, gratuit jusqu'à 10 personnes).
+#
+# À FAIRE AU LANCEMENT : remplacer le bloc "backend" ci-dessous par celui que génère
+# le tableau de bord DecapBridge (bouton « Create site »), sans toucher au reste du fichier.
+backend:
+  name: git-gateway
+  repo: ORGANISATION-GITHUB/site-ucaa   # à remplacer
+  branch: main
+  identity_url: https://auth.decapbridge.com/sites/A-REMPLACER
+  gateway_url: https://gateway.decapbridge.com
+
+locale: fr
+site_url: /
+display_url: /
+logo_url: logo.svg
+
+# Les photos envoyées par le bureau sont rangées ici
+media_folder: images/uploads
+public_folder: /images/uploads
+
+collections:
+  - name: contenus
+    label: Contenus du site
+    editor:
+      preview: false
+    files:
+
+      - name: adherents
+        label: Adhérents
+        file: contenu/adherents.json
+        fields:
+          - name: adherents
+            label: Fiches adhérents
+            label_singular: fiche
+            widget: list
+            collapsed: true
+            summary: "{{fields.nom}} · {{fields.categorie}} · {{fields.quartier}}"
+            fields:
+              - {name: nom, label: "Nom de l'établissement", widget: string}
+              - name: categorie
+                label: Métier
+                widget: select
+                options: ["Restaurants & bars", "Boutiques", "Poissonnerie & marée", "Boulangerie & épicerie", "Nautisme & artisans"]
+              - name: quartier
+                label: Lieu
+                widget: select
+                options: ["Port du Crouesty", "Port-Navalo", "Arzon bourg", "Côté plages", "Tumiac"]
+                hint: "La version survol 3D n'a pas d'escale « Côté plages » : ces fiches y sont rangées au Port du Crouesty."
+              - {name: logo, label: "Logo", widget: image, required: false, choose_url: false}
+              - {name: adresse, label: Adresse, widget: string, required: false}
+              - {name: telephone, label: Téléphone, widget: string, required: false}
+              - {name: email, label: E-mail, widget: string, required: false}
+              - {name: horaires, label: Horaires, widget: string, required: false}
+              - {name: site, label: "Site internet", widget: string, required: false, hint: "Commence par https://"}
+              - {name: facebook, label: "Page Facebook", widget: string, required: false}
+              - {name: instagram, label: "Compte Instagram", widget: string, required: false}
+              - {name: description, label: "Présentation", widget: text, required: false}
+              - {name: publie, label: "Afficher sur le site", widget: boolean, default: true}
+
+      - name: evenements
+        label: Événements
+        file: contenu/evenements.json
+        fields:
+          - name: evenements
+            label: Agenda
+            label_singular: événement
+            widget: list
+            collapsed: true
+            summary: "{{fields.titre}} · {{fields.quand}}"
+            hint: "L'ordre de la liste est l'ordre de l'agenda : faites glisser pour réordonner."
+            fields:
+              - {name: titre, label: "Nom de l'événement", widget: string}
+              - {name: quand, label: "Quand ? (affiché sur le ticket)", widget: string, hint: "Ex. : Samedi 19 décembre"}
+              - {name: rubrique, label: "Rubrique de l'agenda", widget: string, hint: "Ex. : Décembre, En saison, 2027…", required: false}
+              - {name: lieu, label: Lieu, widget: string, required: false}
+              - {name: horaires, label: Horaires, widget: string, required: false}
+              - {name: description, label: "Courte description", widget: text, required: false}
+              - {name: affiche, label: "Affiche", widget: image, required: false, choose_url: false}
+              - name: dessin
+                label: "Dessin du ticket"
+                widget: select
+                default: star
+                options:
+                  - {label: Étoile, value: star}
+                  - {label: Poisson, value: fishsq}
+                  - {label: Huître, value: oyster}
+                  - {label: Marinière, value: mariniere}
+                  - {label: Baguette, value: bread}
+                  - {label: Voilier, value: sail}
+                  - {label: Lanterne, value: lantern}
+                  - {label: Coureur, value: runner}
+              - {name: note, label: "Petite note manuscrite", widget: string, required: false, hint: "Ex. : date à confirmer"}
+              - {name: a_la_une, label: "Prochain événement (encart de l'accueil)", widget: boolean, default: false}
+              - {name: publie, label: "Afficher sur le site", widget: boolean, default: true}
+
+      - name: actualites
+        label: Actualités
+        file: contenu/actualites.json
+        fields:
+          - name: actualites
+            label: Actualités
+            label_singular: actualité
+            widget: list
+            collapsed: true
+            summary: "{{fields.date}} · {{fields.titre}}"
+            hint: "Les 3 plus récentes s'affichent sur l'accueil."
+            fields:
+              - {name: titre, label: Titre, widget: string}
+              - {name: date, label: Date, widget: datetime, time_format: false, date_format: "DD/MM/YYYY", format: "YYYY-MM-DD"}
+              - {name: texte, label: Texte, widget: text}
+              - {name: photo, label: Photo, widget: image, required: false, choose_url: false}
+              - {name: publie, label: "Afficher sur le site", widget: boolean, default: true}
+
+      - name: albums
+        label: Galerie photos
+        file: contenu/albums.json
+        fields:
+          - name: albums
+            label: Albums
+            label_singular: album
+            widget: list
+            collapsed: true
+            summary: "{{fields.annee}} · {{fields.titre}}"
+            fields:
+              - {name: titre, label: "Nom de l'album", widget: string}
+              - {name: annee, label: Année, widget: string}
+              - {name: couverture, label: "Photo de couverture", widget: image, required: false, choose_url: false, hint: "Sinon, la première photo de l'album sert de couverture."}
+              - name: photos
+                label: Photos
+                label_singular: photo
+                widget: list
+                field: {name: photo, label: Photo, widget: image, choose_url: false}
+              - {name: publie, label: "Afficher sur le site", widget: boolean, default: true}
+
+      - name: site
+        label: Coordonnées, adhésion et photos de fond
+        file: contenu/site.json
+        fields:
+          - {name: telephone, label: "Téléphone de l'UCAA", widget: string}
+          - {name: email, label: "E-mail de l'UCAA (reçoit les messages du formulaire)", widget: string}
+          - {name: cotisation, label: "Texte sur la cotisation (montant, chèque)", widget: text}
+          - {name: helloasso, label: "Lien HelloAsso de la cotisation (facultatif)", widget: string, required: false, hint: "Collez l'adresse de votre campagne d'adhésion HelloAsso. Vide = pas de bouton de paiement en ligne."}
+          - {name: photo_accueil, label: "Photo de l'accueil (le port)", widget: image, required: false, choose_url: false}
+          - {name: photo_adherer, label: "Photo du bandeau « Rejoignez l'union »", widget: image, required: false, choose_url: false}
+          - {name: photo_qui, label: "Photo de « Qui sommes-nous ? »", widget: image, required: false, choose_url: false}

@@ -1,0 +1,121 @@
+{
+  "evenements": [
+    {
+      "titre": "Lundi Matin du Crouesty",
+      "quand": "Les lundis",
+      "rubrique": "En saison",
+      "lieu": "Port du Crouesty",
+      "horaires": "Le matin",
+      "description": "Le marché du lundi sur les quais.",
+      "dessin": "fishsq",
+      "affiche": "",
+      "note": "saison à confirmer",
+      "a_la_une": false,
+      "publie": true
+    },
+    {
+      "titre": "Vendredis des Artisans",
+      "quand": "Les vendredis",
+      "rubrique": "En saison",
+      "lieu": "À confirmer",
+      "horaires": "À confirmer",
+      "description": "Les artisans exposent leur travail.",
+      "dessin": "mariniere",
+      "affiche": "",
+      "note": "saison à confirmer",
+      "a_la_une": false,
+      "publie": true
+    },
+    {
+      "titre": "Marinières Gourmandes",
+      "quand": "À venir",
+      "rubrique": "Dates à venir",
+      "lieu": "À confirmer",
+      "horaires": "À confirmer",
+      "description": "Description à fournir par le bureau.",
+      "dessin": "oyster",
+      "affiche": "",
+      "note": "date à confirmer",
+      "a_la_une": false,
+      "publie": true
+    },
+    {
+      "titre": "Jours Fous",
+      "quand": "À venir",
+      "rubrique": "Dates à venir",
+      "lieu": "Chez les adhérents",
+      "horaires": "Heures d'ouverture",
+      "description": "Les bonnes affaires dans les commerces.",
+      "dessin": "star",
+      "affiche": "",
+      "note": "date à confirmer",
+      "a_la_une": false,
+      "publie": true
+    },
+    {
+      "titre": "Mille Sabords",
+      "quand": "À venir",
+      "rubrique": "Dates à venir",
+      "lieu": "À confirmer",
+      "horaires": "À confirmer",
+      "description": "Description à fournir par le bureau.",
+      "dessin": "sail",
+      "affiche": "",
+      "note": "date à confirmer",
+      "a_la_une": false,
+      "publie": true
+    },
+    {
+      "titre": "Nocturne",
+      "quand": "À venir",
+      "rubrique": "Dates à venir",
+      "lieu": "À confirmer",
+      "horaires": "En soirée",
+      "description": "Les boutiques ouvertes tard.",
+      "dessin": "lantern",
+      "affiche": "",
+      "note": "date à confirmer",
+      "a_la_une": false,
+      "publie": true
+    },
+    {
+      "titre": "Brocantes",
+      "quand": "Plusieurs dates",
+      "rubrique": "Dates à venir",
+      "lieu": "À confirmer",
+      "horaires": "À confirmer",
+      "description": "Chiner sur le port.",
+      "dessin": "bread",
+      "affiche": "",
+      "note": "dates à confirmer",
+      "a_la_une": false,
+      "publie": true
+    },
+    {
+      "titre": "Escale du Père Noël",
+      "quand": "Décembre",
+      "rubrique": "Décembre",
+      "lieu": "À confirmer",
+      "horaires": "À confirmer",
+      "description": "Le Père Noël débarque à Arzon.",
+      "dessin": "star",
+      "affiche": "",
+      "note": "jour à confirmer",
+      "a_la_une": true,
+      "publie": true
+    },
+    {
+      "titre": "Foulées Arzonnaises",
+      "quand": "2027",
+      "rubrique": "2027",
+      "lieu": "Arzon",
+      "horaires": "À confirmer",
+      "description": "La course organisée par l'UCAA. Inscriptions sur Klikego.",
+      "dessin": "runner",
+      "affiche": "",
+      "note": "date à confirmer",
+      "a_la_une": false,
+      "publie": true
+    }
+  ]
+}

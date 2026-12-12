@@ -1,0 +1,67 @@
+{
+  "albums": [
+    {
+      "titre": "Jours Fous",
+      "annee": "2025",
+      "couverture": "",
+      "photos": [],
+      "publie": true
+    },
+    {
+      "titre": "Nocturne",
+      "annee": "2025",
+      "couverture": "",
+      "photos": [],
+      "publie": true
+    },
+    {
+      "titre": "Lundi Matin du Crouesty",
+      "annee": "2025",
+      "couverture": "",
+      "photos": [],
+      "publie": true
+    },
+    {
+      "titre": "Escale du Père Noël",
+      "annee": "2024",
+      "couverture": "",
+      "photos": [],
+      "publie": true
+    },
+    {
+      "titre": "Foulées Arzonnaises",
+      "annee": "2024",
+      "couverture": "",
+      "photos": [],
+      "publie": true
+    },
+    {
+      "titre": "Brocante",
+      "annee": "2024",
+      "couverture": "",
+      "photos": [],
+      "publie": true
+    },
+    {
+      "titre": "Mille Sabords",
+      "annee": "2023",
+      "couverture": "",
+      "photos": [],
+      "publie": true
+    },
+    {
+      "titre": "Vendredis des Artisans",
+      "annee": "2023",
+      "couverture": "",
+      "photos": [],
+      "publie": true
+    },
+    {
+      "titre": "Marinières Gourmandes",
+      "annee": "2023",
+      "couverture": "",
+      "photos": [],
+      "publie": true
+    }
+  ]
+}
