@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Espace bureau · UCAA</title>
+<meta name="claude:search" content="Espace d'administration de démonstration d'un site d'association de commerçants : le bureau ajoute, modifie et supprime fiches adhérents, événements, actualités, albums photos et coordonnées, puis voit le résultat sur le site. Interface sobre bleu marine et rouge, formulaires simples.">
+<link rel="stylesheet" href="fonts/outfit.css">
+<style>
+/* VOICE outil de travail simple pour des bénévoles : gros boutons, mots de tous les jours
+   IDEA le classeur du bureau : un onglet par rubrique, une fiche par ligne
+   PICTURE la liste des fiches avec vignette, et le formulaire en une colonne
+   COLOUR marine #27316b, rouge #d9384b, gris #f1f2f7 ; TYPE Outfit
+   LAYOUT barre latérale des rubriques, contenu à droite ; empilé sur mobile */
+:root{--navy:#27316b;--red:#d9384b;--grey:#f1f2f7;--line:#dfe1ea;--muted:#50587f;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;font:17px/1.5 Outfit,system-ui,sans-serif;color:var(--navy);background:var(--grey)}
+h1,h2,h3,p{margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+[hidden]{display:none!important}
+.top{background:var(--navy);color:#fff;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 20px;padding:12px 4%}
+.top b{font-size:20px}.top small{opacity:.8;margin-left:8px}
+.top nav{display:flex;flex-wrap:wrap;gap:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 20px;border-radius:999px;font-weight:600;text-decoration:none;border:2px solid transparent;background:none}
+.b-red{background:var(--red);color:#fff}
+.b-navy{background:var(--navy);color:#fff}
+.b-line{border-color:var(--navy);color:var(--navy);background:#fff}
+.b-wline{border-color:#fff;color:#fff}
+.b-sm{min-height:40px;padding:6px 16px;font-size:15px}
+.demo{background:#fff4d6;color:#6b4b00;padding:10px 4%;font-size:15px}
+.wrap{display:grid;grid-template-columns:240px minmax(0,1fr);gap:28px;padding:28px 4% 60px;align-items:start}
+@media (max-width:800px){.wrap{grid-template-columns:1fr}}
+.side{background:#fff;border-radius:20px;padding:12px;display:flex;flex-direction:column;gap:4px;position:sticky;top:12px}
+@media (max-width:800px){.side{position:static;flex-direction:row;flex-wrap:wrap}}
+.side button{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:48px;padding:8px 14px;border:0;border-radius:12px;background:none;font-weight:600;text-align:left}
+.side button:hover{background:var(--grey)}
+.side button[aria-current=true]{background:var(--navy);color:#fff}
+.side small{font-size:13px;background:var(--grey);color:var(--navy);border-radius:999px;padding:1px 9px}
+.main{display:flex;flex-direction:column;gap:16px}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}
+.head h1{font-size:32px;font-weight:800}
+.hint{color:var(--muted);font-size:15px}
+.row{display:grid;grid-template-columns:60px minmax(0,1fr) auto;gap:14px;align-items:center;background:#fff;border-radius:16px;padding:12px 14px}
+.thumb{width:60px;height:60px;border-radius:12px;background:var(--grey);overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--muted)}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.row h3{font-size:19px;line-height:1.2}
+.row p{font-size:14px;color:var(--muted)}
+.acts{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
+.off{display:inline-block;font-size:12px;font-weight:700;background:var(--grey);color:var(--muted);border-radius:999px;padding:1px 8px;margin-left:6px;vertical-align:middle}
+@media (max-width:620px){.row{grid-template-columns:48px minmax(0,1fr)}.thumb{width:48px;height:48px}.acts{grid-column:1/-1;justify-content:flex-start}}
+form{background:#fff;border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:16px;max-width:760px}
+.f{display:flex;flex-direction:column;gap:6px;font-weight:600}
+.f small{font-weight:400;color:var(--muted);font-size:14px}
+.f input[type=text],.f input[type=date],.f select,.f textarea{font:inherit;font-weight:400;font-size:17px;color:var(--navy);border:1.5px solid #b9bdd0;border-radius:12px;padding:11px 14px;min-height:50px;background:#fff;width:100%}
+.f textarea{min-height:120px;resize:vertical}
+.chk{display:flex;align-items:center;gap:12px;font-weight:600}
+.chk input{width:26px;height:26px;accent-color:var(--navy)}
+.imgs{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.imgs figure{margin:0;position:relative;width:110px;height:82px;border-radius:10px;overflow:hidden;background:var(--grey)}
+.imgs img{width:100%;height:100%;object-fit:cover}
+.imgs figure button{position:absolute;top:4px;right:4px;width:28px;height:28px;border-radius:50%;border:0;background:rgba(39,49,107,.85);color:#fff;font-size:16px;line-height:1}
+.err{color:var(--red);font-weight:600}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--navy);color:#fff;font-weight:600;padding:12px 24px;border-radius:999px;z-index:9;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.empty{background:#fff;border-radius:16px;padding:20px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="top">
+  <p><b>Espace bureau UCAA</b><small>démonstration</small></p>
+  <nav><a class="btn b-wline b-sm" href="index.html">Voir la version institutionnelle</a><a class="btn b-wline b-sm" href="survol/index.html">Voir la version survol 3D</a></nav>
+</div>
+<p class="demo">Démonstration : vos changements restent dans ce navigateur et apparaissent sur les deux versions du site. Sur le vrai site, le bureau se connecte avec son e-mail, et chaque enregistrement met le site à jour pour tous les visiteurs. <button type="button" class="btn b-line b-sm" id="reset" style="margin-left:6px">Remettre les exemples</button></p>
+<div class="wrap">
+  <nav class="side" id="side" aria-label="Rubriques"></nav>
+  <div class="main" id="main"></div>
+</div>
+<script>
+{
+const $ = (s, r=document) => r.querySelector(s);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KEY = 'ucaa-demo:';
+const ZONES = ['Port du Crouesty','Port-Navalo','Arzon bourg','Côté plages','Tumiac'];
+const CATS = ['Restaurants & bars','Boutiques','Poissonnerie & marée','Boulangerie & épicerie','Nautisme & artisans'];
+const ARTS = [['star','Étoile'],['fishsq','Poisson'],['oyster','Huître'],['mariniere','Marinière'],['bread','Baguette'],['sail','Voilier'],['lantern','Lanterne'],['runner','Coureur']];
+/* même découpage que l'espace bureau réel (admin/config.yml) */
+const S = {
+  adherents: {label:'Adhérents', one:'Nouvelle fiche', title:o => o.nom, sub:o => [o.categorie, o.quartier].join(' · '), img:o => o.logo, fields:[
+    {k:'nom', l:"Nom de l'établissement", req:1}, {k:'categorie', l:'Métier', t:'select', opts:CATS}, {k:'quartier', l:'Lieu', t:'select', opts:ZONES},
+    {k:'logo', l:'Logo', t:'image'}, {k:'adresse', l:'Adresse'}, {k:'telephone', l:'Téléphone'}, {k:'email', l:'E-mail'}, {k:'horaires', l:'Horaires'},
+    {k:'site', l:'Site internet', h:'Commence par https://'}, {k:'facebook', l:'Page Facebook'}, {k:'instagram', l:'Compte Instagram'},
+    {k:'description', l:'Présentation', t:'text'}, {k:'publie', l:'Afficher sur le site', t:'bool'}]},
+  evenements: {label:'Événements', one:'Nouvel événement', title:o => o.titre, sub:o => [o.date && new Date(o.date+'T12:00').toLocaleDateString('fr-FR'), o.quand, o.lieu].filter(Boolean).join(' · '), img:o => o.affiche, fields:[
+    {k:'titre', l:"Nom de l'événement", req:1}, {k:'date', l:'Date (facultatif)', t:'date', h:"Avec une date, l'événement est classé dans l'agenda et disparaît une fois passé."},
+    {k:'quand', l:'Quand ? (texte affiché)', h:'Ex. : Samedi 19 décembre, Les lundis…'}, {k:'rubrique', l:"Rubrique de l'agenda (version survol)", h:'Ex. : Décembre, En saison'},
+    {k:'lieu', l:'Lieu'}, {k:'horaires', l:'Horaires'}, {k:'description', l:'Courte description', t:'text'}, {k:'affiche', l:'Affiche', t:'image'},
+    {k:'dessin', l:'Dessin du ticket (version survol)', t:'select', opts:ARTS}, {k:'note', l:'Petite note', h:'Ex. : date à confirmer'},
+    {k:'a_la_une', l:"Prochain événement (encart de l'accueil)", t:'bool'}, {k:'publie', l:'Afficher sur le site', t:'bool'}]},
+  actualites: {label:'Actualités', one:'Nouvelle actualité', title:o => o.titre, sub:o => o.date ? new Date(o.date+'T12:00').toLocaleDateString('fr-FR') : '', img:o => o.photo, fields:[
+    {k:'titre', l:'Titre', req:1}, {k:'date', l:'Date', t:'date'}, {k:'texte', l:'Texte', t:'text'}, {k:'photo', l:'Photo', t:'image'}, {k:'publie', l:'Afficher sur le site', t:'bool'}]},
+  albums: {label:'Galerie photos', one:'Nouvel album', title:o => o.titre, sub:o => `${o.annee || ''} · ${(o.photos||[]).length} photo(s)`, img:o => o.couverture || (o.photos||[])[0], fields:[
+    {k:'titre', l:"Nom de l'album", req:1}, {k:'annee', l:'Année'}, {k:'couverture', l:'Photo de couverture', t:'image', h:"Sinon, la première photo de l'album sert de couverture."},
+    {k:'photos', l:'Photos', t:'images'}, {k:'publie', l:'Afficher sur le site', t:'bool'}]},
+  site: {label:'Coordonnées et photos', single:true, fields:[
+    {k:'bandeau', l:"Bandeau d'information (facultatif)", h:"Ex. : report d'une animation. Vide = pas de bandeau."},
+    {k:'telephone', l:"Téléphone de l'UCAA"}, {k:'email', l:"E-mail de l'UCAA"}, {k:'cotisation', l:'Texte sur la cotisation', t:'text'},
+    {k:'helloasso', l:'Lien HelloAsso de la cotisation (facultatif)', h:'Vide = pas de bouton de paiement en ligne.'},
+    {k:'photo_accueil', l:"Photo de l'accueil", t:'image'}, {k:'photo_adherer', l:"Photo « Rejoignez l'union »", t:'image'}, {k:'photo_qui', l:'Photo de « Qui sommes-nous ? »', t:'image'}]},
+};
+const D = {};
+const listKey = k => k; // chaque fichier contient { <rubrique>: [...] }, sauf site
+async function load(){
+  await Promise.all(Object.keys(S).map(async k => {
+    let v = null; try{ v = JSON.parse(localStorage.getItem(KEY + k)); }catch(e){}
+    if(!v){ try{ v = await (await fetch('contenu/' + k + '.json', {cache:'no-cache'})).json(); }catch(e){ v = {}; } }
+    D[k] = v || {};
+  }));
+}
+function save(k){
+  try{ localStorage.setItem(KEY + k, JSON.stringify(D[k])); return true; }
+  catch(e){ toast('Mémoire pleine : essayez une photo plus petite.'); return false; }
+}
+function toast(m){ const t = document.createElement('div'); t.className = 'toast'; t.setAttribute('role','status'); t.textContent = m; document.body.appendChild(t); setTimeout(() => t.remove(), 2600); }
+const items = k => S[k].single ? null : (D[k][listKey(k)] = D[k][listKey(k)] || []);
+const st = {sec:'adherents', edit:null, draft:null, del:null};
+
+function render(){
+  $('#side').innerHTML = Object.entries(S).map(([k,s]) => `<button type="button" data-sec="${k}" aria-current="${k===st.sec}">${s.label}${s.single ? '' : `<small>${items(k).length}</small>`}</button>`).join('');
+  const s = S[st.sec];
+  if(s.single && st.edit === null){ st.edit = 'site'; st.draft = JSON.parse(JSON.stringify(D.site)); }
+  if(st.edit !== null) return renderForm();
+  const list = items(st.sec);
+  $('#main').innerHTML = `<div class="head"><div><h1>${s.label}</h1><p class="hint">${st.sec === 'evenements' ? "L'ordre de la liste est l'ordre de l'agenda." : 'Touchez « Modifier » pour changer une fiche.'}</p></div><button type="button" class="btn b-red" data-act="new">+ ${s.one}</button></div>` +
+    (list.map((o,i) => `<div class="row"><div class="thumb">${s.img(o) ? `<img src="${esc(s.img(o))}" alt="">` : 'Photo'}</div><div><h3>${esc(s.title(o) || 'Sans titre')}${o.publie === false ? '<span class="off">Masqué</span>' : ''}</h3><p>${esc(s.sub(o))}</p></div><div class="acts">${st.del === i
+      ? `<b style="align-self:center">Supprimer ?</b><button type="button" class="btn b-red b-sm" data-act="del-yes" data-i="${i}">Oui</button><button type="button" class="btn b-line b-sm" data-act="del-no">Non</button>`
+      : `${st.sec === 'evenements' && i > 0 ? `<button type="button" class="btn b-line b-sm" data-act="up" data-i="${i}" aria-label="Monter">↑</button>` : ''}<button type="button" class="btn b-navy b-sm" data-act="edit" data-i="${i}">Modifier</button><button type="button" class="btn b-line b-sm" data-act="del" data-i="${i}">Supprimer</button>`}</div></div>`).join('') || `<p class="empty">Rien pour l'instant. Ajoutez la première fiche.</p>`);
+}
+function field(f, o){
+  const id = 'f-' + f.k, v = o[f.k] ?? '';
+  const h = f.h ? `<small>${esc(f.h)}</small>` : '';
+  if(f.t === 'bool') return `<label class="chk"><input type="checkbox" id="${id}" ${v !== false && v !== '' ? 'checked' : ''}> ${esc(f.l)}</label>`;
+  if(f.t === 'text') return `<label class="f">${esc(f.l)}${h}<textarea id="${id}">${esc(v)}</textarea></label>`;
+  if(f.t === 'select') return `<label class="f">${esc(f.l)}${h}<select id="${id}">${f.opts.map(op => { const [val, lab] = Array.isArray(op) ? op : [op, op]; return `<option value="${esc(val)}" ${val === v ? 'selected' : ''}>${esc(lab)}</option>`; }).join('')}</select></label>`;
+  if(f.t === 'date') return `<label class="f">${esc(f.l)}${h}<input type="date" id="${id}" value="${esc(v)}"></label>`;
+  if(f.t === 'image' || f.t === 'images'){
+    const arr = f.t === 'image' ? (v ? [v] : []) : (v || []).map(x => typeof x === 'string' ? x : x.photo);
+    return `<div class="f">${esc(f.l)}${h}<div class="imgs" id="${id}">${arr.map((p,i) => `<figure><img src="${esc(p)}" alt=""><button type="button" data-rm="${f.k}" data-i="${i}" aria-label="Retirer">×</button></figure>`).join('')}
+      <label class="btn b-line b-sm">${f.t === 'images' ? 'Ajouter des photos' : (arr.length ? 'Changer la photo' : 'Choisir une photo')}<input type="file" accept="image/*" ${f.t === 'images' ? 'multiple' : ''} data-img="${f.k}" hidden></label></div></div>`;
+  }
+  return `<label class="f">${esc(f.l)}${f.req ? ' *' : ''}${h}<input type="text" id="${id}" value="${esc(v)}"></label>`;
+}
+function renderForm(){
+  const s = S[st.sec], o = st.draft;
+  $('#main').innerHTML = `<div class="head"><h1>${s.single ? s.label : st.edit === 'new' ? s.one : 'Modifier'}</h1></div>
+    <form id="form" novalidate>${s.fields.map(f => field(f, o)).join('')}<p class="err" id="err" hidden></p>
+    <div style="display:flex;flex-wrap:wrap;gap:10px"><button type="submit" class="btn b-red">Enregistrer</button>${s.single ? '' : '<button type="button" class="btn b-line" data-act="cancel">Annuler</button>'}</div></form>`;
+}
+function readForm(){
+  const s = S[st.sec], o = st.draft;
+  s.fields.forEach(f => {
+    const el = $('#f-' + f.k); if(!el || f.t === 'image' || f.t === 'images') return;
+    o[f.k] = f.t === 'bool' ? el.checked : el.value.trim();
+  });
+  return o;
+}
+function shrink(file){
+  return new Promise(res => {
+    const url = URL.createObjectURL(file), im = new Image();
+    im.onload = () => { const c = document.createElement('canvas'); const k = Math.min(1, 1000 / im.width); c.width = im.width * k; c.height = im.height * k; c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); URL.revokeObjectURL(url); res(c.toDataURL('image/jpeg', .72)); };
+    im.onerror = () => res('');
+    im.src = url;
+  });
+}
+document.addEventListener('change', async e => {
+  const inp = e.target.closest('[data-img]'); if(!inp) return;
+  const k = inp.dataset.img, f = S[st.sec].fields.find(x => x.k === k);
+  readForm();
+  const urls = (await Promise.all([...inp.files].map(shrink))).filter(Boolean);
+  if(f.t === 'image') st.draft[k] = urls[0] || st.draft[k];
+  else st.draft[k] = [...(st.draft[k] || []), ...urls];
+  renderForm();
+});
+document.addEventListener('submit', e => {
+  if(e.target.id !== 'form') return;
+  e.preventDefault();
+  const s = S[st.sec], o = readForm();
+  const miss = s.fields.find(f => f.req && !o[f.k]);
+  if(miss){ const er = $('#err'); er.textContent = `Il manque : ${miss.l.toLowerCase()}.`; er.hidden = false; return; }
+  if(s.single){ D.site = o; if(save('site')) toast('Enregistré. Le site est à jour.'); st.edit = null; render(); return; }
+  const list = items(st.sec);
+  if(st.edit === 'new') list.unshift(o); else list[st.edit] = o;
+  if(save(st.sec)){ toast(o.publie === false ? 'Enregistré, masqué sur le site' : 'Enregistré. Le site est à jour.'); st.edit = null; st.draft = null; render(); scrollTo(0, 0); }
+});
+document.addEventListener('click', e => {
+  const sec = e.target.closest('[data-sec]'); if(sec){ st.sec = sec.dataset.sec; st.edit = null; st.draft = null; st.del = null; render(); return; }
+  const rm = e.target.closest('[data-rm]'); if(rm){ readForm(); const k = rm.dataset.rm, f = S[st.sec].fields.find(x => x.k === k); if(f.t === 'image') st.draft[k] = ''; else st.draft[k].splice(+rm.dataset.i, 1); renderForm(); return; }
+  const b = e.target.closest('[data-act]'); if(!b) return;
+  const act = b.dataset.act, i = +b.dataset.i, list = items(st.sec);
+  if(act === 'new'){ const o = {publie:true}; if(st.sec === 'adherents'){ o.categorie = CATS[0]; o.quartier = ZONES[0]; } if(st.sec === 'evenements') o.dessin = 'star'; if(st.sec === 'actualites') o.date = new Date().toISOString().slice(0,10); if(st.sec === 'albums') o.photos = []; st.draft = o; st.edit = 'new'; render(); scrollTo(0,0); }
+  else if(act === 'edit'){ st.draft = JSON.parse(JSON.stringify(list[i])); st.edit = i; render(); scrollTo(0,0); }
+  else if(act === 'cancel'){ st.edit = null; st.draft = null; render(); }
+  else if(act === 'del'){ st.del = i; render(); }
+  else if(act === 'del-no'){ st.del = null; render(); }
+  else if(act === 'del-yes'){ list.splice(i, 1); st.del = null; save(st.sec); render(); toast('Supprimé'); }
+  else if(act === 'up'){ [list[i-1], list[i]] = [list[i], list[i-1]]; save(st.sec); render(); }
+});
+$('#reset').addEventListener('click', async () => {
+  try{ Object.keys(S).forEach(k => localStorage.removeItem(KEY + k)); }catch(e){}
+  await load(); st.edit = null; st.draft = null; render(); toast('Exemples remis en place');
+});
+load().then(render);
+}
+</script>
+</body>
+</html>

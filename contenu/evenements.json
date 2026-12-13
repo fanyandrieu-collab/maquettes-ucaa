@@ -11,7 +11,8 @@
       "affiche": "",
       "note": "saison à confirmer",
       "a_la_une": false,
-      "publie": true
+      "publie": true,
+      "date": ""
     },
     {
       "titre": "Vendredis des Artisans",
@@ -24,7 +25,8 @@
       "affiche": "",
       "note": "saison à confirmer",
       "a_la_une": false,
-      "publie": true
+      "publie": true,
+      "date": ""
     },
     {
       "titre": "Marinières Gourmandes",
@@ -37,7 +39,8 @@
       "affiche": "",
       "note": "date à confirmer",
       "a_la_une": false,
-      "publie": true
+      "publie": true,
+      "date": ""
     },
     {
       "titre": "Jours Fous",
@@ -50,7 +53,8 @@
       "affiche": "",
       "note": "date à confirmer",
       "a_la_une": false,
-      "publie": true
+      "publie": true,
+      "date": ""
     },
     {
       "titre": "Mille Sabords",
@@ -63,7 +67,8 @@
       "affiche": "",
       "note": "date à confirmer",
       "a_la_une": false,
-      "publie": true
+      "publie": true,
+      "date": ""
     },
     {
       "titre": "Nocturne",
@@ -76,7 +81,8 @@
       "affiche": "",
       "note": "date à confirmer",
       "a_la_une": false,
-      "publie": true
+      "publie": true,
+      "date": ""
     },
     {
       "titre": "Brocantes",
@@ -89,20 +95,22 @@
       "affiche": "",
       "note": "dates à confirmer",
       "a_la_une": false,
-      "publie": true
+      "publie": true,
+      "date": ""
     },
     {
       "titre": "Escale du Père Noël",
-      "quand": "Décembre",
+      "quand": "Samedi 19 décembre",
       "rubrique": "Décembre",
-      "lieu": "À confirmer",
+      "lieu": "Port du Crouesty",
       "horaires": "À confirmer",
       "description": "Le Père Noël débarque à Arzon.",
       "dessin": "star",
       "affiche": "",
       "note": "jour à confirmer",
       "a_la_une": true,
-      "publie": true
+      "publie": true,
+      "date": "2026-12-19"
     },
     {
       "titre": "Foulées Arzonnaises",
@@ -115,7 +123,8 @@
       "affiche": "",
       "note": "date à confirmer",
       "a_la_une": false,
-      "publie": true
+      "publie": true,
+      "date": ""
     }
   ]
 }

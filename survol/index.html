@@ -1,11 +1,13 @@
-<!doctype html><html lang="fr" data-base="../"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html lang="fr" data-base="../"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}.ha-note{font-size:15px;color:var(--muted);margin-top:12px}
+</style></head><body>
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="description" content="Union des Commerçants et Artisans d'Arzon : adhérents, agenda des animations, galerie photos.">
+<script>window.UCAA_DEMO = 1; window.UCAA_ADMIN = 'bureau.html';</script>
+<meta name="robots" content="noindex, nofollow">
 <title>UCAA · Commerçants et artisans d'Arzon</title>
 <meta name="claude:search" content="Site vitrine d'une union de commerçants et artisans de bord de mer : adhérents filtrables par lieu et métier, agenda des animations, galerie photos, adhésion. Style imprimé bleu marine et rouge sur papier. Le contenu vient de fichiers JSON gérés par un espace d'administration Decap CMS.">
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=Caveat+Brush&display=swap">
+<link rel="stylesheet" href="../fonts/survol.css">
 <style>
 /* V4 : site à 4 onglets (cahier des charges) + accueil, navigation toujours visible.
    L'accueil reprend le grand effet de la V1 (hublot, survol 3D d'Arzon, métiers en défilement horizontal),
@@ -13,7 +15,7 @@
 :root{
   --navy:#27316B; --navy-2:#3D477D; --navy-deep:#1B2350;
   --red:#E9493F; --red-ink:#B5302A; --red-btn:#C8303F;
-  --paper:#F2EBDD; --paper-2:#E6DCC7; --white:#FFFDF8; --muted:#4A5280;
+  --paper:#FBF9F5; --paper-2:#F8F5EE; --white:#FFFDF8; --muted:#4A5280;
   --f-display:"Anton","Bebas Neue",Impact,"Arial Narrow",sans-serif;
   --f-cond:"Barlow Condensed","Arial Narrow",sans-serif;
   --f-body:"Barlow",system-ui,sans-serif;
@@ -28,7 +30,7 @@ h1,h2,h3,p{margin:0}
 a{color:inherit;text-underline-offset:3px}
 button{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--red);outline-offset:3px}
-.grain{position:fixed;inset:0;pointer-events:none;z-index:90;mix-blend-mode:multiply;opacity:.45;background-size:220px 220px}
+.grain{display:none;position:fixed;inset:0;pointer-events:none;z-index:90;mix-blend-mode:multiply;opacity:.25;background-size:220px 220px}
 .wrap{max-width:1200px;margin:0 auto;padding-left:var(--gut);padding-right:var(--gut-r)}
 .tag{font-family:var(--f-cond);font-weight:700;text-transform:uppercase;letter-spacing:.12em;font-size:16px;color:var(--red-ink)}
 .hand{font-family:var(--f-hand);color:var(--red-ink);font-size:24px}
@@ -101,9 +103,9 @@ section{padding-block:72px;scroll-margin-top:84px}
 @media (max-width:520px){.tiles{grid-template-columns:1fr}}
 
 /* ——— survol d'Arzon : hublot puis visite en 4 escales ——— */
-.vol{position:relative;height:620vh;padding:0;background:var(--paper)}
-.vol .stage{position:sticky;top:81px;height:calc(100vh - 81px);height:calc(100svh - 81px);overflow:hidden;background:linear-gradient(180deg,#EDE4D2 0%,var(--paper) 50%,#E3D8C2 100%)}
-.mapwrap{position:absolute;inset:0;perspective:1100px;perspective-origin:50% 30%;clip-path:circle(var(--hole,30vmin) at 50% 50%);background:var(--navy)}
+.vol{position:relative;height:620vh;padding:0;background:transparent}
+.vol .stage{position:sticky;top:81px;height:calc(100vh - 81px);height:calc(100svh - 81px);overflow:hidden;background:var(--paper)}
+.mapwrap{position:absolute;inset:0;perspective:1100px;perspective-origin:50% 30%;clip-path:circle(var(--hole,30vmin) at 50% var(--cy,50%));background:var(--navy)}
 .cam{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d}
 .plane{position:absolute;left:0;top:0;width:1000px;height:800px;transform-style:preserve-3d}
 .plane>svg{position:absolute;left:-700px;top:-700px;width:2400px;height:2200px;overflow:visible}
@@ -118,13 +120,36 @@ section{padding-block:72px;scroll-margin-top:84px}
 .pin.on .flag b{background:#fff;color:var(--red-btn)}
 .pin.on button{transform:translateX(-50%) rotateZ(calc(var(--rot,0deg) * -1)) rotateX(calc(var(--tilt,0deg) * -1)) scale(calc(var(--pinS,1) * 1.45));z-index:2}
 .cloud{position:absolute;border-radius:50%;pointer-events:none;opacity:0;background:radial-gradient(closest-side,rgba(255,253,248,.95),rgba(255,253,248,.55) 55%,rgba(255,253,248,0));will-change:transform,opacity}
-.ring{position:absolute;left:50%;top:50%;border-radius:50%;transform:translate(-50%,-50%);pointer-events:none;border:12px solid var(--navy);box-shadow:0 0 0 6px var(--paper),0 0 0 10px var(--navy),inset 0 0 0 5px var(--paper)}
+.ring{position:absolute;left:50%;top:var(--cy,50%);border-radius:50%;transform:translate(-50%,-50%);pointer-events:none;border:12px solid var(--navy);box-shadow:0 0 0 6px var(--paper),0 0 0 10px var(--navy),inset 0 0 0 5px var(--paper)}
 .vhero{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px var(--gut-r) 24px var(--gut);pointer-events:none;text-align:center}
 .vhero .kick{font-family:var(--f-cond);font-weight:700;text-transform:uppercase;letter-spacing:.1em;font-size:clamp(17px,1.6vw,21px);text-wrap:balance;background:var(--paper);padding:4px 14px;border-radius:999px}
 .vhero .kick em{font-style:normal;color:var(--red-ink)}
 .vhero h1{font-family:var(--f-display);font-weight:400;color:var(--red);font-size:clamp(100px,24vw,330px);line-height:.82;display:flex;gap:.04em;text-transform:uppercase;margin:2vh 0 1vh}
 .vhero h1 span{display:inline-block;will-change:transform}
-.vhero .sub{font-family:var(--f-hand);font-size:clamp(26px,2.8vw,38px);color:var(--navy);transform:rotate(-2deg);background:var(--paper);padding:0 14px;border-radius:8px}
+.vhero .vtop,.vhero .vbot{display:contents}
+.vhero br.m{display:none}
+.vhero .sub{font-family:var(--f-hand);font-size:clamp(26px,2.8vw,38px);line-height:1.15;color:var(--navy);transform:rotate(-2deg);background:var(--white);padding:8px 26px 10px;border-radius:999px;box-shadow:0 12px 26px -14px rgba(10,14,40,.55);text-wrap:balance;max-width:min(92vw,720px)}
+@media (max-width:699px){
+  .vhero{justify-content:space-between;padding:14px 16px 20px}
+  .vhero .vtop,.vhero .vbot{display:flex;flex-direction:column;align-items:center;width:100%}
+  .vhero .kick{font-size:15px;letter-spacing:.12em;padding:5px 14px;background:var(--white)}
+  .vhero .kick .places{display:none}
+  .vhero h1{font-size:min(26vw,15vh);margin:6px 0 0}
+  .vhero br.m{display:inline}
+  .vhero .sub{font-size:23px;padding:8px 22px 10px;border-radius:24px;transform:rotate(-1.5deg)}
+  .vhero .go{flex-direction:column;gap:10px;margin-top:16px;width:100%}
+  .vhero .scrollme{font-size:17px;padding:12px 22px;white-space:nowrap}
+  .vhero .scrollme .places{display:none}
+  .vhero .btn.ghost{min-height:44px;font-size:16px;padding:6px 18px}
+}
+@media (max-width:699px) and (max-height:640px){
+  .vhero h1{font-size:12vh}
+  .vhero .sub{font-size:20px;padding:6px 18px 8px}
+  .vhero .go{flex-direction:row;flex-wrap:nowrap;gap:8px;margin-top:10px}
+  .vhero .scrollme{font-size:15px;padding:10px 14px}
+  .vhero .scrollme svg{width:14px;height:20px}
+  .vhero .btn.ghost{font-size:14px;padding:4px 12px;white-space:nowrap}
+}
 .vhero .go{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px 18px;margin-top:22px;pointer-events:auto}
 .vhero .scrollme{display:inline-flex;align-items:center;gap:10px;font-family:var(--f-cond);font-weight:700;text-transform:uppercase;font-size:20px;letter-spacing:.04em;background:var(--navy);color:var(--white);padding:12px 22px;border-radius:999px}
 .vhero .scrollme svg{width:18px;height:26px;animation:nudge 1.8s ease-in-out infinite}
@@ -162,7 +187,7 @@ section{padding-block:72px;scroll-margin-top:84px}
 }
 
 /* ——— les métiers : défilement horizontal ——— */
-.metiers{position:relative;height:340vh;padding:0;background:var(--paper)}
+.metiers{position:relative;height:340vh;padding:0;background:transparent}
 .metiers .stage{position:sticky;top:81px;height:calc(100vh - 81px);height:calc(100svh - 81px);overflow:hidden}
 .track{position:absolute;left:0;top:0;height:100%;display:flex;will-change:transform}
 .panel{position:relative;width:100vw;height:100%;flex:none;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:center;gap:4vw;padding:70px max(48px,var(--gut-r)) 90px max(48px,var(--gut))}
@@ -343,6 +368,17 @@ footer nav{display:flex;flex-direction:column;gap:6px}
 .card-posed.tilt-r{transform:rotate(1.6deg)}
 .card-posed::after{content:"";position:absolute;left:0;right:0;bottom:-11px;height:12px;background:inherit;-webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/18px 100%;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/18px 100%;transform:scaleY(-1)}
 .hero.photo{padding-block:80px 90px}
+@media (max-width:699px){
+  /* mobile : la photo devient un bandeau en haut, la carte se pose dessous sur le sable */
+  .photo{background-color:transparent;background-size:100% 230px;background-repeat:no-repeat;background-position:top center;padding-top:190px!important;padding-bottom:56px!important}
+  .photo::before{bottom:auto;height:230px}
+  .photo.has-img{background-size:100% 230px}
+  .photo .ph-cap{top:14px;bottom:auto;left:16px;right:auto;font-size:12px}
+  .photo .wrap,.photo .grid{gap:28px}
+  .card-posed,.card-posed.tilt-l,.card-posed.tilt-r{transform:none;padding:24px 22px 22px;background:var(--white);box-shadow:0 18px 36px -18px rgba(10,14,40,.5)}
+  .h-xl,.hero.photo h1,.hero.photo h2.h-xl{font-size:clamp(40px,11.5vw,58px);line-height:.98}
+  .card-posed p{font-size:18px;line-height:1.5}
+}
 .hero.photo .grid{align-items:end}
 .hero.photo h1,.hero.photo h2.h-xl{font-size:clamp(44px,6vw,84px)}
 .hero .next{border:0;box-shadow:0 26px 50px -18px rgba(10,14,40,.55);background:var(--white)}
@@ -458,6 +494,7 @@ footer nav{display:flex;flex-direction:column;gap:6px}
 }
 </style>
 
+<style>.pv-bar{position:fixed;right:16px;bottom:16px;z-index:99;display:flex;flex-direction:column;align-items:flex-end;gap:8px}.pv-bar a{font:600 15px Outfit,'Barlow Condensed',sans-serif;padding:10px 18px;border-radius:999px;text-decoration:none;box-shadow:0 8px 20px rgba(0,0,0,.25);white-space:nowrap}.pv-bar .pv-b{background:#fff;color:#27316b;border:2px solid #27316b}.pv-bar .pv-o{color:#fff;background:#27316B}.pv-bar .pv-s{display:none}@media (max-width:699px){.pv-bar{left:10px;right:10px;bottom:10px;flex-direction:row;justify-content:space-between;gap:8px}.pv-bar a{font-size:13px;padding:8px 12px;flex:1;text-align:center}.pv-bar .pv-l{display:none}.pv-bar .pv-s{display:inline}.vhero{padding-bottom:64px!important}.vcard{bottom:62px!important}}</style><div class="pv-bar"><a class="pv-b" href="../bureau.html">Espace bureau (démo)</a><a class="pv-o" href="../index.html"><span class="pv-l">Aperçu : voir la version institutionnelle</span><span class="pv-s">Version institutionnelle</span> →</a></div>
 <div class="grain" aria-hidden="true"></div>
 
 <header class="top">
@@ -489,12 +526,16 @@ footer nav{display:flex;flex-direction:column;gap:6px}
       </div>
       <div class="ring" id="ring" aria-hidden="true"></div>
       <div class="vhero" id="vhero">
-        <p class="kick">Commerçants &amp; artisans · <em>Port du Crouesty</em> · <em>Port-Navalo</em> · <em>Arzon bourg</em></p>
+        <div class="vtop">
+        <p class="kick">Commerçants &amp; artisans<span class="places"> · <em>Port du Crouesty</em> · <em>Port-Navalo</em> · <em>Arzon bourg</em></span></p>
         <h1 aria-label="Arzon"><span>A</span><span>r</span><span>z</span><span>o</span><span>n</span></h1>
-        <p class="sub">Montez à bord, on vous fait visiter la commune</p>
+        </div>
+        <div class="vbot">
+        <p class="sub">Montez à bord, <br class="m">on vous fait visiter la commune</p>
         <div class="go">
-          <span class="scrollme"><svg viewBox="0 0 18 26" aria-hidden="true"><path d="M9 2v20M2 15l7 8 7-8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Faites défiler pour survoler Arzon</span>
+          <span class="scrollme"><svg viewBox="0 0 18 26" aria-hidden="true"><path d="M9 2v20M2 15l7 8 7-8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Faites défiler pour survoler<span class="places"> Arzon</span></span></span>
           <button class="btn ghost" type="button" data-jump="skip">Passer la visite</button>
+        </div>
         </div>
       </div>
       <nav class="vsteps" id="vsteps" aria-label="Les 4 escales de la visite"></nav>
@@ -562,7 +603,7 @@ footer nav{display:flex;flex-direction:column;gap:6px}
         <p class="tag">Vous êtes commerçant ou artisan à Arzon ?</p>
         <h2 class="h-l">Rejoignez l'union</h2>
         <p class="lead" style="margin-top:12px">Votre fiche sur le site, une place sur la carte, et des animations qui font venir du monde.</p>
-        <div class="btns" style="margin-top:22px"><a class="btn red" href="#adherer">Adhérer à l'UCAA</a></div>
+        <div class="btns" style="margin-top:22px"><a class="btn red" href="#adherer">Adhérer à l'UCAA</a><a class="btn ghost" data-ha href="#" target="_blank" rel="noopener" hidden>Payer ma cotisation en ligne</a></div>
       </div>
     </div>
   </section>
@@ -608,7 +649,8 @@ footer nav{display:flex;flex-direction:column;gap:6px}
         <li><span class="dot" aria-hidden="true">3</span><span><b>Un réseau local</b>Rencontrer les autres commerçants, s'entraider, monter des projets.</span></li>
         <li><span class="dot" aria-hidden="true">4</span><span><b>Une voix commune</b>Être représenté auprès de la mairie et des partenaires.</span></li>
       </ul>
-      <div class="btns" style="margin-top:28px"><a class="btn red" id="helloasso" href="#" target="_blank" rel="noopener" hidden>Payer ma cotisation en ligne</a><a class="btn ghost" href="#contact">Nous contacter pour adhérer</a></div>
+      <div class="btns" style="margin-top:28px"><a class="btn red" id="helloasso" data-ha href="#" target="_blank" rel="noopener" hidden>Payer ma cotisation en ligne</a><a class="btn ghost" href="#contact">Nous contacter pour adhérer</a></div>
+      <p class="ha-note" data-ha hidden><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" style="vertical-align:-3px;margin-right:6px"><rect x="5" y="10" width="14" height="10" rx="2" fill="currentColor"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/></svg>Paiement sécurisé par carte bancaire avec HelloAsso, la plateforme des associations.</p>
       <p class="lead" data-txt="cotisation" style="margin-top:18px">Cotisation annuelle par chèque à l'ordre de l'UCAA, à envoyer au BP 47, Port du Crouesty, 56640 Arzon.</p>
     </div>
   </section>
@@ -630,6 +672,8 @@ footer nav{display:flex;flex-direction:column;gap:6px}
         </div>
         <div class="field"><label for="f-sujet">Sujet</label><select id="f-sujet"><option>Je veux adhérer</option><option>Une question sur un événement</option><option>Autre chose</option></select></div>
         <div class="field"><label for="f-msg">Message</label><textarea id="f-msg"></textarea></div>
+        <label class="check" style="font-size:16px;font-weight:500;align-items:flex-start"><input id="f-ok" type="checkbox" required> <span>J'accepte que l'UCAA utilise ces informations pour me répondre. <a href="../mentions-legales.html#confidentialite">Protection des données</a></span></label>
+        <p class="sent" id="f-err" hidden>Cochez la case pour envoyer votre message.</p>
         <button class="btn red" type="submit">Envoyer le message</button>
         <p class="sent" id="sent" hidden>Votre messagerie s'ouvre avec le message prêt à partir.</p>
       </form>
@@ -724,7 +768,7 @@ footer nav{display:flex;flex-direction:column;gap:6px}
       <p>Union des Commerçants et Artisans d'Arzon<br>BP 47, Port du Crouesty, 56640 Arzon<br><span data-txt="telephone">06 64 10 63 73</span> · <span data-txt="email">ucaa@wanadoo.fr</span></p>
     </div>
     <div><h3>Rubriques</h3><nav aria-label="Rubriques, pied de page"><a href="#qui">Qui sommes-nous ?</a><a href="#adherents">Adhérents</a><a href="#evenements">Événements</a><a href="#galerie">Galerie photos</a></nav></div>
-    <div><h3>Informations</h3><nav aria-label="Informations"><a href="https://www.facebook.com/ucaarzon">Facebook UCA Arzon</a><a href="#accueil">Mentions légales</a><a href="#accueil">Confidentialité</a><a href="#accueil">Cookies</a><a href="#admin">Espace bureau (admin)</a></nav></div>
+    <div><h3>Informations</h3><nav aria-label="Informations"><a href="https://www.facebook.com/ucaarzon">Facebook UCA Arzon</a><a href="../mentions-legales.html#mentions">Mentions légales</a><a href="../mentions-legales.html#confidentialite">Données personnelles</a><a href="../mentions-legales.html#cookies">Cookies</a><a href="#admin">Espace bureau (admin)</a></nav></div>
   </div>
 </footer>
 
@@ -786,7 +830,9 @@ const pub = k => DB[k].filter(o => o.pub);
 const fmtDate = iso => { if(!iso) return ''; const d = new Date(iso+'T12:00:00'); return isNaN(d) ? iso : d.toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'}); };
 const icon = (art, extra='') => `<svg viewBox="0 0 200 200" ${extra}><use href="#${art}"/></svg>`;
 /* contenus : fichiers contenu/*.json, remplis par le bureau dans l'espace /admin (Decap CMS) */
-const getJSON = f => fetch(BASE + 'contenu/' + f + '.json', {cache:'no-cache'}).then(r => r.ok ? r.json() : {}).catch(() => ({}));
+/* démo de l'aperçu : l'espace bureau de démonstration enregistre dans le navigateur */
+const demoJSON = f => { if(!window.UCAA_DEMO) return null; try{ const v = localStorage.getItem('ucaa-demo:' + f); return v ? JSON.parse(v) : null; }catch(e){ return null; } };
+const getJSON = f => demoJSON(f) ? Promise.resolve(demoJSON(f)) : fetch(BASE + 'contenu/' + f + '.json', {cache:'no-cache'}).then(r => r.ok ? r.json() : {}).catch(() => ({}));
 const img = p => !p ? '' : (/^(https?:|data:)/.test(p) ? p : BASE + String(p).replace(/^\//,''));
 async function load(){
   const [a, e, m, al, s] = await Promise.all(['actualites','evenements','adherents','albums','site'].map(getJSON));
@@ -813,7 +859,7 @@ function renderSite(){
     if(e){ nx.querySelector('h2').textContent = e.title; const ps = nx.querySelectorAll('p');
       if(ps[1]) ps[1].textContent = [e.when, e.where, e.hours].filter(Boolean).join(' · ');
       if(ps[2]) ps[2].textContent = e.tbc || e.text; } }
-  const ha = $('#helloasso'); if(ha){ ha.hidden = !SITE.helloasso; if(SITE.helloasso) ha.href = SITE.helloasso; }
+  $$('[data-ha]').forEach(el => { el.hidden = !SITE.helloasso; if(SITE.helloasso && el.tagName === 'A') el.href = SITE.helloasso; });
 }
 const logoOf = m => m.logo ? `<div class="logo-ph" style="background:#fff;border:2px solid var(--navy);overflow:hidden"><img src="${esc(m.logo)}" alt="" style="width:100%;height:100%;object-fit:contain"></div>` : `<div aria-hidden="true" class="logo-ph">${icon(catOf(m)[1])}</div>`;
 const extLink = (u, t) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t || u.replace(/^https?:\/\/(www\.)?/,'').replace(/\/$/,''))}</a>`;
@@ -849,7 +895,7 @@ function route(){
   VIEWS.forEach(v => $('#v-'+v).classList.toggle('on', v===h));
   tabs.querySelectorAll('a').forEach(a => { if(a.getAttribute('href')==='#'+h) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
   tabs.classList.remove('open'); mb.setAttribute('aria-expanded', false);
-  if(h==='admin'){ location.href = BASE + 'admin/'; return; }
+  if(h==='admin'){ location.href = BASE + (window.UCAA_ADMIN || 'admin/'); return; }
   requestAnimationFrame(() => {
     const t = anchor && document.getElementById(anchor); if(t) t.scrollIntoView(); else scrollTo(0,0);
     reveal(); lastKey = ''; lastM = -1; vp = null; drawAll();
@@ -964,7 +1010,7 @@ function camAt(ph){
   return mix(KEYS[ph.i], KEYS[ph.i+1], t);
 }
 const vol = $('#vol'), mapwrap = $('#mapwrap'), ring = $('#ring'), vhero = $('#vhero'), vcard = $('#vcard'), vsteps = $('#vsteps');
-const letters = $$('h1 span', vhero), clouds = $$('.cloud', mapwrap);
+const vtop = $('.vtop', vhero), vbot = $('.vbot', vhero), letters = $$('h1 span', vhero), clouds = $$('.cloud', mapwrap);
 vsteps.innerHTML = ZONES.map((z,i) => `${i?'<i aria-hidden="true"></i>':''}<button type="button" data-jump="${i}"><b>${i+1}</b><span>${z.name}</span></button>`).join('');
 const stepBtns = $$('button', vsteps);
 const HEAD = 81, stageH = () => innerHeight - HEAD;
@@ -1000,11 +1046,19 @@ function drawVol(force){
   const R = document.documentElement.style;
   R.setProperty('--tilt', c.tilt+'deg'); R.setProperty('--rot', c.rot+'deg');
   R.setProperty('--pinS', clamp((mobile ? .62 : .92) / s, .3, 2));
-  cam.style.top = (mobile ? lerp(50, 34, hp) : lerp(50, 46, hp)) + '%';
+  // sur mobile, le hublot se place entre le titre et la phrase
+  let cy = h/2, rMob = 0;
+  if(mobile){
+    const st = vhero.getBoundingClientRect(), a = vtop.getBoundingClientRect().bottom - st.top, b = vbot.getBoundingClientRect().top - st.top;
+    if(b > a){ cy = (a + b)/2; rMob = Math.max(40, Math.min(w*.34, (b - a)/2 - 22)); }
+  }
+  const cyNow = lerp(cy, h/2, hp);
+  R.setProperty('--cy', cyNow + 'px');
+  cam.style.top = (mobile ? lerp(cy/h*100, 34, hp) : lerp(50, 46, hp)) + '%';
   cam.style.transform = `rotateX(${c.tilt}deg) rotateZ(${c.rot}deg) scale(${s})`;
   plane.style.transform = `translate(${-c.x}px, ${-c.y}px)`;
   // hublot qui s'ouvre
-  const r0 = Math.min(w, h)*.3, r1 = Math.hypot(w, h)*.62, r = lerp(r0, r1, hp);
+  const r0 = mobile && rMob ? rMob : Math.min(w, h)*.3, r1 = Math.hypot(w, h)*.62, r = lerp(r0, r1, hp);
   mapwrap.style.setProperty('--hole', r+'px');
   ring.style.width = ring.style.height = (r*2)+'px';
   ring.style.opacity = 1 - clamp((hp - .55)/.3);
@@ -1185,7 +1239,7 @@ document.addEventListener('click', e => {
   const al = e.target.closest('[data-album]'); if(al){ const a = DB.albums.find(x => x.id===al.dataset.album); if(!a) return;
     openDlg(`<p class="tag">${esc(a.year)} · ${esc(a.count)} photos</p><h2 class="h-l">${esc(a.title)}</h2>${albumGrid(a)}`); }
 });
-$('#form').addEventListener('submit', e => { e.preventDefault(); const to = SITE.email || 'ucaa@wanadoo.fr'; const body = $('#f-msg').value + '\n\n' + $('#f-nom').value + ' · ' + $('#f-mail').value; location.href = 'mailto:' + to + '?subject=' + encodeURIComponent($('#f-sujet').value) + '&body=' + encodeURIComponent(body); $('#sent').hidden = false; });
+$('#form').addEventListener('submit', e => { e.preventDefault(); $('#f-err').hidden = $('#f-ok').checked; if(!$('#f-ok').checked) return; const to = SITE.email || 'ucaa@wanadoo.fr'; const body = $('#f-msg').value + '\n\n' + $('#f-nom').value + ' · ' + $('#f-mail').value; location.href = 'mailto:' + to + '?subject=' + encodeURIComponent($('#f-sujet').value) + '&body=' + encodeURIComponent(body); $('#sent').hidden = false; });
 
 
 load().then(() => {
