@@ -1,0 +1,1165 @@
+<!DOCTYPE html>
+<html lang="fr" data-base="../../" data-root="../" data-page="adherents" data-slug="">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="description" content="Les restaurants, boutiques et artisans membres de l&#39;UCAA au Port du Crouesty, à Port-Navalo, au bourg d&#39;Arzon et à Tumiac : adresses, horaires, contacts.">
+<title>Nos commerçants et artisans · UCAA Arzon</title>
+<meta name="claude:search" content="Site vitrine d'une union de commerçants et artisans de bord de mer : adhérents filtrables par lieu et métier, agenda des animations, galerie photos, adhésion. Style imprimé bleu marine et rouge sur papier. Le contenu vient de fichiers JSON gérés par un espace d'administration Decap CMS.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="../../fonts/survol.css">
+<style>
+/* V4 : site à 4 onglets (cahier des charges) + accueil, navigation toujours visible.
+   L'accueil reprend le grand effet de la V1 (hublot, survol 3D d'Arzon, métiers en défilement horizontal),
+   mais une seule chose bouge à la fois : un fil « escale X sur 4 » et une carte d'escale toujours au même endroit. */
+:root{
+  --navy:#27316B; --navy-2:#3D477D; --navy-deep:#1B2350;
+  --red:#E9493F; --red-ink:#B5302A; --red-btn:#C8303F;
+  --paper:#FBF9F5; --paper-2:#F8F5EE;
+  --sable:url("../../images/sable.jpg") 0 0/1024px auto repeat; --white:#FFFDF8; --muted:#4A5280;
+  --f-display:"Anton","Bebas Neue",Impact,"Arial Narrow",sans-serif;
+  --f-cond:"Barlow Condensed","Arial Narrow",sans-serif;
+  --f-body:"Barlow",system-ui,sans-serif;
+  --f-hand:"Caveat Brush","Comic Sans MS",cursive;
+  --gut:max(16px, env(safe-area-inset-left, 0px));
+  --gut-r:max(16px, env(safe-area-inset-right, 0px));
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{background:var(--sable),var(--paper);color:var(--navy);font-family:var(--f-body);font-size:19px;line-height:1.55;overflow-x:hidden}
+h1,h2,h3,p{margin:0}
+a{color:inherit;text-underline-offset:3px}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.grain{display:none;position:fixed;inset:0;pointer-events:none;z-index:90;mix-blend-mode:multiply;opacity:.25;background-size:220px 220px}
+.wrap{max-width:1200px;margin:0 auto;padding-left:var(--gut);padding-right:var(--gut-r)}
+.tag{font-family:var(--f-cond);font-weight:700;text-transform:uppercase;letter-spacing:.12em;font-size:16px;color:var(--red-ink)}
+.hand{font-family:var(--f-hand);color:var(--red-ink);font-size:24px}
+.h-xl{font-family:var(--f-display);font-weight:400;text-transform:uppercase;line-height:.92;font-size:clamp(52px,7.5vw,104px);text-wrap:balance}
+.h-l{font-family:var(--f-display);font-weight:400;text-transform:uppercase;line-height:.95;font-size:clamp(40px,5vw,64px);text-wrap:balance}
+.h-m{font-family:var(--f-cond);font-weight:700;text-transform:uppercase;line-height:1.1;font-size:28px}
+.lead{font-size:21px;max-width:36em}
+.muted{color:var(--muted)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:12px 26px;border-radius:999px;border:2px solid var(--navy);background:var(--navy);color:var(--white);font-family:var(--f-cond);font-weight:700;font-size:20px;text-transform:uppercase;letter-spacing:.04em;text-decoration:none;cursor:pointer;transition:background .2s}
+.btn:hover{background:var(--navy-deep)}
+.btn.red{background:var(--red-btn);border-color:var(--red-btn)}
+.btn.red:hover{background:#A82533}
+.btn.ghost{background:transparent;color:var(--navy)}
+.btn.ghost:hover{background:var(--paper-2)}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+
+/* en-tête */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--white)}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:var(--white);border-bottom:3px solid var(--navy)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:78px}
+.logo{display:inline-flex;align-items:center;gap:12px;text-decoration:none}
+.logo svg{height:30px;width:auto}
+.logo span{font-family:var(--f-cond);font-weight:600;font-size:15px;line-height:1.15;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+nav.tabs{display:flex;gap:4px;align-items:center}
+nav.tabs a{font-family:var(--f-cond);font-weight:700;font-size:20px;text-transform:uppercase;letter-spacing:.03em;text-decoration:none;padding:10px 16px;border-radius:999px;min-height:48px;display:inline-flex;align-items:center}
+nav.tabs a:hover{background:var(--paper)}
+nav.tabs a[aria-current="page"]{background:var(--navy);color:var(--white)}
+nav.tabs a.cta{background:var(--red-btn);color:#fff;margin-left:8px}
+.menu-btn{display:none;min-height:52px;padding:0 22px;border-radius:999px;border:2px solid var(--navy);background:var(--navy);color:var(--white);font-family:var(--f-cond);font-weight:700;font-size:20px;text-transform:uppercase;cursor:pointer}
+@media (max-width:1000px){
+  .logo span{display:none}
+  nav.tabs{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;background:var(--white);border-bottom:3px solid var(--navy);padding:10px var(--gut-r) 16px var(--gut)}
+  nav.tabs.open{display:flex}
+  nav.tabs a{font-size:24px;min-height:58px}
+  nav.tabs a.cta{margin:8px 0 0;justify-content:center}
+  .menu-btn{display:inline-flex;align-items:center}
+}
+.crumb{background:var(--navy);color:var(--white);font-family:var(--f-cond);font-weight:600;font-size:18px;letter-spacing:.03em}
+.crumb .wrap{padding-block:8px}
+.crumb a{color:var(--white)}
+
+section{padding-block:72px;scroll-margin-top:84px}
+.band-navy{background:var(--navy);color:var(--white)}
+.band-navy .tag,.band-navy .hand{color:#FFB3A6}
+.band-white{background:var(--white)}
+.view{display:none}
+.view.on{display:block;animation:fade .35s ease-out}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+
+/* accueil */
+.hero{padding-block:64px 56px}
+.hero .grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:48px;align-items:center}
+.hero h1,.hero h2.h-xl{margin:12px 0 18px}
+.hero h1 em,.hero h2 em{font-style:normal;color:var(--red)}
+.hero .btns{margin-top:28px}
+.next{background:var(--white);border:3px solid var(--navy);padding:26px;box-shadow:10px 10px 0 var(--red);position:relative;min-width:0}
+.next .art{width:100%;max-width:280px;margin:0 auto 6px;display:block}
+.next h2{font-family:var(--f-display);font-weight:400;font-size:44px;line-height:.95;text-transform:uppercase;margin:8px 0}
+@media (max-width:860px){.hero .grid{grid-template-columns:1fr}}
+
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:34px}
+.tile{display:flex;flex-direction:column;gap:10px;background:var(--white);color:var(--navy);border:3px solid var(--navy);padding:22px;text-decoration:none;min-width:0;transition:transform .2s}
+.tile:hover{transform:translateY(-3px)}
+.tile .disc{width:84px;height:84px;border-radius:50%;background:var(--navy);display:grid;place-items:center}
+.tile .disc svg{width:62px;height:62px}
+.tile h3{font-family:var(--f-cond);font-weight:700;font-size:28px;text-transform:uppercase;line-height:1.05}
+.tile p{font-size:18px}
+.tile .go{margin-top:auto;font-family:var(--f-cond);font-weight:700;font-size:19px;text-transform:uppercase;color:var(--red-ink)}
+@media (max-width:980px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.tiles{grid-template-columns:1fr}}
+
+/* ——— survol d'Arzon : hublot puis visite en 4 escales ——— */
+.vol{position:relative;height:620vh;padding:0;background:transparent}
+.vol .stage{position:sticky;top:81px;height:calc(100vh - 81px);height:calc(100svh - 81px);overflow:hidden;background:var(--sable),var(--paper)}
+.mapwrap{position:absolute;inset:0;perspective:1100px;perspective-origin:50% 30%;clip-path:circle(var(--hole,30vmin) at 50% var(--cy,50%));background:var(--navy)}
+.cam{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d}
+.plane{position:absolute;left:0;top:0;width:1000px;height:800px;transform-style:preserve-3d}
+.plane>svg{position:absolute;left:-700px;top:-700px;width:2400px;height:2200px;overflow:visible}
+.pin{position:absolute;width:0;height:0;transform-style:preserve-3d}
+.pin button{position:absolute;left:0;bottom:0;transform-origin:50% 100%;transform:translateX(-50%) rotateZ(calc(var(--rot,0deg) * -1)) rotateX(calc(var(--tilt,0deg) * -1)) scale(var(--pinS,1));display:flex;flex-direction:column;align-items:center;background:none;border:0;padding:0;cursor:pointer}
+.pin .flag{display:flex;align-items:center;gap:7px;font-family:var(--f-cond);font-weight:700;text-transform:uppercase;font-size:19px;letter-spacing:.02em;line-height:1;white-space:nowrap;background:var(--white);color:var(--navy);padding:6px 12px 5px 6px;border:2px solid var(--navy);border-radius:999px;box-shadow:0 6px 14px -6px rgba(10,14,40,.55);transition:background .3s,color .3s}
+.pin .flag b{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--red-btn);color:#fff;font-size:18px}
+.pin .mast{width:2px;height:14px;background:var(--navy)}
+.pin .art{width:50px;height:50px;margin-top:-2px;display:block}
+.pin .art svg{width:100%;height:100%;display:block}
+.pin.on .flag{background:var(--red-btn);color:#fff;border-color:var(--white)}
+.pin.on .flag b{background:#fff;color:var(--red-btn)}
+.pin.on button{transform:translateX(-50%) rotateZ(calc(var(--rot,0deg) * -1)) rotateX(calc(var(--tilt,0deg) * -1)) scale(calc(var(--pinS,1) * 1.45));z-index:2}
+.cloud{position:absolute;border-radius:50%;pointer-events:none;opacity:0;background:radial-gradient(closest-side,rgba(255,253,248,.95),rgba(255,253,248,.55) 55%,rgba(255,253,248,0));will-change:transform,opacity}
+.ring{position:absolute;left:50%;top:var(--cy,50%);border-radius:50%;transform:translate(-50%,-50%);pointer-events:none;border:12px solid var(--navy);box-shadow:0 0 0 6px var(--paper),0 0 0 10px var(--navy),inset 0 0 0 5px var(--paper)}
+.vhero{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px var(--gut-r) 24px var(--gut);pointer-events:none;text-align:center}
+.vhero .kick{font-family:var(--f-cond);font-weight:700;text-transform:uppercase;letter-spacing:.1em;font-size:clamp(17px,1.6vw,21px);text-wrap:balance;background:var(--paper);padding:4px 14px;border-radius:999px}
+.vhero .kick em{font-style:normal;color:var(--red-ink)}
+.vhero h1{font-family:var(--f-display);font-weight:400;color:var(--red);font-size:clamp(100px,24vw,330px);line-height:.82;display:flex;gap:.04em;text-transform:uppercase;margin:2vh 0 1vh}
+.vhero h1 span{display:inline-block;will-change:transform}
+.vhero .vtop,.vhero .vbot{display:contents}
+.vhero br.m{display:none}
+.vhero .sub{font-family:var(--f-hand);font-size:clamp(26px,2.8vw,38px);line-height:1.15;color:var(--navy);transform:rotate(-2deg);background:var(--white);padding:8px 26px 10px;border-radius:999px;box-shadow:0 12px 26px -14px rgba(10,14,40,.55);text-wrap:balance;max-width:min(92vw,720px)}
+@media (max-width:699px){
+  .vhero{justify-content:space-between;padding:14px 16px 20px}
+  .vhero .vtop,.vhero .vbot{display:flex;flex-direction:column;align-items:center;width:100%}
+  .vhero .kick{font-size:15px;letter-spacing:.12em;padding:5px 14px;background:var(--white)}
+  .vhero .kick .places{display:none}
+  .vhero h1{font-size:min(26vw,15vh);margin:6px 0 0}
+  .vhero br.m{display:inline}
+  .vhero .sub{font-size:23px;padding:8px 22px 10px;border-radius:24px;transform:rotate(-1.5deg)}
+  .vhero .go{flex-direction:column;gap:10px;margin-top:16px;width:100%}
+  .vhero .scrollme{font-size:17px;padding:12px 22px;white-space:nowrap}
+  .vhero .scrollme .places{display:none}
+  .vhero .btn.ghost{min-height:44px;font-size:16px;padding:6px 18px}
+}
+@media (max-width:699px) and (max-height:640px){
+  .vhero h1{font-size:12vh}
+  .vhero .sub{font-size:20px;padding:6px 18px 8px}
+  .vhero .go{flex-direction:row;flex-wrap:nowrap;gap:8px;margin-top:10px}
+  .vhero .scrollme{font-size:15px;padding:10px 14px}
+  .vhero .scrollme svg{width:14px;height:20px}
+  .vhero .btn.ghost{font-size:14px;padding:4px 12px;white-space:nowrap}
+}
+.vhero .go{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px 18px;margin-top:22px;pointer-events:auto}
+.vhero .scrollme{display:inline-flex;align-items:center;gap:10px;font-family:var(--f-cond);font-weight:700;text-transform:uppercase;font-size:20px;letter-spacing:.04em;background:var(--navy);color:var(--white);padding:12px 22px;border-radius:999px}
+.vhero .scrollme svg{width:18px;height:26px;animation:nudge 1.8s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateY(5px)}}
+.vhero .btn.ghost{background:var(--paper)}
+/* fil de la visite : toujours visible pendant le survol */
+.vsteps{position:absolute;left:50%;top:16px;z-index:5;translate:-50% 0;display:flex;align-items:center;gap:4px;background:var(--white);padding:6px;border-radius:999px;box-shadow:0 14px 30px -14px rgba(10,14,40,.6);opacity:0;pointer-events:none;transition:opacity .4s;max-width:calc(100% - 32px)}
+.vsteps.on{opacity:1;pointer-events:auto}
+.vsteps button{display:flex;align-items:center;gap:8px;min-height:48px;padding:4px 14px 4px 5px;border:0;border-radius:999px;background:none;cursor:pointer;font-family:var(--f-cond);font-weight:700;text-transform:uppercase;font-size:18px;letter-spacing:.02em;color:var(--navy);white-space:nowrap}
+.vsteps button:hover{background:var(--paper)}
+.vsteps b{display:grid;place-items:center;width:38px;height:38px;flex:none;border-radius:50%;border:3px solid var(--navy);background:var(--white);font-family:var(--f-display);font-weight:400;font-size:19px}
+.vsteps button.done b{background:var(--navy);color:var(--white)}
+.vsteps button.now{background:var(--red-btn);color:#fff}
+.vsteps button.now b{background:#fff;color:var(--red-btn);border-color:#fff}
+.vsteps i{width:14px;height:3px;background:var(--paper-2);flex:none}
+@media (max-width:1100px){.vsteps button span{display:none}.vsteps button{padding:4px}.vsteps i{width:18px}}
+/* carte d'escale : toujours au même endroit */
+.vcard{position:absolute;left:max(28px,var(--gut));bottom:28px;z-index:4;width:min(500px,calc(100% - 32px));background:var(--white);color:var(--navy);padding:24px 28px 28px;box-shadow:0 26px 50px -18px rgba(10,14,40,.65);rotate:-1deg;transition:opacity .4s,translate .5s cubic-bezier(.2,.8,.2,1)}
+.vcard.hide{opacity:0;translate:0 30px;pointer-events:none}
+.vcard::after{content:"";position:absolute;left:0;right:0;bottom:-11px;height:12px;background:inherit;-webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/18px 100%;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/18px 100%;transform:scaleY(-1)}
+.vcard .vt{font-family:var(--f-display);font-weight:400;font-size:clamp(42px,4.6vw,62px);line-height:.95;text-transform:uppercase;margin:6px 0 10px}
+.vcard p{font-size:19px}
+.vcard .hand{margin-top:8px;rotate:-1.5deg}
+.vcard .btns{margin-top:18px}
+.vcard.pop>*{animation:pop .45s cubic-bezier(.2,.8,.2,1) both}
+@keyframes pop{from{opacity:0;translate:0 10px}}
+@media (max-width:700px){
+  .vcard{left:12px;right:12px;width:auto;bottom:14px;padding:16px 18px 18px}
+  .vcard .vt{font-size:38px;margin:2px 0 6px}
+  .vcard p{font-size:17px;line-height:1.45}
+  .vcard .hand{font-size:21px;margin-top:4px}
+  .vcard .btns{margin-top:12px;gap:8px}
+  .vcard .btn{min-height:48px;font-size:17px;padding:8px 16px}
+  .vsteps{top:10px}
+}
+
+/* ——— les métiers : défilement horizontal ——— */
+.metiers{position:relative;height:340vh;padding:0;background:transparent}
+.metiers .stage{position:sticky;top:81px;height:calc(100vh - 81px);height:calc(100svh - 81px);overflow:hidden}
+.track{position:absolute;left:0;top:0;height:100%;display:flex;will-change:transform}
+.panel{position:relative;width:100vw;height:100%;flex:none;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:center;gap:4vw;padding:70px max(48px,var(--gut-r)) 90px max(48px,var(--gut))}
+.panel .big{position:absolute;left:0;top:50%;transform:translateY(-50%);font-family:var(--f-display);font-size:min(30vw,48vh);line-height:.8;white-space:nowrap;text-transform:uppercase;color:transparent;-webkit-text-stroke:2px var(--ink);opacity:.2;pointer-events:none;will-change:transform}
+.panel .disc{position:relative;justify-self:center;width:min(38vw,56vh);aspect-ratio:1;max-width:100%;border-radius:50%;display:grid;place-items:center}
+.panel .disc svg{width:78%;height:78%;overflow:visible;will-change:transform}
+.panel .txt{position:relative;max-width:520px;min-width:0}
+.panel h3{font-family:var(--f-display);font-weight:400;font-size:clamp(48px,6vw,96px);line-height:.9;text-transform:uppercase;margin:8px 0 14px;text-wrap:balance}
+.panel p{font-size:20px}
+.panel .hand{font-size:28px;margin-top:12px;rotate:-2deg}
+.panel .btn{margin-top:20px}
+.p-paper{background:var(--sable),var(--paper);color:var(--navy);--ink:var(--navy)}
+.p-navy{background:var(--navy);color:var(--white);--ink:var(--white)}
+.p-red{background:var(--red);color:#141A40;--ink:#141A40}
+.p-paper .disc{background:var(--navy)}
+.p-navy .disc,.p-red .disc{background:var(--paper)}
+.p-navy .tag,.p-navy .hand{color:#FFB3A6}
+.p-red .tag,.p-red .hand{color:#141A40}
+.p-navy .btn.red{border-color:var(--white)}
+.p-red .btn.red{background:var(--navy);border-color:var(--navy)}
+.mcount{position:absolute;left:max(48px,var(--gut));bottom:24px;z-index:3;display:flex;align-items:center;gap:14px;background:var(--white);color:var(--navy);padding:8px 18px 8px 20px;border-radius:999px;box-shadow:0 12px 26px -12px rgba(10,14,40,.6);font-family:var(--f-cond);font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:19px}
+.mcount span{display:flex;gap:6px}
+.mcount i{width:12px;height:12px;border-radius:50%;border:2px solid var(--navy)}
+.mcount i.on{background:var(--red-btn);border-color:var(--red-btn)}
+.mlabel{position:absolute;left:max(48px,var(--gut));top:22px;z-index:3;background:var(--white);color:var(--red-ink);padding:6px 16px;border-radius:999px;font-family:var(--f-cond);font-weight:700;text-transform:uppercase;letter-spacing:.1em;font-size:16px;box-shadow:0 10px 22px -12px rgba(10,14,40,.5)}
+@media (max-width:760px){
+  .panel{grid-template-columns:1fr;grid-template-rows:auto auto;align-content:center;gap:16px;padding:64px var(--gut-r) 84px var(--gut)}
+  .panel .disc{width:min(52vw,26vh)}
+  .panel h3{font-size:clamp(40px,11vw,60px);margin:4px 0 8px}
+  .panel p{font-size:17px}
+  .panel .hand{display:none}
+  .panel .btn{margin-top:12px}
+  .mcount,.mlabel{left:var(--gut)}
+}
+
+/* ——— galerie : mur de photos en 3D ——— */
+.wallband{position:relative;min-height:min(78vh,720px);overflow:hidden;background:var(--red);perspective:1400px;display:flex;align-items:flex-end;padding-block:120px 70px}
+.wall{position:absolute;left:50%;top:50%;width:max(1500px,140vw);display:grid;grid-template-columns:repeat(5,1fr);gap:22px;transform:translate(-50%,-50%) rotateX(28deg) rotateZ(-12deg);transform-style:preserve-3d;pointer-events:none}
+.wcol{display:flex;flex-direction:column;gap:22px;will-change:transform}
+.wph{aspect-ratio:4/5;margin:0;background:var(--navy);position:relative;overflow:hidden;border:8px solid var(--white);box-shadow:0 20px 40px -20px rgba(0,0,0,.5)}
+.wph:nth-child(2n){aspect-ratio:1}
+.wph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.wph .dots{position:absolute;inset:0;background:radial-gradient(circle,var(--navy-2) 28%,transparent 31%) 0 0/9px 9px}
+.wph .dots.b{background:radial-gradient(circle,#F7A79A 26%,transparent 30%) 0 0/9px 9px;-webkit-mask:radial-gradient(circle at var(--x,30%) var(--y,40%),#000 0 30%,transparent 62%);mask:radial-gradient(circle at var(--x,30%) var(--y,40%),#000 0 30%,transparent 62%)}
+.wph figcaption{position:absolute;left:10px;right:10px;bottom:8px;font-family:var(--f-cond);font-weight:700;font-size:16px;text-transform:uppercase;letter-spacing:.05em;color:var(--white)}
+.wallband .wrap{position:relative;z-index:1;width:100%}
+.wallband .card-posed{max-width:720px}
+
+
+.join-band .grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px;align-items:center}
+@media (max-width:860px){.join-band .grid{grid-template-columns:1fr}}
+.join-band svg.art{width:100%;max-width:300px;justify-self:center}
+
+.pagehead{padding-block:56px 34px}
+.pagehead .lead{margin-top:16px}
+
+/* qui sommes-nous */
+.blocks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:22px}
+.block{background:var(--white);border:3px solid var(--navy);padding:24px;min-width:0}
+.block h3{margin-bottom:8px}
+@media (max-width:860px){.blocks{grid-template-columns:1fr}}
+.timeline{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:22px;border-top:4px solid var(--navy)}
+.timeline div{padding:16px 16px 0 0;min-width:0}
+.timeline b{display:block;font-family:var(--f-display);font-weight:400;font-size:40px;color:var(--red)}
+@media (max-width:760px){.timeline{grid-template-columns:1fr 1fr}}
+.why{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 30px;margin:26px 0 0;padding:0;list-style:none}
+.why li{display:flex;gap:14px;align-items:flex-start}
+.why .dot{flex:none;width:40px;height:40px;border-radius:50%;background:var(--red);display:grid;place-items:center;font-family:var(--f-display);color:var(--navy-deep);font-size:20px}
+.why b{display:block;font-family:var(--f-cond);font-size:23px;text-transform:uppercase}
+@media (max-width:760px){.why{grid-template-columns:1fr}}
+.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:40px}
+@media (max-width:860px){.contact{grid-template-columns:1fr}}
+.coords{display:flex;flex-direction:column;gap:18px;margin-top:22px}
+.coords small{display:block;font-family:var(--f-cond);font-weight:700;text-transform:uppercase;letter-spacing:.1em;font-size:16px;color:#FFB3A6}
+.coords p{font-size:22px;user-select:all}
+form.card{background:var(--paper);color:var(--navy);padding:28px;box-shadow:10px 10px 0 var(--red);display:flex;flex-direction:column;gap:16px;min-width:0}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-family:var(--f-cond);font-weight:700;text-transform:uppercase;letter-spacing:.05em;font-size:18px}
+.field input,.field select,.field textarea{font:inherit;font-size:19px;color:var(--navy);background:var(--white);border:2px solid var(--navy);border-radius:0;padding:12px 14px;min-height:54px;width:100%}
+.field textarea{min-height:130px;resize:vertical}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:560px){.row2{grid-template-columns:1fr}}
+.sent{font-family:var(--f-hand);font-size:24px;color:var(--red-ink)}
+
+/* adhérents */
+.tools{display:flex;flex-direction:column;gap:14px;background:var(--white);border:3px solid var(--navy);padding:20px}
+.search{display:flex;flex-direction:column;gap:6px;max-width:520px}
+.search label{font-family:var(--f-cond);font-weight:700;text-transform:uppercase;font-size:18px}
+.search input{font:inherit;font-size:20px;padding:12px 16px;min-height:56px;border:2px solid var(--navy);background:var(--paper);color:var(--navy)}
+.filters{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center}
+.filters .lab{font-family:var(--f-cond);font-weight:700;text-transform:uppercase;font-size:18px;min-width:70px}
+.chip{min-height:48px;padding:6px 18px;border-radius:999px;border:2px solid var(--navy);background:var(--white);font-family:var(--f-cond);font-weight:600;font-size:19px;cursor:pointer}
+.chip:hover{background:var(--paper)}
+.chip[aria-pressed="true"]{background:var(--navy);color:var(--white)}
+
+.count{font-family:var(--f-cond);font-weight:700;font-size:20px;text-transform:uppercase;margin-top:26px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:22px;margin-top:16px}
+.mcard{background:var(--white);border:3px solid var(--navy);padding:22px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.logo-ph{width:88px;height:88px;border-radius:50%;background:var(--navy);display:grid;place-items:center}
+.logo-ph svg{width:64px;height:64px}
+.mcard h3{font-family:var(--f-cond);font-weight:700;font-size:26px;line-height:1.1;text-transform:uppercase}
+.pills{display:flex;flex-wrap:wrap;gap:6px;font-family:var(--f-cond);font-weight:600;font-size:16px;text-transform:uppercase}
+.pills span{padding:3px 12px;border-radius:999px;border:2px solid var(--navy)}
+.pills span:first-child{background:var(--navy);color:var(--white)}
+.mcard .btn{margin-top:auto;align-self:flex-start;min-height:50px;font-size:18px;padding:10px 20px}
+.empty{font-size:21px;margin-top:20px}
+
+dialog{border:3px solid var(--navy);padding:0;max-width:min(720px,calc(100vw - 32px));width:100%;background:var(--white);color:var(--navy);box-shadow:12px 12px 0 var(--red)}
+dialog::backdrop{background:rgba(27,35,80,.6)}
+.dlg{padding:28px;display:flex;flex-direction:column;gap:14px;max-height:85vh;overflow:auto}
+.dlg .close{align-self:flex-end}
+.dlg dl{display:grid;grid-template-columns:auto 1fr;gap:8px 18px;margin:0;font-size:19px}
+.dlg dt{font-family:var(--f-cond);font-weight:700;text-transform:uppercase}
+.dlg dd{margin:0}
+.dlg .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media (max-width:560px){.dlg .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* événements */
+.month{margin-top:40px}
+.month h2{font-family:var(--f-display);font-weight:400;font-size:44px;text-transform:uppercase;border-bottom:4px solid var(--navy);padding-bottom:6px;margin-bottom:18px}
+.ev{display:grid;grid-template-columns:150px minmax(0,1fr) 200px;gap:24px;align-items:stretch;background:var(--white);border:3px solid var(--navy);margin-bottom:18px}
+.ev .date{background:var(--navy);color:var(--white);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:16px}
+.ev .date b{font-family:var(--f-display);font-weight:400;font-size:34px;line-height:1;text-transform:uppercase}
+.ev .body{padding:18px 0;min-width:0;display:flex;flex-direction:column;gap:8px}
+.ev h3{font-family:var(--f-display);font-weight:400;font-size:36px;line-height:1;text-transform:uppercase}
+.ev .info{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:18px}
+.ev .info b{font-family:var(--f-cond);text-transform:uppercase}
+.ev .poster{background:var(--paper-2);border-left:3px solid var(--navy);display:grid;place-items:center;padding:14px;text-align:center}
+.ev .poster svg{width:100px;height:100px}
+.ev .poster span{font-family:var(--f-cond);font-weight:600;font-size:15px;text-transform:uppercase}
+.ev .tbc{font-family:var(--f-hand);color:var(--red-ink);font-size:22px}
+@media (max-width:860px){
+  .ev{grid-template-columns:110px minmax(0,1fr);gap:16px}
+  .ev .poster{display:none}
+  .ev .body{padding:14px 14px 16px 0}
+  .ev h3{font-size:30px}
+  .ev .date b{font-size:26px}
+}
+@media (max-width:480px){
+  .ev{grid-template-columns:1fr;gap:0}
+  .ev .date{padding:10px}
+  .ev .body{padding:14px 16px 16px}
+}
+
+/* galerie */
+.albums{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:22px;margin-top:20px}
+.album{background:var(--white);border:3px solid var(--navy);padding:0;text-align:left;cursor:pointer;display:flex;flex-direction:column;min-width:0}
+.album:hover .ph{filter:brightness(1.1)}
+.ph{aspect-ratio:4/3;background:var(--navy);position:relative;overflow:hidden;display:grid;place-items:center;width:100%}
+.ph .dots{position:absolute;inset:0;background:radial-gradient(circle,var(--navy-2) 28%,transparent 31%) 0 0/9px 9px}
+.ph .dots.b{background:radial-gradient(circle,#F7A79A 26%,transparent 30%) 0 0/9px 9px;-webkit-mask:radial-gradient(circle at var(--x,30%) var(--y,40%),#000 0 30%,transparent 62%);mask:radial-gradient(circle at var(--x,30%) var(--y,40%),#000 0 30%,transparent 62%)}
+.ph em{position:relative;font-style:normal;font-family:var(--f-cond);font-weight:700;text-transform:uppercase;color:var(--white);font-size:17px;background:var(--navy-deep);padding:2px 10px}
+.album .txt{padding:16px 18px 18px}
+.album h3{font-family:var(--f-cond);font-weight:700;font-size:25px;text-transform:uppercase;line-height:1.1}
+
+footer{background:var(--navy-deep);color:#DADCEB;padding-block:40px calc(40px + env(safe-area-inset-bottom,0px));font-size:18px}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) repeat(2,minmax(0,1fr));gap:28px}
+footer svg{height:30px;width:auto;margin-bottom:12px}
+footer h3{font-family:var(--f-cond);font-weight:700;text-transform:uppercase;font-size:18px;color:#fff;margin-bottom:6px}
+footer nav{display:flex;flex-direction:column;gap:6px}
+@media (max-width:760px){footer .wrap{grid-template-columns:1fr}}
+
+
+/* encarts posés sur fond photo */
+.photo{position:relative;background-color:#3B5878;background-image:
+  radial-gradient(ellipse 18% 6% at 22% 61%, rgba(255,253,248,.55), transparent 70%),
+  radial-gradient(ellipse 10% 14% at 30% 52%, rgba(255,253,248,.5), transparent 70%),
+  radial-gradient(ellipse 8% 12% at 68% 50%, rgba(233,73,63,.55), transparent 70%),
+  radial-gradient(ellipse 22% 5% at 70% 60%, rgba(27,35,80,.6), transparent 70%),
+  radial-gradient(ellipse 60% 30% at 80% 18%, rgba(255,214,180,.75), transparent 70%),
+  linear-gradient(180deg,#B9C6CF 0%,#D9D2C4 36%,#8FA3B5 46%,#4C6886 58%,#2C4462 100%);
+  background-size:cover;background-position:center;overflow:hidden}
+.photo::before{content:"";position:absolute;inset:0;background:radial-gradient(circle,rgba(27,35,80,.18) 1px,transparent 1.6px) 0 0/5px 5px;pointer-events:none}
+.photo.has-img::before{display:none}
+.photo .ph-cap{position:absolute;right:var(--gut-r);bottom:14px;z-index:1;font-family:var(--f-cond);font-weight:700;font-size:15px;text-transform:uppercase;letter-spacing:.06em;background:rgba(27,35,80,.85);color:#fff;padding:4px 12px;border-radius:999px}
+.photo.has-img .ph-cap{display:none}
+.card-posed{position:relative;z-index:1;background:var(--paper);color:var(--navy);padding:34px 34px 30px;box-shadow:0 26px 50px -18px rgba(10,14,40,.55),0 2px 0 rgba(0,0,0,.05);min-width:0}
+.card-posed.tilt-l{transform:rotate(-1.2deg)}
+.card-posed.tilt-r{transform:rotate(1.6deg)}
+.card-posed::after{content:"";position:absolute;left:0;right:0;bottom:-11px;height:12px;background:inherit;-webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/18px 100%;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/18px 100%;transform:scaleY(-1)}
+.hero.photo{padding-block:80px 90px}
+@media (max-width:699px){
+  /* mobile : la photo devient un bandeau en haut, la carte se pose dessous sur le sable */
+  .photo{background-color:transparent;background-size:100% 230px;background-repeat:no-repeat;background-position:top center;padding-top:190px!important;padding-bottom:56px!important}
+  .photo::before{bottom:auto;height:230px}
+  .photo.has-img{background-size:100% 230px}
+  .photo .ph-cap{top:14px;bottom:auto;left:16px;right:auto;font-size:12px}
+  .photo .wrap,.photo .grid{gap:28px}
+  .card-posed,.card-posed.tilt-l,.card-posed.tilt-r{transform:none;padding:24px 22px 22px;background:var(--white);box-shadow:0 18px 36px -18px rgba(10,14,40,.5)}
+  .h-xl,.hero.photo h1,.hero.photo h2.h-xl{font-size:clamp(40px,11.5vw,58px);line-height:.98}
+  .card-posed p{font-size:18px;line-height:1.5}
+}
+.hero.photo .grid{align-items:end}
+.hero.photo h1,.hero.photo h2.h-xl{font-size:clamp(44px,6vw,84px)}
+.hero .next{border:0;box-shadow:0 26px 50px -18px rgba(10,14,40,.55);background:var(--white)}
+.join-band.photo{padding-block:90px}
+.join-band.photo .grid{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
+@media (max-width:860px){.join-band.photo .grid{grid-template-columns:1fr}}
+.pagehead.photo{padding-block:80px 90px}
+.pagehead.photo .card-posed{max-width:760px}
+@media (prefers-reduced-motion:no-preference){
+  .card-posed,.hero .next{animation:land .8s cubic-bezier(.2,.8,.2,1) both}
+  .hero .next{animation-delay:.15s}
+  @keyframes land{from{opacity:0;translate:0 26px;scale:.98}to{opacity:1;translate:0 0;scale:1}}
+}
+
+/* mouvements doux */
+.rv{transition:opacity .7s ease, transform .7s cubic-bezier(.2,.8,.2,1)}
+.rv.pre{opacity:0;transform:translateY(30px)}
+.next .art{animation:swimy 5s ease-in-out infinite}
+@keyframes swimy{0%,100%{transform:translateX(-8px) rotate(-2deg)}50%{transform:translateX(10px) rotate(2deg)}}
+.boat{position:absolute;width:0;height:0;transform-style:preserve-3d}
+.boat span{position:absolute;left:0;bottom:0;transform-origin:50% 100%;transform:translateX(-50%) rotateZ(calc(var(--rot,0deg) * -1)) rotateX(calc(var(--tilt,0deg) * -1)) scale(var(--pinS,1));display:block}
+.boat svg{width:26px;height:26px;display:block;animation:bob 3.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-4px) rotate(-5deg)}}
+.tile:hover .disc svg{animation:wiggle .6s ease-in-out}
+@keyframes wiggle{30%{transform:rotate(-10deg)}70%{transform:rotate(8deg)}}
+
+/* tickets qui s'envolent */
+.deckscene{position:relative;height:560vh;background:var(--navy);color:var(--white)}
+.deckscene .stage{position:sticky;top:81px;height:calc(100vh - 81px);overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:center;gap:4vw;padding:24px var(--gut-r) 24px var(--gut);max-width:1300px;margin:0 auto}
+.ag-intro{min-width:0}
+.ag-intro .tag{color:#FFB3A6}
+.ag-intro h1{margin:10px 0 16px}
+.ag-intro h1 em{font-style:normal;color:var(--red)}
+.ag-intro p{color:#E7E3F2}
+.ag-count{font-family:var(--f-display);font-size:42px;margin:20px 0 14px}
+.ag-count small{font-family:var(--f-cond);font-size:18px;letter-spacing:.1em;text-transform:uppercase;margin-left:10px;color:#C9CCE0}
+.ag-intro .btn{background:transparent;border-color:var(--white)}
+.ag-intro .btn:hover{background:var(--navy-deep)}
+.deck{position:relative;height:100%;min-height:0;perspective:1200px}
+.ticket{position:absolute;left:50%;top:50%;width:min(400px,84vw);height:min(540px,62vh);transform:translate(-50%,-50%);background:var(--white);color:var(--navy);padding:26px 26px 44px;display:flex;flex-direction:column;gap:12px;will-change:transform;
+  -webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/18px 100%;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/18px 100%}
+.ticket.t-red{background:var(--red);color:var(--navy-deep)}
+.ticket.t-paper{background:var(--paper)}
+.ticket .when{font-family:var(--f-cond);font-weight:700;text-transform:uppercase;letter-spacing:.1em;font-size:18px;display:flex;justify-content:space-between;gap:10px;border-bottom:2px dashed currentColor;padding-bottom:10px}
+.ticket h3{font-family:var(--f-display);font-weight:400;font-size:clamp(40px,4.6vw,62px);line-height:.92;text-transform:uppercase;text-wrap:balance}
+.ticket p{font-size:18px}
+.ticket .art{flex:1;min-height:0;display:grid;place-items:center}
+.ticket .art svg{max-height:100%;width:62%}
+.ticket .tbc{font-family:var(--f-hand);font-size:23px;color:var(--red-ink)}
+.ticket.t-red .tbc{color:var(--navy-deep)}
+.ticket.t-red .art svg{filter:brightness(0) saturate(100%) invert(14%) sepia(30%) saturate(2000%) hue-rotate(210deg)}
+@media (max-width:860px){
+  .deckscene .stage{grid-template-columns:1fr;grid-template-rows:auto 1fr;align-content:start;gap:6px;padding-top:16px}
+  .ag-intro h1{font-size:clamp(40px,11vw,64px);margin:4px 0 4px}
+  .ag-intro p.lead{display:none}
+  .ag-count{font-size:28px;margin:4px 0}
+  .ag-intro .btn{min-height:44px;font-size:16px;padding:6px 16px}
+  .ticket{height:min(430px,52vh)}
+}
+.list-head{padding-block:64px 0}
+
+/* espace bureau */
+.adm-login{max-width:520px;margin:0 auto;background:var(--white);border:3px solid var(--navy);padding:30px;box-shadow:10px 10px 0 var(--red);display:flex;flex-direction:column;gap:16px}
+.adm{display:grid;grid-template-columns:260px minmax(0,1fr);gap:28px;align-items:start}
+@media (max-width:860px){.adm{grid-template-columns:1fr}}
+.adm-side{background:var(--navy);color:var(--white);padding:18px;display:flex;flex-direction:column;gap:8px;position:sticky;top:100px}
+@media (max-width:860px){.adm-side{position:static;flex-direction:row;flex-wrap:wrap}}
+.adm-side p{font-family:var(--f-cond);font-weight:600;font-size:16px;color:#C9CCE0;margin-bottom:6px;width:100%}
+.adm-side button{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:52px;padding:8px 16px;border:2px solid transparent;background:transparent;color:var(--white);font-family:var(--f-cond);font-weight:700;font-size:21px;text-transform:uppercase;text-align:left;cursor:pointer;border-radius:999px}
+.adm-side button:hover{border-color:var(--white)}
+.adm-side button[aria-current="true"]{background:var(--white);color:var(--navy)}
+.adm-side button small{font-size:16px;background:var(--red-btn);color:#fff;border-radius:999px;padding:1px 9px}
+.adm-side .sep{height:2px;background:rgba(255,255,255,.25);margin:8px 0;width:100%}
+.adm-main{min-width:0;display:flex;flex-direction:column;gap:18px}
+.adm-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px}
+.adm-list{display:flex;flex-direction:column;gap:10px}
+.adm-row{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:16px;align-items:center;background:var(--white);border:2px solid var(--navy);padding:12px 14px}
+.adm-row .thumb{width:64px;height:64px;background:var(--navy);display:grid;place-items:center;overflow:hidden}
+.adm-row .thumb img{width:100%;height:100%;object-fit:cover}
+.adm-row .thumb svg{width:46px;height:46px}
+.adm-row h3{font-family:var(--f-cond);font-weight:700;font-size:23px;line-height:1.15;text-transform:uppercase}
+.adm-row .sub{font-size:16px;color:var(--muted)}
+.adm-row .acts{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+.adm-row .btn{min-height:46px;font-size:17px;padding:8px 18px}
+.st{display:inline-block;font-family:var(--f-cond);font-weight:700;font-size:14px;text-transform:uppercase;letter-spacing:.06em;padding:2px 10px;border-radius:999px;margin-left:8px;vertical-align:middle}
+.st.on{background:#DDEBD3;color:#1F4D1A}
+.st.off{background:var(--paper-2);color:var(--muted)}
+.st.ex{background:var(--paper);color:var(--red-ink);border:1.5px solid var(--red-ink)}
+@media (max-width:620px){.adm-row{grid-template-columns:52px minmax(0,1fr)}.adm-row .thumb{width:52px;height:52px}.adm-row .acts{grid-column:1/-1;justify-content:flex-start}}
+.adm-form{background:var(--white);border:3px solid var(--navy);padding:26px;display:flex;flex-direction:column;gap:16px;box-shadow:8px 8px 0 var(--red)}
+.check{display:flex;align-items:center;gap:12px;font-size:19px;font-weight:600}
+.check input{width:28px;height:28px;accent-color:var(--navy)}
+.imgprev{max-width:260px;border:2px solid var(--navy)}
+.adm-note{font-size:16px;color:var(--muted)}
+.toast{position:fixed;left:50%;bottom:max(24px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--navy-deep);color:#fff;font-family:var(--f-cond);font-weight:700;font-size:20px;padding:12px 24px;border-radius:999px;z-index:95;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.news{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:30px}
+@media (max-width:900px){.news{grid-template-columns:1fr}}
+.post{background:var(--white);border:3px solid var(--navy);display:flex;flex-direction:column;min-width:0}
+.post .pic{aspect-ratio:16/10;background:var(--navy);display:grid;place-items:center;overflow:hidden}
+.post .pic img{width:100%;height:100%;object-fit:cover}
+.post .pic svg{width:46%;height:auto}
+.post .txt{padding:18px 20px 22px;display:flex;flex-direction:column;gap:8px}
+.post h3{font-family:var(--f-cond);font-weight:700;font-size:26px;line-height:1.1;text-transform:uppercase}
+.post time{font-family:var(--f-cond);font-weight:700;color:var(--red-ink);text-transform:uppercase;letter-spacing:.06em;font-size:16px}
+
+@media (prefers-reduced-motion:reduce){
+  .deckscene{display:none}
+  .rv,.rv.pre{opacity:1;transform:none;transition:none}
+  .next .art,.boat svg,.tile:hover .disc svg{animation:none}
+  .view.on{animation:none}
+  .tile{transition:none}
+  .vhero .scrollme svg,.vcard,.vsteps{animation:none;transition:none}
+}
+/* mobile : un dessin plus fin et plus léger */
+@media (max-width:699px){
+  body{font-size:17px}
+  .lead{font-size:18px}
+  .btn{min-height:46px;padding:9px 20px;font-size:17px}
+  .menu-btn{min-height:44px;font-size:17px;padding:0 18px}
+  nav.tabs a{font-size:20px;min-height:50px}
+  .next,.tile,.block,.tools,.mcard,.album,.post,.ev,dialog,.adm-form,.adm-login{border-width:2px}
+  .next{box-shadow:6px 6px 0 var(--red)}
+  form.card{box-shadow:6px 6px 0 var(--red);padding:20px}
+  .tools{padding:16px;gap:12px}
+  .search label,.filters .lab{font-size:14px;letter-spacing:.08em}
+  .search input{font-size:17px;min-height:46px;padding:8px 12px;border-width:1.5px}
+  .filters{gap:6px}
+  .filters .lab{flex-basis:100%;min-width:0;margin-top:6px}
+  .chip{min-height:38px;padding:3px 14px;font-size:16px;border-width:1.5px}
+  .mcard{padding:18px}
+  .mcard h3{font-size:22px}
+  .mcard .btn{min-height:42px;font-size:16px;padding:6px 16px}
+  .h-l{font-size:clamp(34px,10vw,48px)}
+  .field input,.field select,.field textarea{font-size:17px;border-width:1.5px}  section{padding-block:40px}
+  .pagehead{padding-block:30px 18px}
+  .cards{gap:12px}
+  .mcard{display:grid;grid-template-columns:56px minmax(0,1fr);column-gap:14px;row-gap:6px;padding:14px;align-items:start}
+  .mcard .logo-ph{width:56px;height:56px;grid-row:span 3}
+  .mcard .logo-ph svg{width:40px;height:40px}
+  .mcard h3{font-size:20px}
+  .mcard p{font-size:15px;line-height:1.45}
+  .pills{font-size:13px;gap:4px}
+  .pills span{padding:1px 9px;border-width:1.5px}
+  .mcard .btn{grid-column:2;justify-self:start;min-height:38px;font-size:15px;padding:4px 16px}
+  .tiles{gap:12px;margin-top:20px}
+  .tile{display:grid;grid-template-columns:52px minmax(0,1fr);column-gap:14px;row-gap:4px;padding:16px;align-items:start}
+  .tile .disc{width:52px;height:52px;grid-row:span 3}
+  .tile .disc svg{width:38px;height:38px}
+  .tile h3{font-size:21px}
+  .tile p{font-size:15px;line-height:1.45}
+  .tile .go{font-size:15px}
+  .blocks{gap:12px}
+  .block{padding:16px}
+  .block p{font-size:16px}
+}
+.suivez{padding-block:56px;border-top:3px solid var(--navy)}
+.suivez-in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px 32px}
+.soc-btns{display:flex;flex-wrap:wrap;gap:12px}
+.soc{display:inline-flex;align-items:center;gap:10px;background:var(--navy);color:var(--white);text-decoration:none;font-family:var(--f-cond);font-weight:700;font-size:20px;text-transform:uppercase;letter-spacing:.04em;padding:10px 22px 10px 12px;border-radius:999px;--soc-bg:#27316B}
+.soc:hover{background:var(--red-btn);--soc-bg:#C8303F}
+/* pages d'un commerce et d'un événement */
+.detail-id{display:flex;gap:22px;align-items:center;margin-bottom:22px}.page-detail .tag{margin-bottom:12px}.page-detail h1{overflow-wrap:anywhere}.detail-id .logo-ph{flex:0 0 96px;width:96px;height:96px}
+.detail-body{max-width:46em}.detail-body dl{display:grid;grid-template-columns:max-content 1fr;gap:10px 22px;margin-top:18px;font-size:18px}.detail-body dt{font-family:var(--f-cond);font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--navy)}
+.ev-detail{display:grid;grid-template-columns:1.4fr 1fr;gap:40px;align-items:start}.ev-detail .info{display:flex;flex-wrap:wrap;gap:8px 24px;margin:14px 0;font-size:18px}.ev-poster{width:100%;aspect-ratio:3/4;object-fit:cover;border:3px solid var(--navy);box-shadow:8px 8px 0 var(--navy);display:grid;place-items:center;text-align:center;background:var(--white)}
+.ev-poster svg{width:120px;height:120px}
+.page-detail h1 a,.ev h3 a{color:inherit;text-decoration:none}.ev h3 a:hover{text-decoration:underline}
+@media (max-width:699px){.ev-detail{grid-template-columns:1fr;gap:24px}.detail-id .logo-ph{flex-basis:68px;width:68px;height:68px}.detail-body dl{grid-template-columns:1fr;gap:2px;font-size:17px}.detail-body dd{margin:0 0 10px}}
+@media (max-width:699px){.suivez{padding-block:32px;border-top-width:2px}.soc{flex:1;justify-content:center;font-size:17px}}
+@media (max-width:600px){header.top .wrap{padding-left:26px;padding-right:26px}}
+</style>
+<link rel="canonical" href="https://ucaarzon.fr/survol/adherents/">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:type" content="website"><meta property="og:locale" content="fr_FR"><meta property="og:site_name" content="UCAA Arzon">
+<meta property="og:title" content="Nos commerçants et artisans · UCAA Arzon"><meta property="og:description" content="Les restaurants, boutiques et artisans membres de l&#39;UCAA au Port du Crouesty, à Port-Navalo, au bourg d&#39;Arzon et à Tumiac : adresses, horaires, contacts."><meta property="og:url" content="https://ucaarzon.fr/survol/adherents/"><meta property="og:image" content="https://ucaarzon.fr/images/arzon-accueil.jpg">
+<script>window.UCAA_PAGES = {"adherents":["etablissement-exemple-1","etablissement-exemple-2","etablissement-exemple-3","etablissement-exemple-4","etablissement-exemple-5","etablissement-exemple-6","etablissement-exemple-7","etablissement-exemple-8","etablissement-exemple-9","etablissement-exemple-10"],"evenements":["lundi-matin-du-crouesty","vendredis-des-artisans","marinieres-gourmandes","jours-fous","mille-sabords","nocturne","brocantes","escale-du-pere-noel","foulees-arzonnaises"]}; window.UCAA_DEMO = 1; window.UCAA_ADMIN = 'bureau.html';</script>
+</head>
+<body>
+<style>.pv-bar{position:fixed;right:16px;bottom:16px;z-index:99;display:flex;flex-direction:column;align-items:flex-end;gap:8px}.pv-bar a{font:600 15px Outfit,'Barlow Condensed',sans-serif;padding:10px 18px;border-radius:999px;text-decoration:none;box-shadow:0 8px 20px rgba(0,0,0,.25);white-space:nowrap}.pv-bar .pv-b{background:#fff;color:#27316b;border:2px solid #27316b}.pv-bar .pv-o{color:#fff;background:#27316B}.pv-bar .pv-s{display:none}@media (max-width:699px){.pv-bar{left:10px;right:10px;bottom:10px;flex-direction:row;justify-content:space-between;gap:8px}.pv-bar a{font-size:13px;padding:8px 12px;flex:1;text-align:center}.pv-bar .pv-l{display:none}.pv-bar .pv-s{display:inline}.vhero{padding-bottom:64px!important}.vcard{bottom:62px!important}}</style><div class="pv-bar"><a class="pv-b" href="../../bureau.html">Espace bureau (démo)</a><a class="pv-o" href="../../adherents/"><span class="pv-l">Aperçu : voir la version institutionnelle</span><span class="pv-s">Version institutionnelle</span> →</a></div>
+
+
+<div class="grain" aria-hidden="true"></div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../" aria-label="UCAA, accueil">
+      <svg viewBox="70 80 1436 412" aria-hidden="true"><path fill="#27316b" d="M397.87,289.12c0,68.25-55.53,123.78-123.78,123.78s-123.78-55.53-123.78-123.78V92.48h-72.86v196.64c0,108.43,88.21,196.64,196.64,196.64s196.64-88.21,196.64-196.64V92.48h-72.86v196.64Z"/><path fill="#27316b" d="M584.29,289.12c0-68.25,55.53-123.78,123.78-123.78h56.27v-76.07h-62.68c-108.43,0-196.64,88.21-196.64,196.64s88.21,196.64,196.64,196.64h365.9v-69.65h-359.48c-68.25,0-123.78-55.53-123.78-123.78Z"/><path fill="#27316b" d="M1498.01,296.23v-12.43c0-108.98-88.66-197.64-197.64-197.64s-197.64,88.66-197.64,197.64v49.87l.2,10.34v138.6h74.43v-71.22h246.48v71.22h74.43v-186.38h-.25ZM1423.84,333.62v5.81h-246.48l-.33-56.05c.23-67.79,55.56-122.94,123.35-122.94s123.12,55.15,123.34,122.94l.13,50.24Z"/><path fill="#d9384b" d="M1066.49,289.27v-56c0-77.93-63.4-141.32-141.32-141.32s-141.32,63.4-141.32,141.32v56h-.22v81.67h68.52v-37.01h146.06v37.01h68.52v-81.67h-.24ZM852.24,233.27c0-40.21,32.72-72.93,72.93-72.93s72.93,32.72,72.93,72.93v32.27h-145.86v-32.27Z"/></svg>
+      <span>Commerçants &amp; artisans<br>d'Arzon</span>
+    </a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="tabs">Menu</button>
+    <nav class="tabs" id="tabs" aria-label="Rubriques">
+      <a href="../association/">Qui sommes-nous ?</a>
+      <a href="../adherents/">Adhérents</a>
+      <a href="../evenements/">Événements</a>
+      <a href="../galerie/">Galerie photos</a>
+      <a href="../association/#adherer" class="cta">Adhérer</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<!-- ============ ACCUEIL ============ -->
+
+
+<!-- ============ QUI SOMMES-NOUS ============ -->
+
+
+<!-- ============ ADHÉRENTS ============ -->
+<div class="view on" id="v-adherents">
+  <div class="crumb"><div class="wrap"><a href="../">Accueil</a> › Adhérents</div></div>
+  <section class="pagehead">
+    <div class="wrap">
+      <p class="tag">Adhérents</p>
+      <h1 class="h-xl">Nos commerçants et artisans</h1>
+      <p class="lead">Cherchez par nom, par lieu ou par métier. Chaque fiche donne les coordonnées, les réseaux et le site internet.</p>
+    </div>
+  </section>
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="tools">
+        <div class="search"><label for="q">Chercher un nom</label><input id="q" type="search" placeholder="Ex. : boulangerie"></div>
+        <div class="filters" id="fz" role="group" aria-label="Filtrer par lieu"><span class="lab">Où ?</span></div>
+        <div class="filters" id="fc" role="group" aria-label="Filtrer par métier"><span class="lab">Quoi ?</span></div>
+      </div>
+      <p class="count" id="count" aria-live="polite"></p>
+      <div class="cards" id="cards"></div>
+      
+    </div>
+  </section>
+</div>
+
+<!-- ============ ÉVÉNEMENTS ============ -->
+
+
+<!-- ============ ESPACE BUREAU ============ -->
+
+
+<!-- ============ GALERIE ============ -->
+
+
+<!-- ============ FICHE D'UN COMMERCE ============ -->
+<div class="view" id="v-fiche">
+  <div class="crumb"><div class="wrap"><a href="../">Accueil</a> › <a href="../adherents/">Adhérents</a> › <span id="fiche-crumb"></span></div></div>
+  <section class="pagehead"><div class="wrap page-detail" id="fiche"></div></section>
+</div>
+
+<!-- ============ PAGE D'UN ÉVÉNEMENT ============ -->
+
+
+<!-- ============ PAGE INTROUVABLE ============ -->
+
+</main>
+
+<dialog id="dlg" aria-label="Détail"><div class="dlg" id="dlgbody"></div></dialog>
+
+<section class="suivez" data-soc-band hidden>
+  <div class="wrap suivez-in">
+    <div><p class="tag">Restons en contact</p><h2 class="h-l">Suivez-nous</h2><p class="hand">les animations, les nouveautés, les photos</p></div>
+    <div class="soc-btns"><a class="soc" data-soc="facebook" href="#" target="_blank" rel="noopener" hidden><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="currentColor"/><path d="M13.4 19.5v-6.2h2.1l.3-2.4h-2.4V9.4c0-.7.2-1.2 1.2-1.2h1.3V6.1c-.2 0-1-.1-1.9-.1-1.9 0-3.2 1.2-3.2 3.3v1.7H8.7v2.4h2.1v6.2z" fill="var(--soc-bg,#27316b)"/></svg><span>Facebook</span></a><a class="soc" data-soc="instagram" href="#" target="_blank" rel="noopener" hidden><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="6" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="12" r="4.3" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="17.4" cy="6.6" r="1.4" fill="currentColor"/></svg><span>Instagram</span></a></div>
+  </div>
+</section>
+<footer>
+  <div class="wrap">
+    <div>
+      <svg viewBox="70 80 1436 412" role="img" aria-label="UCAA"><path fill="#fff" d="M397.87,289.12c0,68.25-55.53,123.78-123.78,123.78s-123.78-55.53-123.78-123.78V92.48h-72.86v196.64c0,108.43,88.21,196.64,196.64,196.64s196.64-88.21,196.64-196.64V92.48h-72.86v196.64Z"/><path fill="#fff" d="M584.29,289.12c0-68.25,55.53-123.78,123.78-123.78h56.27v-76.07h-62.68c-108.43,0-196.64,88.21-196.64,196.64s88.21,196.64,196.64,196.64h365.9v-69.65h-359.48c-68.25,0-123.78-55.53-123.78-123.78Z"/><path fill="#fff" d="M1498.01,296.23v-12.43c0-108.98-88.66-197.64-197.64-197.64s-197.64,88.66-197.64,197.64v49.87l.2,10.34v138.6h74.43v-71.22h246.48v71.22h74.43v-186.38h-.25ZM1423.84,333.62v5.81h-246.48l-.33-56.05c.23-67.79,55.56-122.94,123.35-122.94s123.12,55.15,123.34,122.94l.13,50.24Z"/><path fill="#E9493F" d="M1066.49,289.27v-56c0-77.93-63.4-141.32-141.32-141.32s-141.32,63.4-141.32,141.32v56h-.22v81.67h68.52v-37.01h146.06v37.01h68.52v-81.67h-.24ZM852.24,233.27c0-40.21,32.72-72.93,72.93-72.93s72.93,32.72,72.93,72.93v32.27h-145.86v-32.27Z"/></svg>
+      <p>Union des Commerçants et Artisans d'Arzon<br>BP 47, Port du Crouesty, 56640 Arzon<br><span data-txt="telephone">06 64 10 63 73</span> · <span data-txt="email">ucaa@wanadoo.fr</span></p>
+    </div>
+    <div><h3>Rubriques</h3><nav aria-label="Rubriques, pied de page"><a href="../association/">Qui sommes-nous ?</a><a href="../adherents/">Adhérents</a><a href="../evenements/">Événements</a><a href="../galerie/">Galerie photos</a></nav></div>
+    <div><h3>Informations</h3><nav aria-label="Informations"><a href="../../mentions-legales.html#mentions">Mentions légales</a><a href="../../mentions-legales.html#confidentialite">Données personnelles</a><a href="../../mentions-legales.html#cookies">Cookies</a><a href="#admin">Espace bureau (admin)</a></nav></div>
+  </div>
+</footer>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <filter id="ink" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="3" result="d"/>
+      <feTurbulence type="fractalNoise" baseFrequency="1.6" numOctaves="1" seed="9" result="s"/>
+      <feColorMatrix in="s" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.4 1.55" result="sm"/>
+      <feComposite in="d" in2="sm" operator="in"/>
+    </filter>
+    <symbol id="fish" viewBox="0 0 300 120"><g filter="url(#ink)" fill="#E9493F"><path d="M18 62 C60 18 150 10 214 44 L262 14 C256 40 256 78 262 106 L214 76 C150 112 60 104 18 62 Z"/><g fill="none" stroke="#F2EBDD" stroke-width="3" stroke-linecap="round"><path d="M70 40 C78 60 78 66 70 86"/><path d="M96 34 q10 28 0 56"/><path d="M122 32 q10 30 0 60"/><path d="M148 34 q10 28 0 56"/><path d="M174 40 q8 22 0 44"/><path d="M60 62 h140" stroke-dasharray="6 7"/></g><circle cx="42" cy="56" r="8" fill="#F2EBDD"/><circle cx="42" cy="56" r="4"/></g></symbol>
+    <symbol id="fishsq" viewBox="0 -40 300 200"><use href="#fish" width="300" height="120"/></symbol>
+    <symbol id="oyster" viewBox="0 0 200 200"><g filter="url(#ink)"><path fill="#E9493F" d="M100 12 C150 10 192 50 186 104 C180 160 140 192 96 188 C46 184 10 146 14 96 C18 44 56 14 100 12Z"/><g fill="none" stroke="#F2EBDD" stroke-width="4" stroke-linecap="round"><path d="M100 34 C138 34 166 64 162 104 C158 146 128 168 98 166 C60 164 36 136 38 98 C40 60 66 36 100 34Z"/><path d="M100 58 C126 58 142 78 140 104 C138 132 118 146 98 144 C74 142 60 124 62 100 C64 76 80 60 100 58Z"/></g><ellipse cx="100" cy="102" rx="24" ry="20" fill="#F2EBDD"/><ellipse cx="104" cy="98" rx="10" ry="8" fill="#E9493F"/></g></symbol>
+    <symbol id="mariniere" viewBox="0 0 200 200"><defs><clipPath id="tee"><path d="M66 18 L40 26 L8 62 L32 86 L50 70 L50 188 L150 188 L150 70 L168 86 L192 62 L160 26 L134 18 C128 34 72 34 66 18Z"/></clipPath></defs><g filter="url(#ink)"><path fill="#FFFDF8" d="M66 18 L40 26 L8 62 L32 86 L50 70 L50 188 L150 188 L150 70 L168 86 L192 62 L160 26 L134 18 C128 34 72 34 66 18Z"/><g clip-path="url(#tee)" fill="#27316B"><rect x="0" y="44" width="200" height="10"/><rect x="0" y="68" width="200" height="10"/><rect x="0" y="92" width="200" height="10"/><rect x="0" y="116" width="200" height="10"/><rect x="0" y="140" width="200" height="10"/><rect x="0" y="164" width="200" height="10"/></g><path fill="none" stroke="#E9493F" stroke-width="5" d="M66 18 L40 26 L8 62 L32 86 L50 70 L50 188 L150 188 L150 70 L168 86 L192 62 L160 26 L134 18 C128 34 72 34 66 18Z"/></g></symbol>
+    <symbol id="bread" viewBox="0 0 200 200"><g filter="url(#ink)" transform="rotate(-28 100 100)"><path fill="#E9493F" d="M16 100 C16 78 40 72 100 72 C160 72 184 78 184 100 C184 122 160 128 100 128 C40 128 16 122 16 100Z"/><g fill="none" stroke="#F2EBDD" stroke-width="5" stroke-linecap="round"><path d="M44 92 l18 -10"/><path d="M76 96 l22 -14"/><path d="M110 96 l22 -14"/><path d="M144 94 l16 -10"/></g></g></symbol>
+    <symbol id="sail" viewBox="0 0 200 200"><g filter="url(#ink)"><path fill="#E9493F" d="M104 16 L104 140 L176 140 Z"/><path fill="#FFFDF8" stroke="#E9493F" stroke-width="4" d="M96 30 L96 140 L36 140 Z"/><rect x="98" y="12" width="5" height="136" fill="#FFFDF8"/><path fill="#FFFDF8" d="M24 150 L180 150 L160 178 L44 178 Z"/></g></symbol>
+    <symbol id="star" viewBox="0 0 200 200"><g filter="url(#ink)" fill="#E9493F"><path d="M100 10 L118 76 L188 70 L130 110 L156 178 L100 136 L44 178 L70 110 L12 70 L82 76Z"/></g></symbol>
+    <symbol id="runner" viewBox="0 0 200 200"><g filter="url(#ink)" fill="none" stroke="#E9493F" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"><circle cx="122" cy="34" r="16" fill="#E9493F" stroke="none"/><path d="M112 62 L94 112 L120 140 L114 186"/><path d="M94 112 L60 132 L40 120"/><path d="M110 70 L146 96 L170 84"/><path d="M106 70 L74 76 L58 100"/></g></symbol>
+    <symbol id="lantern" viewBox="0 0 200 200"><g filter="url(#ink)"><path d="M100 8 v24" stroke="#FFFDF8" stroke-width="6"/><path fill="#FFFDF8" d="M70 34 h60 l10 20 h-80z"/><rect x="66" y="54" width="68" height="100" fill="#E9493F"/><path d="M100 70 c18 22 14 48 0 64 c-14 -16 -18 -42 0 -64z" fill="#FFFDF8"/><path fill="#FFFDF8" d="M58 154 h84 l-10 22 h-64z"/></g></symbol>
+  </defs>
+</svg>
+
+<script>
+(() => {
+const $ = (s, r=document) => r.querySelector(s) || document.createElement('div');
+const $$ = (s, r=document) => [...r.querySelectorAll(s)];
+const SVGNS = 'http://www.w3.org/2000/svg';
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const esc = v => String(v ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const clamp = (v,a=0,b=1) => Math.min(b, Math.max(a, v));
+const ease = t => t<.5 ? 4*t*t*t : 1 - Math.pow(-2*t+2,3)/2;
+
+try{
+  const c = document.createElement('canvas'); c.width = c.height = 220;
+  const x = c.getContext('2d'); const d = x.createImageData(220,220);
+  for(let i=0;i<d.data.length;i+=4){ const v = 200 + Math.random()*55; d.data[i]=v; d.data[i+1]=v*.98; d.data[i+2]=v*.93; d.data[i+3]=Math.random()<.5?36:14; }
+  x.putImageData(d,0,0); $('.grain').style.backgroundImage = `url(${c.toDataURL()})`;
+}catch(e){}
+
+/* ——— référentiels ——— */
+const ZONES = [
+  {x:-18, y:340, name:'Port-Navalo', art:'lighthouse', text:"Le bout de la presqu'île, face à Locmariaquer. Le phare, la jetée, les terrasses et les bateaux vers les îles du Golfe."},
+  {x:281, y:460, name:'Port du Crouesty', art:'boats', text:"Le grand port de plaisance : quais, boutiques, restaurants, chantiers. C'est ici qu'a lieu le Lundi Matin du Crouesty."},
+  {x:411, y:345, name:'Arzon bourg', art:'church', text:"L'église, la place et les commerces de tous les jours."},
+  {x:775, y:285, name:'Tumiac', art:'mound', text:"Autour de la butte de César, qui domine le Golfe : les hameaux et les ateliers."},
+];
+/* la plupart des adhérents sont des restaurants et des boutiques : ils passent en tête */
+const CATS = [['Restaurants & bars','oyster'],['Boutiques','mariniere'],['Poissonnerie & marée','fishsq'],['Boulangerie & épicerie','bread'],['Nautisme & artisans','sail']];
+const ARTS = [['star','Étoile'],['fishsq','Poisson'],['oyster','Huître'],['mariniere','Marinière'],['bread','Baguette'],['sail','Voilier'],['lantern','Lanterne'],['runner','Coureur']];
+
+/* ——— contenus : exemples, puis ce que le bureau saisit dans l'espace admin ——— */
+const BASE = document.documentElement.dataset.base || '';
+/* adresses : une vraie page par rubrique, par commerce et par événement (générées par build.js) */
+const ROOT = document.documentElement.dataset.root || './';
+const PAGE = document.documentElement.dataset.page || 'accueil';
+const SLUG = document.documentElement.dataset.slug || '';
+const PAGES = window.UCAA_PAGES || {adherents:[], evenements:[]};
+const U = p => ROOT + p + (window.UCAA_INDEX && (p === '' || p.endsWith('/')) ? 'index.html' : '');
+const slugify = s => String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/&/g,' et ').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'') || 'page';
+const withSlugs = (list, key) => { const seen = {}; return list.map(o => { let s = slugify(o.adresse_page || o[key]); if(seen[s]){ seen[s]++; s += '-' + seen[s]; } else seen[s] = 1; return {...o, _slug:s}; }); };
+const ficheURL = m => PAGES.adherents.includes(m.slug) ? U('adherents/' + m.slug + '/') : U('adherents/') + '?fiche=' + encodeURIComponent(m.slug);
+const evURL = e => PAGES.evenements.includes(e.slug) ? U('evenements/' + e.slug + '/') : U('evenements/') + '?evenement=' + encodeURIComponent(e.slug);
+let DB = {posts:[], events:[], members:[], albums:[], site:{}};
+let SITE = {};
+function toast(msg){ const t = document.createElement('div'); t.className='toast'; t.setAttribute('role','status'); t.textContent = msg; document.body.appendChild(t); setTimeout(()=>t.remove(), 2600); }
+const pub = k => DB[k].filter(o => o.pub);
+const fmtDate = iso => { if(!iso) return ''; const d = new Date(iso+'T12:00:00'); return isNaN(d) ? iso : d.toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'}); };
+const icon = (art, extra='') => `<svg viewBox="0 0 200 200" ${extra}><use href="#${art}"/></svg>`;
+/* contenus : fichiers contenu/*.json, remplis par le bureau dans l'espace /admin (Decap CMS) */
+/* démo de l'aperçu : l'espace bureau de démonstration enregistre dans le navigateur */
+const demoJSON = f => { if(!window.UCAA_DEMO) return null; try{ const v = localStorage.getItem('ucaa-demo:' + f); return v ? JSON.parse(v) : null; }catch(e){ return null; } };
+const getJSON = f => demoJSON(f) ? Promise.resolve(demoJSON(f)) : fetch(BASE + 'contenu/' + f + '.json', {cache:'no-cache'}).then(r => r.ok ? r.json() : {}).catch(() => ({}));
+const img = p => !p ? '' : (/^(https?:|data:)/.test(p) ? p : BASE + String(p).replace(/^\//,''));
+async function load(){
+  const [a, e, m, al, s] = await Promise.all(['actualites','evenements','adherents','albums','site'].map(getJSON));
+  const on = o => o.publie !== false;
+  DB.posts = (a.actualites||[]).map((o,i) => ({id:'p'+i, title:o.titre||'', date:o.date ? String(o.date).slice(0,10) : '', text:o.texte||'', img:img(o.photo), pub:on(o)}));
+  DB.events = withSlugs((e.evenements||[]).filter(on), 'titre').map((o,i) => ({id:'e'+i, slug:o._slug, title:o.titre||'', when:o.quand||'', group:o.rubrique||'', where:o.lieu||'', hours:o.horaires||'', text:o.description||'', art:o.dessin||'star', poster:img(o.affiche), tbc:o.note||'', une:!!o.a_la_une, pub:on(o)}));
+  const defZone = (ZONES.find(z => z.name==='Port du Crouesty') || ZONES[0]).name;
+  DB.members = withSlugs((m.adherents||[]).filter(on), 'nom').map((o,i) => {
+    let c = CATS.findIndex(x => x[0]===o.categorie); if(c < 0) c = 0;
+    const z = ZONES.some(x => x.name===o.quartier) ? o.quartier : defZone;
+    return {id:'m'+i, slug:o._slug, name:o.nom||'', cat:String(c), zone:z, addr:o.adresse||'', tel:o.telephone||'', mail:o.email||'', site:o.site||'', fb:o.facebook||'', ig:o.instagram||'', hours:o.horaires||'', desc:o.description||'', logo:img(o.logo), pub:on(o)};
+  });
+  DB.albums = (al.albums||[]).map((o,i) => {
+    const ph = (o.photos||[]).map(x => img(typeof x==='string' ? x : (x && x.photo))).filter(Boolean);
+    return {id:'a'+i, title:o.titre||'', year:String(o.annee||''), img:img(o.couverture) || ph[0] || '', photos:ph, count:String(ph.length || '…'), pub:on(o)};
+  });
+  SITE = s || {};
+  DB.site = {hero:img(SITE.photo_accueil), join:img(SITE.photo_adherer), qui:img(SITE.photo_qui)};
+}
+function renderSite(){
+  $$('[data-txt]').forEach(el => { const v = SITE[el.dataset.txt]; if(v) el.textContent = v; });
+  const nx = document.querySelector('aside.next');
+  if(nx){ const evs = pub('events'); const e = evs.find(x => x.une) || evs[0];
+    if(e){ nx.querySelector('h2').textContent = e.title; const ps = nx.querySelectorAll('p');
+      if(ps[1]) ps[1].textContent = [e.when, e.where, e.hours].filter(Boolean).join(' · ');
+      if(ps[2]) ps[2].textContent = e.tbc || e.text; } }
+  $$('[data-soc]').forEach(el => { const v = (SITE||{})[el.dataset.soc]; el.hidden = !v; if(v) el.href = v; });
+  $$('[data-soc-band]').forEach(b => { b.hidden = !['facebook','instagram'].some(k => (SITE||{})[k]); }); $$('[data-ha]').forEach(el => { el.hidden = !SITE.helloasso; if(SITE.helloasso && el.tagName === 'A') el.href = SITE.helloasso; });
+}
+const logoOf = m => m.logo ? `<div class="logo-ph" style="background:#fff;border:2px solid var(--navy);overflow:hidden"><img src="${esc(m.logo)}" alt="" style="width:100%;height:100%;object-fit:contain"></div>` : `<div aria-hidden="true" class="logo-ph">${icon(catOf(m)[1])}</div>`;
+const extLink = (u, t) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t || u.replace(/^https?:\/\/(www\.)?/,'').replace(/\/$/,''))}</a>`;
+function memberDL(m){
+  const rows = [];
+  if(m.addr) rows.push(['Adresse', esc(m.addr)]);
+  if(m.tel) rows.push(['Téléphone', `<a href="tel:${esc(m.tel.replace(/\s/g,''))}">${esc(m.tel)}</a>`]);
+  if(m.mail) rows.push(['E-mail', `<a href="mailto:${esc(m.mail)}">${esc(m.mail)}</a>`]);
+  if(m.hours) rows.push(['Horaires', esc(m.hours)]);
+  if(m.site) rows.push(['Site', extLink(m.site)]);
+  const soc = [m.fb && extLink(m.fb,'Facebook'), m.ig && extLink(m.ig,'Instagram')].filter(Boolean);
+  if(soc.length) rows.push(['Réseaux', soc.join(' · ')]);
+  return (m.desc ? `<p>${esc(m.desc)}</p>` : '') + `<dl>${rows.map(([k,v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>`;
+}
+function albumGrid(a){
+  if(!a.photos.length) return `<p class="muted">Les photos de cet album arrivent bientôt.</p>`;
+  return `<div class="grid">${a.photos.map((p,i) => `<a class="ph" href="${esc(p)}" target="_blank" rel="noopener"><img src="${esc(p)}" alt="Photo ${i+1} : ${esc(a.title)}" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></a>`).join('')}</div>`;
+}
+
+/* ——— onglets ——— */
+const VIEWS = ['accueil','qui','adherents','evenements','galerie','fiche','evenement','404'];
+const mb = $('.menu-btn'), tabs = $('#tabs');
+mb.addEventListener('click', () => { const o = tabs.classList.toggle('open'); mb.setAttribute('aria-expanded', o); });
+let view = PAGE;
+/* anciennes adresses de l'aperçu (#adherents…) : on renvoie vers la vraie page */
+const LEGACY = {qui:'association/', adherents:'adherents/', evenements:'evenements/', galerie:'galerie/', adherer:'association/#adherer', contact:'association/#contact'};
+const TABS = {qui:'association/', adherents:'adherents/', fiche:'adherents/', evenements:'evenements/', evenement:'evenements/', galerie:'galerie/'};
+function route(){
+  const h = location.hash.slice(1);
+  if(h === 'admin'){ location.href = BASE + (window.UCAA_ADMIN || 'admin/'); return; }
+  if(PAGE === 'accueil' && LEGACY[h]){ const [p, a] = LEGACY[h].split('#'); location.replace(U(p) + (a ? '#' + a : '')); return; }
+  const q = new URLSearchParams(location.search);
+  view = PAGE;
+  if(view === 'adherents' && q.get('fiche')) view = 'fiche';
+  if(view === 'evenements' && q.get('evenement')) view = 'evenement';
+  if(view === 'fiche') renderFiche(SLUG || q.get('fiche'));
+  if(view === 'evenement') renderEvent(SLUG || q.get('evenement'));
+  if(view === 'adherents'){ if(q.get('lieu')) setFilter('zone', q.get('lieu')); if(q.get('metier')) setFilter('cat', q.get('metier')); }
+  VIEWS.forEach(v => $('#v-'+v).classList.toggle('on', v===view));
+  const tab = TABS[view] ? U(TABS[view]) : null;
+  tabs.querySelectorAll('a').forEach(a => { if(a.getAttribute('href')===tab) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
+  tabs.classList.remove('open'); mb.setAttribute('aria-expanded', false);
+  requestAnimationFrame(() => {
+    const t = h && document.getElementById(h); if(t) t.scrollIntoView();
+    reveal(); lastKey = ''; lastM = -1; vp = null; drawAll();
+  });
+}
+addEventListener('hashchange', route);
+
+/* apparitions douces au défilement */
+const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting){ e.target.classList.remove('pre'); io.unobserve(e.target); } }), {rootMargin:'0px 0px -8% 0px'}) : null;
+function reveal(){
+  if(RM || !io) return;
+  $$('.view.on .tile, .view.on .post, .view.on .mcard, .view.on .ev, .view.on .album, .view.on .block, .view.on .why li, .view.on .timeline div').forEach((el,i) => {
+    if(el.dataset.rv) return; el.dataset.rv = 1; el.classList.add('rv');
+    const r = el.getBoundingClientRect();
+    if(r.top > innerHeight*.92){ el.classList.add('pre'); el.style.transitionDelay = (i%4)*.08+'s'; io.observe(el); }
+  });
+}
+
+/* ——— carte ——— */
+function smooth(pts, closed=true){
+  const n = pts.length; let d = `M${pts[0][0]},${pts[0][1]}`;
+  const P = i => pts[(i+n)%n];
+  for(let i=0;i<(closed?n:n-1);i++){
+    const p0 = closed?P(i-1):pts[Math.max(i-1,0)], p1 = P(i), p2 = P(i+1), p3 = closed?P(i+2):pts[Math.min(i+2,n-1)];
+    const c1 = [p1[0]+(p2[0]-p0[0])/6, p1[1]+(p2[1]-p0[1])/6], c2 = [p2[0]-(p3[0]-p1[0])/6, p2[1]-(p3[1]-p1[1])/6];
+    d += ` C${c1[0].toFixed(1)},${c1[1].toFixed(1)} ${c2[0].toFixed(1)},${c2[1].toFixed(1)} ${p2[0]},${p2[1]}`;
+  }
+  return d + (closed?'Z':'');
+}
+const GEO = {"land":"M-74.6,339.5 L-73.0,334.8 L-68.8,330.7 L-62.1,327.1 L-52.7,324.2 L-40.7,321.8 L-28.7,321.2 L-16.8,322.4 L-4.8,325.4 L7.3,330.2 L19.5,333.1 L32.1,334.1 L44.9,333.0 L57.9,330.1 L69.0,326.6 L78.2,322.5 L85.4,317.8 L90.6,312.6 L94.6,308.3 L97.3,305.0 L98.7,302.6 L98.9,301.0 L97.7,295.3 L95.3,285.3 L91.5,271.0 L86.4,252.5 L78.4,237.4 L67.4,225.7 L53.6,217.4 L36.9,212.6 L23.1,205.9 L12.3,197.5 L4.4,187.2 L-0.4,175.1 L-3.2,163.3 L-3.9,151.9 L-2.5,140.9 L0.9,130.2 L5.4,123.7 L10.9,121.5 L17.5,123.6 L25.1,129.9 L32.7,133.7 L40.2,135.0 L47.7,133.8 L55.2,130.2 L62.1,125.4 L68.4,119.4 L74.1,112.2 L79.2,103.8 L83.3,93.6 L86.3,81.7 L88.3,68.0 L89.2,52.5 L91.4,37.6 L94.8,23.5 L99.5,9.9 L105.4,-2.9 L111.6,-10.6 L118.2,-13.2 L125.1,-10.7 L132.3,-3.1 L137.9,5.7 L142.0,15.8 L144.5,27.0 L145.5,39.5 L149.2,48.9 L155.7,55.4 L165.0,58.8 L177.1,59.2 L188.7,55.0 L199.8,45.9 L210.4,32.2 L220.5,13.7 L231.1,-1.0 L242.2,-11.8 L253.9,-18.9 L266.1,-22.2 L276.0,-20.1 L283.6,-12.5 L289.0,0.5 L292.1,19.0 L294.5,37.8 L296.3,56.8 L297.5,76.1 L298.1,95.6 L300.4,113.0 L304.4,128.2 L310.2,141.2 L317.6,152.0 L324.3,157.6 L330.1,157.9 L335.0,153.1 L339.1,143.1 L343.7,133.7 L348.8,124.8 L354.5,116.5 L360.6,108.7 L365.1,100.0 L368.1,90.3 L369.5,79.7 L369.3,68.0 L370.3,56.8 L372.3,46.0 L375.5,35.5 L379.7,25.5 L385.6,20.4 L393.2,20.1 L402.4,24.8 L413.2,34.3 L422.1,43.6 L428.8,52.7 L433.5,61.6 L436.2,70.2 L441.3,78.5 L448.8,86.4 L458.7,94.1 L471.0,101.4 L482.3,105.4 L492.6,106.1 L501.9,103.6 L510.3,97.7 L516.4,91.6 L520.4,85.2 L522.3,78.4 L522.0,71.4 L520.3,63.9 L517.1,55.9 L512.5,47.5 L506.5,38.7 L502.9,29.7 L501.7,20.8 L502.9,11.8 L506.5,2.7 L511.8,-5.9 L518.8,-14.2 L527.4,-22.0 L537.7,-29.5 L547.6,-35.0 L557.2,-38.6 L566.4,-40.3 L575.3,-40.0 L583.9,-34.7 L592.3,-24.3 L600.4,-8.8 L608.3,11.8 L613.0,29.4 L614.5,44.2 L612.9,56.1 L608.2,65.1 L604.5,74.1 L601.9,83.3 L600.3,92.7 L599.8,102.1 L598.2,110.4 L595.5,117.5 L591.7,123.3 L586.9,128.0 L584.6,134.3 L584.8,142.3 L587.7,152.0 L593.0,163.3 L599.7,172.4 L607.6,179.1 L616.8,183.5 L627.2,185.6 L641.0,183.2 L658.1,176.3 L678.4,165.0 L702.1,149.2 L719.2,139.7 L729.8,136.5 L733.8,139.7 L731.2,149.2 L729.6,159.2 L728.8,169.7 L728.9,180.7 L729.9,192.2 L726.3,205.2 L718.3,219.7 L705.7,235.7 L688.6,253.2 L675.5,270.7 L666.5,288.3 L661.5,305.9 L660.5,323.6 L659.9,337.2 L659.7,346.7 L659.8,352.2 L660.3,353.5 L662.6,356.2 L666.6,360.1 L672.6,365.3 L680.3,371.7 L687.1,374.4 L693.1,373.5 L698.3,368.9 L702.5,360.5 L705.5,351.7 L707.0,342.5 L707.3,332.8 L706.1,322.6 L707.4,312.2 L711.0,301.4 L717.1,290.4 L725.5,279.0 L735.6,270.0 L747.4,263.4 L760.9,259.2 L776.1,257.3 L789.9,254.4 L802.3,250.2 L813.3,245.0 L823.0,238.7 L835.0,236.8 L849.4,239.5 L866.1,246.8 L885.2,258.5 L898.9,270.9 L907.2,283.8 L910.1,297.3 L907.6,311.3 L906.9,326.9 L907.9,343.8 L910.9,362.3 L915.6,382.2 L917.0,398.4 L915.1,410.9 L909.9,419.7 L901.3,424.8 L892.6,432.1 L883.7,441.6 L874.7,453.4 L865.5,467.3 L859.3,480.7 L856.2,493.6 L856.2,506.0 L859.2,518.0 L861.8,526.9 L863.9,532.9 L865.5,535.7 L866.6,535.6 L868.0,534.5 L869.6,532.4 L871.5,529.5 L873.7,525.6 L877.9,522.7 L884.1,520.9 L892.3,520.0 L902.6,520.2 L910.9,522.0 L917.3,525.4 L921.8,530.3 L924.4,536.9 L928.7,542.2 L934.8,546.2 L942.6,549.0 L952.2,550.4 L961.1,554.5 L969.4,561.1 L977.1,570.4 L984.1,582.2 L989.6,591.2 L993.6,597.3 L996.1,600.6 L997.1,601.1 L1001.5,598.0 L1009.3,591.5 L1020.5,581.5 L1035.0,568.1 L1049.9,557.7 L1065.3,550.4 L1081.0,546.2 L1097.2,545.2 L1109.5,544.1 L1118.0,543.0 L1122.8,541.9 L1123.7,540.8 L1124.3,538.7 L1124.6,535.7 L1124.6,531.8 L1124.3,526.9 L1121.8,521.1 L1117.0,514.4 L1110.1,506.8 L1101.0,498.4 L1090.1,493.0 L1077.3,490.8 L1062.6,491.6 L1046.1,495.6 L1032.0,497.7 L1020.4,498.0 L1011.3,496.6 L1004.6,493.3 L1002.0,487.2 L1003.4,478.3 L1008.9,466.6 L1018.4,452.1 L1026.0,437.6 L1031.6,423.1 L1035.4,408.7 L1037.2,394.2 L1040.4,382.1 L1045.0,372.4 L1051.1,365.0 L1058.6,359.9 L1066.7,356.2 L1075.4,354.1 L1084.8,353.3 L1094.8,354.0 L1102.7,356.9 L1108.7,362.0 L1112.6,369.3 L1114.5,378.7 L1119.3,388.4 L1127.2,398.3 L1138.0,408.5 L1151.8,419.0 L1165.8,427.3 L1180.0,433.5 L1194.3,437.5 L1208.8,439.3 L1223.1,437.7 L1237.3,432.6 L1251.3,424.1 L1265.2,412.2 L1278.3,403.3 L1290.7,397.4 L1302.3,394.6 L1313.1,394.8 L1323.6,393.0 L1333.8,389.1 L1343.6,383.1 L1353.2,375.1 L1361.0,366.9 L1367.1,358.5 L1371.4,349.8 L1373.9,340.9 L1378.5,331.9 L1385.1,322.8 L1393.8,313.6 L1404.5,304.3 L1414.1,298.7 L1422.6,296.8 L1430.0,298.6 L1436.3,304.1 L1438.5,311.7 L1436.6,321.5 L1430.5,333.3 L1420.3,347.2 L1410.5,359.3 L1401.0,369.7 L1391.9,378.3 L1383.1,385.1 L1376.4,390.7 L1371.8,394.9 L1369.3,397.9 L1368.9,399.6 L1369.4,403.9 L1370.8,410.9 L1373.2,420.6 L1376.6,432.9 L1381.1,444.5 L1386.8,455.3 L1393.8,465.4 L1401.9,474.7 L1407.6,484.2 L1410.8,494.0 L1411.6,504.0 L1409.9,514.3 L1409.7,525.4 L1411.0,537.4 L1413.8,550.1 L1418.2,563.7 L1421.3,575.7 L1423.1,586.3 L1423.7,595.2 L1423.0,602.6 L1425.8,608.6 L1431.8,613.0 L1441.3,615.9 L1454.1,617.3 L1464.0,618.0 L1470.8,618.2 L1474.7,617.7 L1475.7,616.6 L1476.4,614.2 L1477.0,610.5 L1477.4,605.5 L1477.6,599.1 L1474.5,593.0 L1468.2,587.1 L1458.6,581.4 L1445.7,575.9 L1436.1,567.3 L1429.7,555.6 L1426.5,540.9 L1426.5,523.1 L1427.8,509.1 L1430.4,498.9 L1434.3,492.5 L1439.6,489.8 L1444.6,485.4 L1449.5,479.4 L1454.2,471.8 L1458.6,462.5 L1467.3,457.8 L1480.0,457.7 L1496.9,462.3 L1517.9,471.5 L1534.6,477.0 L1547.1,478.6 L1555.3,476.5 L1559.3,470.6 L1562.1,465.9 L1563.8,462.3 L1564.4,460.0 L1563.8,458.8 L1561.7,457.0 L1558.0,454.6 L1552.8,451.6 L1546.1,447.9 L1541.9,438.7 L1540.3,423.8 L1541.3,403.3 L1544.8,377.2 L1546.0,354.1 L1545.0,334.1 L1541.6,317.1 L1536.0,303.2 L1528.7,292.0 L1519.7,283.5 L1509.1,277.7 L1496.9,274.7 L1486.9,267.9 L1479.3,257.4 L1473.9,243.1 L1470.8,225.1 L1467.5,209.4 L1463.9,196.1 L1460.1,185.2 L1456.0,176.6 L1454.0,168.4 L1454.2,160.6 L1456.5,153.2 L1460.9,146.3 L1466.5,141.1 L1473.5,137.7 L1481.6,136.0 L1491.1,136.2 L1499.9,137.6 L1508.1,140.3 L1515.6,144.2 L1522.6,149.4 L1531.0,152.8 L1540.8,154.5 L1552.1,154.4 L1564.7,152.5 L1575.8,154.5 L1585.1,160.5 L1592.8,170.3 L1598.8,184.0 L1605.3,195.3 L1612.4,204.2 L1619.9,210.6 L1628.0,214.6 L1636.7,217.5 L1646.0,219.3 L1655.9,220.0 L1666.3,219.5 L1678.6,214.7 L1692.5,205.5 L1708.3,192.0 L1725.7,174.1 L1739.3,161.4 L1749.1,154.0 L1755.0,151.7 L1757.0,154.6 L1758.5,160.5 L1759.5,169.4 L1760.0,181.3 L1760.0,196.1 L1759.3,207.7 L1757.8,215.9 L1755.5,220.8 L1752.6,222.5 L1749.9,225.8 L1747.6,230.8 L1745.6,237.5 L1744.0,245.9 L1743.9,254.0 L1745.4,261.8 L1748.4,269.2 L1753.0,276.4 L1756.5,287.0 L1758.8,301.2 L1760.0,319.0 L1760.0,340.3 L1758.9,358.1 L1756.6,372.3 L1753.3,383.1 L1748.8,390.4 L1746.3,397.5 L1745.7,404.4 L1747.0,411.1 L1750.3,417.6 L1751.6,423.9 L1750.9,430.0 L1748.3,435.9 L1743.7,441.6 L1741.4,450.3 L1741.5,462.0 L1743.9,476.7 L1748.7,494.4 L1752.5,508.0 L1755.4,517.3 L1757.4,522.4 L1758.4,523.3 L1759.2,588.7 L1759.7,718.6 L1760.0,913.0 L1760.0,1171.8 L1720.2,1365.9 L1640.6,1495.3 L1521.2,1560.0 L1361.9,1560.0 L1242.0,1559.4 L1161.3,1558.1 L1119.9,1556.2 L1117.8,1553.6 L1113.6,1549.7 L1107.1,1544.4 L1098.5,1537.8 L1087.8,1529.8 L1078.1,1524.0 L1069.6,1520.4 L1062.2,1519.0 L1055.9,1519.8 L1050.6,1515.9 L1046.3,1507.1 L1043.0,1493.7 L1040.8,1475.4 L1040.9,1459.5 L1043.4,1445.9 L1048.4,1434.5 L1055.8,1425.5 L1061.0,1415.3 L1064.0,1404.1 L1064.8,1391.7 L1063.5,1378.1 L1063.5,1365.9 L1064.8,1354.8 L1067.4,1345.1 L1071.4,1336.6 L1074.2,1327.6 L1075.9,1318.2 L1076.4,1308.2 L1075.8,1297.8 L1076.5,1287.5 L1078.6,1277.3 L1081.9,1267.2 L1086.5,1257.1 L1089.8,1247.1 L1091.6,1237.1 L1092.1,1227.1 L1091.3,1217.1 L1089.2,1206.9 L1086.0,1196.6 L1081.7,1186.1 L1076.2,1175.4 L1068.9,1163.2 L1059.9,1149.5 L1049.0,1134.3 L1036.4,1117.7 L1023.9,1103.1 L1011.6,1090.6 L999.6,1080.3 L987.7,1072.1 L979.6,1065.6 L975.5,1060.9 L975.3,1057.9 L978.9,1056.6 L981.6,1055.1 L983.4,1053.2 L984.3,1051.0 L984.3,1048.5 L980.7,1046.6 L973.3,1045.2 L962.3,1044.3 L947.6,1044.0 L935.8,1043.1 L926.9,1041.8 L920.9,1040.0 L917.8,1037.7 L914.7,1031.1 L911.7,1020.1 L908.6,1004.8 L905.7,985.1 L902.0,967.4 L897.7,951.8 L892.8,938.1 L887.2,926.4 L880.6,914.6 L872.9,902.8 L864.3,890.9 L854.7,878.8 L842.6,865.9 L828.3,852.0 L811.5,837.1 L792.4,821.4 L774.2,804.7 L756.9,787.0 L740.4,768.5 L724.9,749.1 L709.5,731.2 L694.4,715.0 L679.4,700.3 L664.6,687.3 L649.6,676.4 L634.3,667.8 L618.8,661.4 L603.1,657.3 L588.7,652.2 L575.6,646.3 L563.8,639.5 L553.3,631.9 L540.3,623.9 L524.8,615.8 L506.8,607.4 L486.2,598.7 L466.3,591.4 L447.0,585.4 L428.3,580.6 L410.2,577.2 L392.0,574.8 L373.6,573.3 L355.0,572.8 L336.3,573.4 L321.2,574.7 L309.7,577.0 L301.7,580.1 L297.3,584.0 L293.5,590.5 L290.3,599.5 L287.7,611.0 L285.7,625.0 L281.6,637.0 L275.5,647.1 L267.4,655.2 L257.3,661.3 L246.0,665.7 L233.5,668.4 L219.9,669.4 L205.0,668.7 L191.6,665.2 L179.6,658.9 L169.1,649.9 L159.9,638.0 L153.6,626.1 L150.1,614.0 L149.4,601.9 L151.5,589.6 L156.0,578.8 L163.1,569.6 L172.6,561.9 L184.5,555.7 L195.1,548.7 L204.1,540.9 L211.7,532.4 L217.8,523.0 L224.4,515.9 L231.4,511.1 L238.7,508.6 L246.6,508.3 L255.1,506.6 L264.4,503.4 L274.3,498.8 L285.0,492.7 L296.4,487.2 L308.5,482.3 L321.3,478.0 L334.8,474.3 L345.3,468.9 L352.7,462.0 L357.0,453.4 L358.4,443.1 L358.2,433.2 L356.7,423.8 L353.7,414.7 L349.2,406.0 L344.4,400.0 L339.1,396.7 L333.4,396.0 L327.2,398.1 L322.8,402.2 L320.2,408.5 L319.3,416.8 L320.2,427.3 L318.9,434.9 L315.5,439.7 L310.0,441.6 L302.4,440.7 L294.2,442.2 L285.3,446.2 L275.9,452.7 L265.8,461.6 L255.7,468.8 L245.6,474.4 L235.6,478.3 L225.5,480.6 L215.0,481.6 L204.1,481.4 L192.8,480.0 L181.1,477.4 L170.4,476.5 L160.6,477.5 L151.8,480.2 L143.9,484.8 L135.0,488.8 L125.1,492.3 L114.1,495.3 L102.1,497.7 L90.0,498.1 L77.8,496.4 L65.4,492.8 L52.9,487.2 L42.8,477.9 L35.0,465.1 L29.8,448.7 L26.9,428.7 L21.9,414.1 L15.0,404.8 L6.1,400.9 L-4.9,402.4 L-16.6,399.8 L-29.0,393.3 L-42.2,382.8 L-56.1,368.3 L-66.2,356.3 L-72.3,346.7Z M1030.2,1040.2 L1029.4,1041.4 L1029.0,1042.7 L1028.8,1044.1 L1029.0,1045.6 L1029.6,1047.2 L1032.5,1049.4 L1037.9,1052.3 L1045.7,1055.8 L1055.9,1060.0 L1064.7,1061.2 L1071.9,1059.3 L1077.7,1054.4 L1082.0,1046.4 L1085.0,1040.0 L1086.7,1035.3 L1087.0,1032.2 L1085.9,1030.8 L1081.8,1030.3 L1074.7,1030.8 L1064.5,1032.3 L1051.2,1034.7 L1041.1,1036.8 L1034.1,1038.6Z M1657.3,-526.6 L1668.7,-529.2 L1680.2,-533.7 L1691.6,-540.0 L1703.1,-548.1 L1714.6,-558.1 L1725.0,-565.3 L1734.3,-570.0 L1742.4,-571.9 L1749.4,-571.2 L1754.7,-564.0 L1758.2,-550.3 L1760.0,-530.0 L1760.0,-503.1 L1759.2,-482.8 L1757.6,-468.9 L1755.3,-461.5 L1752.1,-460.5 L1749.2,-457.3 L1746.6,-451.8 L1744.1,-443.9 L1741.9,-433.8 L1738.2,-424.2 L1732.9,-415.1 L1726.1,-406.5 L1717.7,-398.4 L1708.3,-393.3 L1697.9,-391.3 L1686.5,-392.3 L1674.1,-396.3 L1665.9,-403.6 L1661.8,-414.2 L1661.7,-428.1 L1665.9,-445.4 L1667.0,-461.5 L1665.1,-476.5 L1660.1,-490.4 L1652.2,-503.3 L1649.1,-513.6 L1650.8,-521.4Z M1670.8,-650.5 L1663.4,-664.1 L1661.7,-676.5 L1665.6,-688.0 L1675.3,-698.4 L1690.6,-707.9 L1703.2,-715.0 L1713.2,-719.9 L1720.5,-722.6 L1725.2,-723.0 L1730.4,-725.1 L1736.2,-728.8 L1742.6,-734.1 L1749.6,-741.2 L1754.8,-737.0 L1758.3,-721.6 L1760.0,-695.0 L1760.0,-657.2 L1755.1,-630.7 L1745.4,-615.5 L1730.7,-611.7 L1711.2,-619.1 L1694.7,-628.1 L1681.2,-638.6Z M1744.6,-59.3 L1748.9,-68.4 L1752.4,-75.0 L1755.1,-78.9 L1757.1,-80.2 L1758.3,-79.0 L1759.1,-73.3 L1759.7,-63.4 L1760.0,-49.0 L1760.0,-30.3 L1758.6,-19.0 L1755.9,-15.1 L1751.8,-18.5 L1746.4,-29.3 L1743.4,-39.7 L1742.8,-49.7Z M870.6,-201.6 L878.4,-215.2 L884.1,-227.4 L887.7,-238.2 L889.2,-247.5 L888.6,-255.5 L889.5,-265.5 L891.9,-277.6 L895.7,-291.8 L901.1,-308.1 L905.8,-324.6 L909.8,-341.4 L913.1,-358.4 L915.8,-375.7 L918.9,-390.4 L922.4,-402.7 L926.3,-412.4 L930.7,-419.6 L933.8,-429.2 L935.7,-441.2 L936.4,-455.6 L935.8,-472.4 L936.4,-491.8 L938.2,-513.6 L941.1,-538.1 L945.2,-565.0 L947.4,-589.4 L947.8,-611.0 L946.2,-630.0 L942.8,-646.4 L941.5,-659.5 L942.3,-669.6 L945.1,-676.4 L950.0,-680.1 L955.4,-687.5 L961.4,-698.7 L967.9,-713.5 L975.0,-732.1 L994.1,-746.1 L1025.1,-755.4 L1068.1,-760.0 L1123.1,-760.0 L1164.3,-759.3 L1191.8,-758.0 L1205.5,-756.0 L1205.4,-753.3 L1208.0,-749.1 L1213.3,-743.3 L1221.1,-736.0 L1231.6,-727.2 L1242.1,-720.8 L1252.5,-716.7 L1263.0,-715.1 L1273.5,-715.9 L1282.7,-718.0 L1290.8,-721.6 L1297.6,-726.5 L1303.3,-732.7 L1309.3,-737.7 L1315.8,-741.3 L1322.6,-743.7 L1329.8,-744.7 L1339.0,-742.6 L1350.3,-737.2 L1363.6,-728.8 L1378.9,-717.1 L1394.3,-707.4 L1409.8,-699.6 L1425.4,-693.7 L1441.0,-689.8 L1453.3,-683.7 L1462.2,-675.4 L1467.8,-665.0 L1469.9,-652.5 L1470.0,-642.0 L1468.2,-633.5 L1464.3,-627.0 L1458.4,-622.6 L1451.7,-621.7 L1444.2,-624.3 L1435.9,-630.5 L1426.9,-640.2 L1415.6,-648.2 L1402.3,-654.6 L1386.8,-659.4 L1369.1,-662.5 L1353.1,-663.6 L1338.7,-662.6 L1326.1,-659.6 L1315.0,-654.5 L1304.1,-648.1 L1293.1,-640.2 L1282.2,-631.0 L1271.3,-620.4 L1261.0,-614.9 L1251.2,-614.7 L1242.1,-619.7 L1233.5,-629.9 L1221.5,-639.0 L1206.0,-647.0 L1187.0,-653.9 L1164.5,-659.7 L1145.9,-663.6 L1131.3,-665.5 L1120.5,-665.6 L1113.5,-663.7 L1105.5,-658.9 L1096.4,-651.1 L1086.2,-640.3 L1074.9,-626.5 L1064.3,-610.4 L1054.5,-591.8 L1045.4,-570.9 L1037.1,-547.5 L1030.4,-526.7 L1025.2,-508.6 L1021.5,-493.1 L1019.4,-480.2 L1018.4,-467.1 L1018.5,-453.8 L1019.6,-440.4 L1021.8,-426.8 L1024.6,-414.5 L1027.8,-403.3 L1031.7,-393.4 L1036.0,-384.7 L1036.9,-375.2 L1034.3,-364.8 L1028.3,-353.7 L1018.8,-341.8 L1009.1,-331.3 L999.2,-322.2 L989.1,-314.7 L978.7,-308.6 L970.6,-301.6 L964.9,-293.9 L961.5,-285.3 L960.4,-276.0 L959.7,-268.6 L959.5,-263.3 L959.7,-259.9 L960.4,-258.6 L963.4,-256.6 L968.7,-253.8 L976.4,-250.4 L986.5,-246.3 L993.5,-241.0 L997.5,-234.7 L998.4,-227.2 L996.3,-218.6 L995.3,-208.3 L995.3,-196.4 L996.5,-182.8 L998.8,-167.6 L1002.4,-154.8 L1007.5,-144.4 L1013.9,-136.4 L1021.7,-130.8 L1029.9,-126.7 L1038.4,-124.2 L1047.4,-123.3 L1056.7,-123.9 L1063.6,-122.6 L1068.1,-119.4 L1070.2,-114.3 L1069.8,-107.2 L1066.8,-102.0 L1061.3,-98.6 L1053.1,-97.1 L1042.3,-97.4 L1031.2,-96.9 L1019.7,-95.5 L1007.9,-93.1 L995.7,-89.9 L983.1,-88.3 L970.0,-88.4 L956.5,-90.1 L942.6,-93.5 L930.9,-94.4 L921.4,-92.7 L914.2,-88.5 L909.2,-81.8 L906.6,-75.0 L906.5,-68.2 L908.8,-61.5 L913.5,-54.7 L916.7,-46.6 L918.4,-37.4 L918.7,-26.9 L917.4,-15.1 L917.3,-4.7 L918.3,4.2 L920.4,11.8 L923.7,18.0 L924.1,24.3 L921.7,30.9 L916.4,37.5 L908.2,44.4 L900.7,46.5 L893.9,43.8 L887.9,36.5 L882.5,24.3 L878.7,11.2 L876.5,-3.1 L875.9,-18.4 L877.0,-34.7 L876.5,-54.6 L874.6,-78.0 L871.2,-104.9 L866.3,-135.4 L864.5,-161.7 L866.0,-183.7Z M1340.3,71.0 L1346.1,60.9 L1352.9,56.2 L1360.7,56.7 L1369.6,62.6 L1379.5,73.8 L1385.5,85.0 L1387.4,96.1 L1385.4,107.1 L1379.4,118.1 L1373.1,125.0 L1366.4,127.9 L1359.4,126.7 L1352.0,121.5 L1345.9,115.9 L1341.0,109.8 L1337.5,103.4 L1335.1,96.5 L1334.8,88.8 L1336.5,80.3Z M1110.1,135.6 L1121.5,129.2 L1129.8,120.1 L1134.8,108.4 L1136.6,94.1 L1135.2,77.2 L1136.5,63.9 L1140.4,54.3 L1147.0,48.4 L1156.3,46.2 L1163.2,48.5 L1167.6,55.2 L1169.7,66.5 L1169.4,82.2 L1167.6,97.6 L1164.5,112.9 L1159.8,127.8 L1153.8,142.5 L1146.7,155.5 L1138.4,166.9 L1129.0,176.6 L1118.4,184.7 L1109.9,187.5 L1103.4,185.1 L1099.0,177.4 L1096.5,164.6 L1097.6,153.3 L1102.1,143.7Z M1040.8,9.6 L1042.2,-1.0 L1045.0,-8.5 L1049.0,-12.9 L1054.3,-14.3 L1060.9,-12.5 L1067.9,-9.3 L1075.3,-4.5 L1083.2,1.8 L1091.6,9.6 L1096.0,17.0 L1096.5,24.1 L1093.0,30.9 L1085.6,37.3 L1077.8,40.8 L1069.6,41.3 L1061.0,38.9 L1052.0,33.5 L1045.6,26.8 L1041.9,18.9Z M412.1,-702.9 L408.2,-695.4 L404.3,-681.8 L400.5,-662.0 L396.8,-636.2 L393.0,-604.2 L391.3,-576.6 L391.5,-553.2 L393.7,-534.2 L397.9,-519.4 L402.5,-508.4 L407.7,-501.0 L413.3,-497.3 L419.5,-497.3 L426.3,-494.8 L433.8,-489.7 L442.0,-482.1 L450.8,-471.9 L458.4,-460.6 L464.7,-448.4 L469.9,-435.0 L473.8,-420.7 L473.8,-407.4 L470.0,-395.1 L462.4,-383.7 L451.0,-373.4 L441.3,-361.9 L433.3,-349.0 L426.9,-334.9 L422.3,-319.5 L415.8,-308.7 L407.4,-302.4 L397.2,-300.5 L385.2,-303.2 L376.1,-308.0 L370.0,-314.8 L366.8,-323.6 L366.6,-334.4 L367.3,-346.5 L369.2,-359.7 L372.0,-374.2 L375.9,-389.8 L380.1,-402.8 L384.6,-413.1 L389.5,-420.7 L394.6,-425.7 L398.6,-429.9 L401.3,-433.4 L402.7,-436.1 L402.9,-438.1 L402.1,-441.4 L400.1,-446.0 L397.1,-451.9 L393.0,-459.1 L386.0,-465.5 L376.1,-471.3 L363.3,-476.4 L347.5,-480.7 L334.1,-485.3 L323.1,-489.9 L314.5,-494.8 L308.2,-499.7 L304.0,-505.2 L301.9,-511.1 L301.9,-517.5 L304.0,-524.4 L305.4,-530.0 L306.2,-534.3 L306.2,-537.3 L305.7,-539.0 L303.1,-541.7 L298.6,-545.4 L292.0,-550.1 L283.5,-555.8 L275.8,-559.6 L268.9,-561.5 L262.8,-561.6 L257.6,-559.8 L251.2,-554.9 L243.7,-546.9 L235.1,-535.8 L225.3,-521.6 L214.8,-509.2 L203.5,-498.7 L191.5,-490.0 L178.8,-483.1 L167.4,-480.1 L157.5,-481.0 L149.0,-485.6 L142.0,-494.1 L134.2,-501.9 L125.6,-509.1 L116.3,-515.6 L106.2,-521.5 L102.0,-526.9 L103.5,-532.1 L110.8,-536.9 L123.9,-541.3 L135.6,-547.7 L145.6,-556.1 L154.2,-566.5 L161.2,-578.9 L165.1,-593.3 L165.7,-609.7 L163.1,-628.1 L157.4,-648.4 L147.9,-666.4 L134.7,-681.9 L117.9,-695.0 L97.3,-705.7 L78.0,-712.0 L59.9,-713.9 L43.1,-711.5 L27.5,-704.7 L15.5,-694.2 L7.3,-680.2 L2.7,-662.6 L1.8,-641.3 L-2.3,-623.8 L-9.4,-609.9 L-19.7,-599.7 L-33.2,-593.2 L-43.5,-586.1 L-50.8,-578.4 L-54.9,-570.0 L-56.0,-561.1 L-55.7,-551.9 L-53.9,-542.4 L-50.6,-532.6 L-46.0,-522.6 L-43.0,-513.5 L-41.7,-505.6 L-42.1,-498.6 L-44.1,-492.7 L-48.5,-489.0 L-55.1,-487.5 L-64.1,-488.2 L-75.3,-491.0 L-85.5,-496.4 L-94.9,-504.4 L-103.2,-515.0 L-110.6,-528.2 L-119.3,-539.5 L-129.4,-548.8 L-140.8,-556.1 L-153.5,-561.5 L-163.2,-568.7 L-169.7,-577.7 L-173.2,-588.5 L-173.6,-601.0 L-175.3,-612.0 L-178.2,-621.5 L-182.4,-629.3 L-187.9,-635.6 L-192.0,-643.7 L-194.8,-653.7 L-196.3,-665.6 L-196.4,-679.3 L-193.9,-690.6 L-188.9,-699.4 L-181.2,-705.9 L-171.0,-709.8 L-160.7,-709.0 L-150.3,-703.4 L-139.9,-693.0 L-129.5,-677.9 L-120.2,-666.0 L-112.2,-657.5 L-105.4,-652.3 L-99.8,-650.4 L-95.5,-649.3 L-92.5,-649.0 L-90.7,-649.6 L-90.2,-651.0 L-90.0,-657.2 L-90.1,-668.3 L-90.5,-684.2 L-91.2,-705.0 L-90.4,-722.1 L-87.9,-735.4 L-84.0,-745.1 L-78.4,-751.1 L-44.0,-755.5 L19.2,-758.5 L111.3,-760.0 L232.3,-760.0 L323.3,-757.1 L384.3,-751.4 L415.3,-742.8 L416.3,-731.4 L416.1,-720.9 L414.7,-711.4Z M-204.4,-719.9 L-209.0,-724.5 L-212.1,-729.7 L-213.7,-735.6 L-213.9,-742.1 L-212.5,-749.3 L-208.2,-754.6 L-201.1,-758.2 L-190.9,-760.0 L-177.9,-760.0 L-170.5,-757.1 L-168.9,-751.2 L-173.0,-742.4 L-182.8,-730.6 L-191.3,-722.9 L-198.5,-719.4Z M-344.5,-727.3 L-346.7,-712.1 L-346.4,-697.3 L-343.6,-682.7 L-338.5,-668.4 L-330.9,-654.3 L-324.6,-640.9 L-319.7,-628.1 L-316.0,-616.0 L-313.6,-604.6 L-314.6,-594.6 L-319.0,-586.0 L-326.8,-579.0 L-338.0,-573.4 L-348.6,-572.9 L-358.8,-577.3 L-368.4,-586.8 L-377.5,-601.3 L-385.0,-615.0 L-390.9,-627.8 L-395.1,-639.8 L-397.7,-650.9 L-399.2,-664.0 L-399.5,-678.9 L-398.7,-695.7 L-396.7,-714.4 L-395.3,-729.6 L-394.5,-741.1 L-394.4,-749.1 L-394.9,-753.5 L-392.4,-756.7 L-386.7,-758.9 L-377.9,-760.0 L-366.0,-760.0 L-356.7,-759.4 L-349.9,-758.1 L-345.6,-756.2 L-343.9,-753.7 L-343.2,-748.1 L-343.4,-739.2Z M744.3,-382.8 L751.0,-390.7 L757.4,-395.4 L763.3,-396.8 L768.9,-395.1 L774.1,-390.1 L775.6,-384.2 L773.3,-377.3 L767.4,-369.4 L757.7,-360.6 L749.9,-355.5 L743.9,-354.0 L739.8,-356.2 L737.5,-362.1 L737.5,-368.5 L739.8,-375.4Z M406.1,-144.8 L412.8,-166.3 L421.0,-180.0 L430.7,-185.9 L442.0,-184.1 L454.8,-174.4 L463.5,-164.5 L467.9,-154.2 L468.2,-143.7 L464.4,-132.9 L459.6,-124.1 L453.9,-117.2 L447.3,-112.2 L439.8,-109.2 L433.4,-105.0 L428.1,-99.6 L423.9,-93.0 L420.8,-85.2 L417.2,-81.8 L413.1,-82.8 L408.6,-88.2 L403.7,-97.9 L401.6,-110.6 L402.4,-126.2Z M225.2,-254.4 L230.6,-261.9 L236.3,-271.7 L242.3,-283.8 L248.5,-298.3 L254.9,-315.1 L262.3,-327.9 L270.4,-336.5 L279.5,-341.0 L289.4,-341.4 L297.2,-336.6 L302.9,-326.4 L306.4,-310.9 L307.7,-290.2 L305.5,-271.7 L299.5,-255.6 L289.9,-241.9 L276.7,-230.4 L264.3,-223.7 L252.7,-221.7 L241.9,-224.5 L232.0,-232.0 L225.9,-239.5 L223.6,-247.0Z M55.9,-342.1 L62.1,-353.5 L68.5,-361.5 L75.1,-366.1 L81.8,-367.3 L88.7,-365.1 L94.5,-358.4 L99.1,-347.2 L102.6,-331.6 L105.0,-311.5 L106.7,-290.5 L107.7,-268.6 L107.9,-245.8 L107.5,-222.1 L109.1,-202.6 L112.8,-187.4 L118.7,-176.5 L126.6,-169.9 L132.1,-163.3 L135.3,-156.7 L136.2,-150.1 L134.8,-143.6 L131.3,-137.1 L125.8,-130.6 L118.2,-124.2 L108.7,-117.9 L100.4,-113.7 L93.4,-111.8 L87.6,-112.0 L83.1,-114.5 L79.1,-120.5 L75.7,-130.0 L72.7,-143.0 L70.3,-159.6 L68.6,-175.4 L67.8,-190.5 L67.7,-204.8 L68.4,-218.5 L67.5,-234.0 L64.9,-251.6 L60.8,-271.1 L55.1,-292.7 L52.3,-311.6 L52.6,-328.1Z M-250.0,-464.5 L-244.5,-465.9 L-236.7,-462.8 L-226.6,-455.3 L-214.2,-443.1 L-199.6,-426.5 L-191.2,-411.8 L-189.2,-399.0 L-193.4,-388.0 L-203.9,-379.0 L-213.3,-374.4 L-221.7,-374.4 L-229.0,-379.0 L-235.2,-388.0 L-240.7,-398.6 L-245.6,-410.7 L-249.7,-424.4 L-253.2,-439.6 L-254.4,-451.3 L-253.4,-459.6Z M-760.0,-732.3 L-760.0,-743.4 L-759.0,-751.7 L-757.0,-757.2 L-754.1,-760.0 L-750.2,-760.0 L-748.2,-757.2 L-748.2,-751.7 L-750.2,-743.4 L-754.1,-732.3 L-757.0,-726.7 L-759.0,-726.7Z M-718.9,-457.4 L-710.3,-457.6 L-702.3,-455.5 L-694.9,-451.4 L-688.2,-445.0 L-682.0,-436.5 L-675.6,-430.4 L-668.9,-426.7 L-661.9,-425.3 L-654.5,-426.3 L-647.0,-426.0 L-639.2,-424.5 L-631.3,-421.6 L-623.1,-417.6 L-612.2,-414.6 L-598.5,-412.7 L-582.2,-411.8 L-563.1,-412.1 L-546.2,-405.3 L-531.4,-391.5 L-518.8,-370.8 L-508.3,-343.1 L-501.7,-319.4 L-498.9,-299.8 L-500.0,-284.3 L-505.0,-272.8 L-508.2,-262.2 L-509.5,-252.5 L-508.9,-243.8 L-506.5,-235.9 L-503.0,-229.5 L-498.3,-224.3 L-492.5,-220.4 L-485.4,-217.9 L-478.3,-211.8 L-470.9,-202.2 L-463.5,-189.0 L-455.8,-172.2 L-448.6,-158.6 L-441.8,-148.0 L-435.4,-140.5 L-429.4,-136.2 L-421.7,-133.0 L-412.4,-131.0 L-401.5,-130.2 L-388.9,-130.5 L-379.8,-128.7 L-374.3,-124.5 L-372.3,-118.1 L-373.8,-109.4 L-373.7,-99.6 L-372.1,-88.8 L-368.8,-76.9 L-364.0,-63.9 L-360.1,-50.3 L-357.3,-36.0 L-355.5,-21.1 L-354.8,-5.5 L-352.2,6.6 L-347.8,15.2 L-341.6,20.3 L-333.7,21.9 L-324.6,25.1 L-314.6,29.9 L-303.6,36.2 L-291.5,44.0 L-279.6,50.2 L-267.8,54.7 L-256.3,57.5 L-244.8,58.7 L-233.9,63.7 L-223.5,72.6 L-213.5,85.4 L-204.0,102.1 L-199.2,117.8 L-199.0,132.5 L-203.5,146.3 L-212.7,159.1 L-223.6,168.9 L-236.4,175.7 L-251.0,179.5 L-267.3,180.3 L-281.3,179.8 L-292.8,177.9 L-301.9,174.6 L-308.7,170.0 L-318.3,168.4 L-330.9,169.9 L-346.4,174.5 L-364.8,182.1 L-384.3,184.5 L-404.8,181.7 L-426.3,173.6 L-448.8,160.3 L-468.2,150.1 L-484.4,142.9 L-497.5,138.9 L-507.5,137.9 L-519.7,137.8 L-534.1,138.5 L-550.9,140.0 L-569.9,142.3 L-583.9,139.8 L-592.8,132.4 L-596.8,120.1 L-595.8,103.0 L-600.0,82.7 L-609.5,59.2 L-624.3,32.6 L-644.3,2.8 L-660.5,-19.9 L-672.8,-35.8 L-681.3,-44.6 L-685.9,-46.4 L-691.1,-44.3 L-697.1,-38.2 L-703.7,-28.2 L-711.1,-14.2 L-716.5,-3.4 L-719.9,4.3 L-721.4,8.9 L-721.0,10.3 L-719.0,12.8 L-715.4,16.3 L-710.2,20.7 L-703.5,26.2 L-698.9,32.6 L-696.6,39.9 L-696.5,48.1 L-698.6,57.1 L-703.1,64.8 L-710.1,71.0 L-719.5,75.9 L-731.3,79.4 L-740.8,82.6 L-748.1,85.5 L-753.1,88.2 L-755.9,90.6 L-757.9,55.4 L-759.3,-17.5 L-760.0,-128.0 L-760.0,-276.3 L-758.2,-384.8 L-754.7,-453.8 L-749.4,-483.1 L-742.4,-472.7 L-735.0,-465.0 L-727.1,-459.9Z M-296.6,-547.2 L-295.6,-552.1 L-290.5,-556.6 L-281.2,-560.8 L-267.7,-564.5 L-250.1,-567.8 L-238.0,-567.1 L-231.5,-562.3 L-230.5,-553.6 L-235.1,-540.9 L-242.0,-532.5 L-251.4,-528.4 L-263.0,-528.6 L-277.1,-533.0 L-287.4,-537.6 L-293.9,-542.3Z","arzon":"M679.3,700.2 L664.4,687.1 L649.3,676.2 L634.1,667.6 L618.6,661.2 L603.0,657.2 L588.6,652.2 L575.6,646.3 L563.8,639.5 L553.3,631.8 L540.3,623.9 L524.8,615.8 L506.8,607.4 L486.3,598.7 L466.3,591.4 L447.1,585.4 L428.4,580.6 L410.4,577.2 L392.2,574.8 L373.7,573.3 L355.1,572.8 L336.3,573.3 L321.1,574.6 L309.5,576.7 L301.5,579.7 L297.2,583.4 L293.4,589.8 L290.3,598.8 L287.7,610.4 L285.6,624.7 L281.6,636.9 L275.5,647.0 L267.4,655.2 L257.3,661.3 L246.0,665.7 L233.5,668.4 L219.9,669.4 L205.0,668.7 L191.6,665.2 L179.6,658.9 L169.1,649.9 L159.9,638.0 L153.6,626.1 L150.1,614.0 L149.4,601.9 L151.5,589.6 L156.0,578.8 L163.1,569.6 L172.7,561.9 L184.7,555.7 L195.2,548.7 L204.3,540.9 L211.8,532.4 L217.9,523.0 L224.4,515.9 L231.4,511.1 L238.8,508.6 L246.6,508.4 L255.1,506.7 L264.4,503.5 L274.3,498.8 L285.0,492.7 L296.5,487.2 L308.7,482.4 L321.7,478.1 L335.5,474.5 L346.1,469.2 L353.6,462.2 L357.8,453.5 L359.0,443.2 L358.7,433.2 L357.1,423.5 L354.1,414.3 L349.6,405.4 L344.7,399.2 L339.2,395.6 L333.2,394.8 L326.7,396.6 L322.1,400.7 L319.4,407.0 L318.6,415.7 L319.8,426.6 L318.7,434.5 L315.5,439.5 L310.2,441.4 L302.6,440.4 L294.4,441.9 L285.6,445.9 L276.1,452.4 L265.9,461.4 L255.8,468.7 L245.7,474.3 L235.6,478.3 L225.5,480.6 L215.0,481.6 L204.1,481.4 L192.7,479.9 L181.0,477.2 L170.2,476.4 L160.4,477.3 L151.6,480.1 L143.8,484.7 L135.0,488.8 L125.1,492.3 L114.1,495.3 L102.1,497.7 L90.0,498.1 L77.8,496.4 L65.4,492.8 L52.9,487.2 L42.8,477.8 L35.2,464.8 L30.1,448.1 L27.5,427.7 L22.7,412.9 L15.8,403.6 L6.7,399.9 L-4.5,401.8 L-16.4,399.5 L-29.0,393.2 L-42.2,382.8 L-56.1,368.3 L-66.2,356.3 L-72.3,346.7 L-74.6,339.5 L-73.0,334.8 L-68.8,330.7 L-62.1,327.1 L-52.7,324.2 L-40.7,321.8 L-28.8,321.2 L-16.8,322.4 L-4.9,325.5 L7.0,330.3 L19.2,333.2 L31.8,334.1 L44.8,333.1 L58.1,330.1 L69.4,326.5 L78.9,322.2 L86.4,317.2 L92.0,311.6 L94.8,302.5 L94.9,289.7 L92.3,273.4 L86.9,253.5 L78.6,237.4 L67.6,225.2 L53.6,216.8 L36.9,212.2 L23.1,205.7 L12.3,197.4 L4.4,187.2 L-0.4,175.1 L-3.2,163.3 L-3.9,151.9 L-2.5,140.9 L0.9,130.2 L5.4,123.8 L10.9,121.7 L17.5,123.8 L25.1,130.2 L32.6,134.2 L40.1,135.6 L47.4,134.6 L54.7,131.1 L61.6,126.4 L67.9,120.3 L73.8,112.9 L79.1,104.2 L83.4,93.8 L86.5,81.7 L88.5,67.9 L89.4,52.4 L91.5,37.6 L94.8,23.4 L99.5,9.9 L105.4,-2.9 L111.6,-10.6 L118.2,-13.2 L125.1,-10.7 L132.3,-3.1 L137.8,5.8 L141.7,16.0 L144.0,27.4 L144.5,40.1 L148.2,49.7 L155.0,56.2 L164.8,59.5 L177.8,59.6 L189.9,55.2 L201.2,46.0 L211.6,32.2 L221.2,13.7 L231.5,-1.0 L242.4,-11.8 L253.9,-18.9 L266.1,-22.2 L276.0,-20.1 L283.6,-12.5 L289.0,0.5 L292.1,19.0 L294.5,37.8 L296.3,56.9 L297.5,76.3 L298.0,96.1 L300.3,113.8 L304.5,129.5 L310.5,143.1 L318.2,154.8 L325.0,160.8 L330.8,161.1 L335.7,155.7 L339.5,144.6 L344.0,134.4 L349.0,125.0 L354.6,116.5 L360.9,108.7 L365.5,100.0 L368.5,90.3 L369.8,79.7 L369.5,68.0 L370.4,56.8 L372.4,46.0 L375.5,35.5 L379.7,25.5 L385.6,20.4 L393.2,20.1 L402.4,24.8 L413.2,34.3 L422.0,43.6 L428.7,52.6 L433.2,61.4 L435.7,69.9 L440.6,78.2 L448.0,86.3 L457.9,94.1 L470.2,101.6 L481.6,105.9 L492.0,107.0 L501.5,104.9 L510.1,99.5 L516.5,93.5 L520.7,87.0 L522.6,80.0 L522.4,72.5 L520.7,64.6 L517.5,56.3 L512.8,47.7 L506.6,38.8 L502.9,29.8 L501.7,20.8 L502.9,11.8 L506.5,2.7 L511.8,-5.9 L518.8,-14.2 L527.4,-22.0 L537.7,-29.5 L547.6,-35.0 L557.2,-38.6 L566.4,-40.3 L575.3,-40.0 L583.9,-34.7 L592.3,-24.3 L600.4,-8.8 L608.3,11.8 L613.0,29.4 L614.5,44.2 L612.9,56.0 L608.1,65.0 L604.4,74.1 L601.8,83.3 L600.2,92.6 L599.7,102.1 L598.0,110.3 L595.1,117.3 L591.0,123.0 L585.6,127.4 L583.1,133.7 L583.4,141.8 L586.5,151.7 L592.4,163.5 L599.4,172.8 L607.5,179.7 L616.7,184.1 L627.1,186.1 L640.8,183.6 L657.8,176.6 L678.2,165.2 L702.0,149.3 L719.2,139.7 L729.8,136.5 L733.8,139.6 L731.2,149.0 L729.5,159.0 L728.7,169.5 L728.8,180.5 L729.8,192.1 L726.3,205.1 L718.2,219.5 L705.6,235.4 L688.4,252.8 L675.3,270.5 L666.2,288.5 L661.3,306.9 L660.3,325.6 L661.6,341.5 L665.2,354.7 L671.0,365.0 L679.1,372.6 L686.3,376.0 L692.5,375.3 L698.0,370.5 L702.5,361.6 L705.6,352.3 L707.3,342.7 L707.5,332.9 L706.3,322.7 L707.5,312.2 L711.1,301.4 L717.1,290.4 L725.5,279.0 L735.6,270.0 L747.5,263.4 L761.0,259.2 L776.2,257.4 L790.0,254.4 L802.4,250.3 L813.5,245.0 L823.1,238.7 L835.0,236.8 L849.4,239.5 L866.1,246.8 L885.2,258.5 L898.9,270.8 L907.2,283.7 L910.0,297.0 L907.4,311.0 L906.7,326.4 L907.8,343.4 L910.7,361.9 L915.5,381.9 L916.9,398.2 L915.1,410.8 L909.8,419.6 L901.3,424.7 L892.5,432.2 L883.4,441.9 L874.1,454.0 L864.6,468.4 L858.3,482.5 L855.3,496.2 L855.6,509.6 L859.2,522.7 L861.3,535.3 L861.9,547.5 L861.1,559.1 L858.8,570.4 L855.7,580.1 L851.7,588.4 L846.7,595.1 L841.0,600.4 L836.2,607.0 L832.4,615.0 L829.7,624.2 L827.9,634.9 L821.1,649.8 L809.1,668.9 L792.1,692.4 L769.9,720.1 L751.1,738.3 L735.6,746.9 L723.5,746.0 L714.7,735.6 L704.4,724.5 L692.6,712.7Z M423.6,-93.0 L420.6,-85.2 L417.1,-81.8 L413.1,-82.8 L408.6,-88.2 L403.7,-97.9 L401.6,-110.6 L402.4,-126.2 L406.1,-144.8 L412.8,-166.3 L421.0,-180.0 L430.7,-185.9 L442.0,-184.1 L454.8,-174.4 L463.5,-164.5 L467.9,-154.2 L468.2,-143.7 L464.4,-132.9 L459.5,-124.1 L453.8,-117.2 L447.1,-112.2 L439.5,-109.2 L433.0,-105.0 L427.7,-99.6Z","limit":"M863.8,545.6 L855.4,587.2 L832.3,608.3 L825.3,650.8 L740.8,756.5","beach":"M790.8,820.0 L763.7,797.7 L701.6,719.9 L642.4,667.7 L579.5,651.0 L537.6,620.3 L455.4,585.8 L383.1,572.1 L308.3,574.1 L290.8,590.0 L282.6,646.0 L242.1,670.5 L240.8,670.4","roads":["M1755.1,660.3 L1480.7,619.7","M1417.5,610.3 L1374.8,604.0 L1129.5,531.3","M866.8,455.0 L759.2,424.0 L564.8,364.0 L410.9,344.8 L240.8,328.0 L83.9,328.0","M410.9,344.8 L370.4,412.0 L360.4,415.9","M410.9,344.8 L500.0,460.0 L581.0,556.0"]};
+/* tracé réel : contours IGN (ADMIN EXPRESS) via france-geojson, adoucis ; projection locale centrée sur Arzon */
+const BOATS = [[-150, 520], [120, 700], [-300, 250], [250, 800], [700, 850], [950, -50], [600, -150], [200, -200], [-80, 60], [1000, 300], [450, 40], [-420, 700], [860, 140]];
+const ART = {
+  lighthouse:`<svg viewBox="0 0 80 80"><path d="M30 76 L34 22 H46 L50 76Z" fill="#FFFDF8" stroke="#27316B" stroke-width="3"/><path d="M32 40 H48 M31 56 H49" stroke="#E9493F" stroke-width="7"/><rect x="32" y="12" width="16" height="10" fill="#E9493F" stroke="#27316B" stroke-width="3"/><path d="M30 12 L40 4 L50 12Z" fill="#27316B"/></svg>`,
+  boats:`<svg viewBox="0 0 80 80"><path d="M14 20 V60 H38Z" fill="#E9493F"/><path d="M44 30 V60 H66Z" fill="#FFFDF8" stroke="#27316B" stroke-width="3"/><path d="M6 62 H74 L66 74 H14Z" fill="#27316B" stroke="#FFFDF8" stroke-width="2"/><path d="M14 18 V62 M44 28 V62" stroke="#27316B" stroke-width="3"/></svg>`,
+  church:`<svg viewBox="0 0 80 80"><path d="M40 4 L48 30 H32Z" fill="#E9493F" stroke="#27316B" stroke-width="3" stroke-linejoin="round"/><rect x="32" y="30" width="16" height="44" fill="#FFFDF8" stroke="#27316B" stroke-width="3"/><path d="M10 74 V46 L32 36 V74Z" fill="#FFFDF8" stroke="#27316B" stroke-width="3"/><path d="M48 74 V40 L70 48 V74Z" fill="#27316B"/></svg>`,
+  parasol:`<svg viewBox="0 0 80 80"><path d="M8 34 C14 10 66 10 72 34 Z" fill="#E9493F" stroke="#27316B" stroke-width="3"/><path d="M27 34 C30 18 50 18 53 34" fill="#FFFDF8" stroke="#27316B" stroke-width="3"/><path d="M40 34 V74" stroke="#27316B" stroke-width="4"/><path d="M4 74 H76" stroke="#27316B" stroke-width="4"/></svg>`,
+  mound:`<svg viewBox="0 0 80 80"><path d="M2 74 C14 40 66 40 78 74Z" fill="#E9493F" stroke="#27316B" stroke-width="3"/><path d="M52 40 v-20 M52 20 l10 4 -10 4" stroke="#27316B" stroke-width="3" fill="#FFFDF8"/></svg>`,
+};
+const plane = $('#plane'), cam = $('#cam');
+(function buildMap(){
+  const svg = document.createElementNS(SVGNS,'svg');
+  svg.setAttribute('viewBox','-700 -700 2400 2200'); svg.setAttribute('aria-hidden','true');
+  const cap = (x,y,t,sz,rot=0) => `<text x="${x}" y="${y}" transform="rotate(${rot} ${x} ${y})" font-family="Barlow Condensed, sans-serif" font-weight="700" letter-spacing="5" font-size="${sz}" fill="#FFFDF8" fill-opacity=".85" text-anchor="middle">${t}</text>`;
+  const lab = (x,y,t,sz) => `<text x="${x}" y="${y}" font-family="Caveat Brush, cursive" font-size="${sz}" fill="#27316B" text-anchor="middle">${t}</text>`;
+  svg.innerHTML = `
+    <defs>
+      <pattern id="engr" width="12" height="7" patternUnits="userSpaceOnUse"><path d="M0 3.5 q3 -1.6 6 0 t6 0" fill="none" stroke="#FFFDF8" stroke-opacity=".09" stroke-width="1.2"/></pattern>
+      <pattern id="hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path d="M0 0 V9" stroke="#27316B" stroke-opacity=".07" stroke-width="1.2"/></pattern>
+      <pattern id="field" width="34" height="34" patternUnits="userSpaceOnUse" patternTransform="rotate(-18)"><path d="M0 17 H34 M17 0 V34" stroke="#B5302A" stroke-opacity=".06" stroke-width="1"/></pattern>
+    </defs>
+    <rect x="-700" y="-700" width="2400" height="2200" fill="#27316B"/>
+    <rect x="-700" y="-700" width="2400" height="2200" fill="url(#engr)"/>
+    ${[78,52,30].map((w,i)=>`<path d="${GEO.land}" fill="none" stroke="#FFFDF8" stroke-opacity="${[.07,.1,.16][i]}" stroke-width="${w}" stroke-linejoin="round"/><path d="${GEO.land}" fill="none" stroke="#27316B" stroke-width="${w-5}" stroke-linejoin="round"/>`).join('')}
+    <path d="${GEO.land}" fill="#E6DCC7" fill-rule="evenodd"/>
+    <path d="${GEO.land}" fill="url(#hatch)" fill-rule="evenodd"/>
+    <path d="${GEO.arzon}" fill="#F4EBDB" fill-rule="evenodd"/>
+    <path d="${GEO.arzon}" fill="url(#field)" fill-rule="evenodd"/>
+    ${GEO.roads.map(d=>`<path d="${d}" fill="none" stroke="#FFFDF8" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="#C9BC9F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>`).join('')}
+    <path d="${GEO.beach}" fill="none" stroke="#E9493F" stroke-opacity=".75" stroke-width="5" stroke-dasharray="0.1 9" stroke-linecap="round" transform="translate(0 -9)"/>
+    <path d="${GEO.land}" fill="none" stroke="#1B2350" stroke-width="2.2" stroke-linejoin="round"/>
+    <path d="${GEO.limit}" fill="none" stroke="#B5302A" stroke-width="2" stroke-dasharray="7 6"/>
+    <path d="M-30 330 C-120 250 -260 170 -380 120" fill="none" stroke="#FFFDF8" stroke-opacity=".6" stroke-width="2" stroke-dasharray="2 8" stroke-linecap="round"/>
+    ${cap(600,-300,'GOLFE DU MORBIHAN',30,-4)}
+    ${cap(-320,560,'BAIE DE QUIBERON',28,-20)}
+    ${cap(260,960,'OCÉAN ATLANTIQUE',30,-14)}
+    ${lab(-450,-60,'Locmariaquer',34)}
+    ${lab(1130,640,'→ Sarzeau, Vannes',28)}
+    <text x="470" y="470" font-family="Barlow Condensed, sans-serif" font-weight="700" letter-spacing="14" font-size="40" fill="#B5302A" fill-opacity=".35" text-anchor="middle" transform="rotate(-8 470 470)">ARZON</text>
+    ${lab(-240,140,'vers les îles',24).replace('#27316B','#FFFDF8')}`;
+  plane.appendChild(svg);
+  BOATS.forEach(([x,y],i) => {
+    const el = document.createElement('div'); el.className='boat'; el.style.left=x+'px'; el.style.top=y+'px';
+    el.innerHTML = `<span><svg viewBox="0 0 34 34" aria-hidden="true" style="animation-delay:${-i*.6}s"><path d="M16 3 V24 H4Z" fill="${i%3?'#FFFDF8':'#E9493F'}"/><path d="M18 8 V24 H28Z" fill="#FFFDF8" fill-opacity=".85"/><path d="M2 25 H32 L27 31 H7Z" fill="#1B2350" stroke="#FFFDF8" stroke-width="1"/></svg></span>`;
+    plane.appendChild(el);
+  });
+  ZONES.forEach((z,i) => {
+    const el = document.createElement('div'); el.className='pin'; el.style.left = z.x+'px'; el.style.top = z.y+'px';
+    el.innerHTML = `<button type="button" data-jump="${i}" aria-label="Aller à l'escale ${i+1}, ${z.name}"><span class="flag"><b>${i+1}</b>${z.name}</span><span class="mast"></span><span class="art" aria-hidden="true">${ART[z.art]}</span></button>`;
+    plane.appendChild(el);
+  });
+})();
+const pins = $$('.pin', plane);
+
+/* ——— le survol : une seule chose à la fois ———
+   hublot (12 %) → 4 escales (vol 40 % puis arrêt 60 % de chaque part) → vue d'ensemble (8 %) */
+/* une seule inclinaison et un seul cap pour toute la visite : la caméra glisse, elle ne tourne pas */
+const VIEW = {tilt:40, rot:-6, k:1.7};
+const NOTES = ['le coucher de soleil depuis la jetée',"le siège de l'UCAA est ici",'la vie à l’année','la plus belle vue sur le Golfe'];
+const NZ = ZONES.length, HERO_END = .12, END_PART = .08, SEG = (1 - HERO_END - END_PART) / NZ, FLY = .5;
+const OVER = {x:430, y:360, tilt:0, rot:-6, k:.78};
+const FINAL = {x:440, y:380, tilt:VIEW.tilt, rot:VIEW.rot, k:.86};
+const KEYS = [OVER, ...ZONES.map(z => ({x:z.x, y:z.y, tilt:VIEW.tilt, rot:VIEW.rot, k:VIEW.k})), FINAL];
+const lerp = (a,b,t) => a + (b-a)*t;
+function mix(a,b,t){
+  const o = {}; for(const k of ['x','y','tilt','rot','k']) o[k] = lerp(a[k], b[k], t);
+  // léger recul pendant le trajet, proportionnel à la distance : on voit d'où l'on part et où l'on va
+  const dist = Math.hypot(b.x-a.x, b.y-a.y), bump = Math.sin(Math.PI*t);
+  o.k *= 1 - Math.min(.28, dist/1400)*bump;
+  return o;
+}
+function phase(p){
+  if(p < HERO_END) return {kind:'hero', i:-1, t:p/HERO_END};
+  const q = p - HERO_END, seg = Math.floor(q / SEG);
+  if(seg >= NZ) return {kind:'end', i:NZ, t:clamp((q - NZ*SEG) / (END_PART*.6))};
+  const local = (q - seg*SEG) / SEG;
+  return local < FLY ? {kind:'travel', i:seg, t:local/FLY} : {kind:'stop', i:seg, t:1};
+}
+function camAt(ph){
+  if(ph.kind==='hero') return {...OVER, k: OVER.k*(.92 + .08*ph.t)};
+  const t = RM ? (ph.t > .5 ? 1 : 0) : (1 - Math.cos(Math.PI*clamp(ph.t)))/2;   // départ et arrivée en douceur
+  return mix(KEYS[ph.i], KEYS[ph.i+1], t);
+}
+const vol = $('#vol'), mapwrap = $('#mapwrap'), ring = $('#ring'), vhero = $('#vhero'), vcard = $('#vcard'), vsteps = $('#vsteps');
+const vtop = $('.vtop', vhero), vbot = $('.vbot', vhero), letters = $$('h1 span', vhero), clouds = $$('.cloud', mapwrap);
+vsteps.innerHTML = ZONES.map((z,i) => `${i?'<i aria-hidden="true"></i>':''}<button type="button" data-jump="${i}"><b>${i+1}</b><span>${z.name}</span></button>`).join('');
+const stepBtns = $$('button', vsteps);
+const HEAD = 81, stageH = () => innerHeight - HEAD;
+const docTop = el => el.getBoundingClientRect().top + scrollY;
+function progOf(sec){ const r = sec.getBoundingClientRect(); return clamp((HEAD - r.top) / Math.max(1, r.height - stageH())); }
+function scrollToProg(sec, p){ scrollTo({top: docTop(sec) - HEAD + p*(sec.offsetHeight - stageH()), behavior: RM ? 'auto' : 'smooth'}); }
+function jump(v){
+  if(v==='skip') return scrollTo({top: docTop($('#metiers')) - HEAD, behavior: RM ? 'auto' : 'smooth'});
+  const i = +v;
+  scrollToProg(vol, i >= NZ ? HERO_END + NZ*SEG + END_PART*.7 : HERO_END + SEG*i + SEG*.72);
+}
+function cardHTML(ph){
+  const z = ZONES[ph.i];
+  if(ph.kind==='travel') return `<p class="tag">En route vers l'escale ${ph.i+1} sur ${NZ}</p><h2 class="vt">${z.name}</h2><p class="hand">continuez à descendre, on arrive</p>`;
+  if(ph.kind==='stop'){
+    const n = pub('members').filter(m => m.zone===z.name).length;
+    return `<p class="tag">Escale ${ph.i+1} sur ${NZ}</p><h2 class="vt">${z.name}</h2><p>${z.text}</p><p class="hand">↳ ${NOTES[ph.i]}</p><div class="btns"><a class="btn red" href="${U('adherents/')}?lieu=${encodeURIComponent(z.name)}">Voir les ${n} commerces</a><button class="btn ghost" type="button" data-jump="${ph.i+1}">${ph.i < NZ-1 ? 'Escale suivante ↓' : 'Fin de la visite ↓'}</button></div>`;
+  }
+  return `<p class="tag">Fin de la visite</p><h2 class="vt">Vous avez fait le tour d'Arzon</h2><p>Quatre coins de la commune, des ports jusqu'à Tumiac. Retrouvez tous les commerces dans l'onglet Adhérents.</p><div class="btns"><a class="btn red" href="../adherents/">Tous les adhérents</a><button class="btn ghost" type="button" data-jump="0">Revoir la visite</button></div>`;
+}
+let lastKey = '';
+let vp = null, vRaf = 0;
+function drawVol(force){
+  if(view !== 'accueil') return;
+  // la caméra rattrape le défilement avec un peu d'inertie : pas d'à-coups à la molette
+  const target = progOf(vol);
+  if(vp === null || force === true || RM) vp = target; else vp += (target - vp)*.12;
+  if(Math.abs(target - vp) > .0003){ if(!vRaf) vRaf = requestAnimationFrame(() => { vRaf = 0; drawVol(); }); } else vp = target;
+  const p = vp, ph = phase(p);
+  const w = innerWidth, h = stageH(), mobile = w < 700;
+  const c = camAt(ph), base = Math.min(w/1000, h/760), s = base * c.k;
+  const hp = RM ? (p > HERO_END*.4 ? 1 : 0) : ease(clamp(p / HERO_END));
+  const R = document.documentElement.style;
+  R.setProperty('--tilt', c.tilt+'deg'); R.setProperty('--rot', c.rot+'deg');
+  R.setProperty('--pinS', clamp((mobile ? .62 : .92) / s, .3, 2));
+  // sur mobile, le hublot se place entre le titre et la phrase
+  let cy = h/2, rMob = 0;
+  if(mobile){
+    const st = vhero.getBoundingClientRect(), a = vtop.getBoundingClientRect().bottom - st.top, b = vbot.getBoundingClientRect().top - st.top;
+    if(b > a){ cy = (a + b)/2; rMob = Math.max(40, Math.min(w*.34, (b - a)/2 - 22)); }
+  }
+  const cyNow = lerp(cy, h/2, hp);
+  R.setProperty('--cy', cyNow + 'px');
+  cam.style.top = (mobile ? lerp(cy/h*100, 34, hp) : lerp(50, 46, hp)) + '%';
+  cam.style.transform = `rotateX(${c.tilt}deg) rotateZ(${c.rot}deg) scale(${s})`;
+  plane.style.transform = `translate(${-c.x}px, ${-c.y}px)`;
+  // hublot qui s'ouvre
+  const r0 = mobile && rMob ? rMob : Math.min(w, h)*.3, r1 = Math.hypot(w, h)*.62, r = lerp(r0, r1, hp);
+  mapwrap.style.setProperty('--hole', r+'px');
+  ring.style.width = ring.style.height = (r*2)+'px';
+  ring.style.opacity = 1 - clamp((hp - .55)/.3);
+  vhero.style.opacity = 1 - clamp((hp - .08)/.22);
+  vhero.style.visibility = hp > .32 ? 'hidden' : 'visible';
+  letters.forEach((l,i) => { const d = i-2; l.style.transform = `translate(${d*hp*26}vw, ${-hp*8 + Math.abs(d)*hp*4}vh) rotate(${d*hp*10}deg)`; });
+  // un seul voile de nuages, seulement pendant les trajets
+  const tr = RM ? 0 : (ph.kind==='travel' ? Math.sin(Math.PI*ph.t)*.55 : 0);
+  clouds.forEach((cl,i) => { cl.style.opacity = tr; cl.style.transform = `translateX(${(i ? -1 : 1)*(ph.t*40 - 20)}vw)`; });
+  // fil de la visite + carte d'escale
+  vsteps.classList.toggle('on', hp > .85);
+  const key = ph.kind==='hero' ? 'hero' : ph.kind + ph.i;
+  if(key !== lastKey || force){
+    const stopI = ph.kind==='stop' ? ph.i : -1;
+    pins.forEach((pn,i) => pn.classList.toggle('on', i===stopI || (ph.kind==='travel' && i===ph.i)));
+    stepBtns.forEach((b,i) => {
+      const now = (ph.kind==='stop' || ph.kind==='travel') && i===ph.i;
+      b.classList.toggle('now', now); b.classList.toggle('done', ph.kind==='end' || i < ph.i);
+      if(now) b.setAttribute('aria-current','step'); else b.removeAttribute('aria-current');
+    });
+    if(ph.kind==='hero'){ vcard.classList.add('hide'); }
+    else {
+      vcard.innerHTML = cardHTML(ph); vcard.classList.remove('hide');
+      if(!RM && !force){ vcard.classList.remove('pop'); void vcard.offsetWidth; vcard.classList.add('pop'); }
+    }
+    lastKey = key;
+  }
+}
+
+/* ——— les métiers, en défilement horizontal ——— */
+const METIERS = [
+  {big:'Tables', cat:0, art:'oyster', cls:'p-navy', h:'À table, face au Golfe', p:"Restaurants, crêperies, bars, glaciers. Le cœur de l'union : des terrasses sur les quais, à l'année ou à la saison.", hand:'une douzaine, une !', btn:'Voir les restaurants'},
+  {big:'Boutiques', cat:1, art:'mariniere', cls:'p-red', h:'Les boutiques du port', p:"Mode, déco, cadeaux, librairie, marinières. Des boutiques tenues par des gens d'ici, au Crouesty, à Port-Navalo et au bourg.", hand:'rayé, forcément', btn:'Voir les boutiques'},
+  {big:'Et aussi', cat:-1, art:'fishsq', cls:'p-paper', h:'Et tout le reste', p:"Poissonniers, boulangers, épiciers, chantiers et artisans : les commerces du quotidien font aussi partie de l'union.", hand:'tout près de chez vous', btn:'Tous les adhérents'},
+];
+const metiers = $('#metiers'), track = $('#track'), mcount = $('#mcount');
+track.innerHTML = METIERS.map(m => `<div class="panel ${m.cls}"><div class="big" aria-hidden="true">${m.big}</div><div class="disc" aria-hidden="true">${icon(m.art)}</div><div class="txt"><p class="tag">${m.cat < 0 ? "Commerces &amp; artisans" : CATS[m.cat][0]}</p><h3>${m.h}</h3><p>${m.p}</p><p class="hand">${m.hand}</p><a class="btn red" href="${U('adherents/')}${m.cat < 0 ? '' : '?metier=' + encodeURIComponent(CATS[m.cat][0])}">${m.btn}</a></div></div>`).join('');
+const panels = [...track.children];
+let lastM = -1;
+function drawMetiers(){
+  if(view !== 'accueil') return;
+  const n = METIERS.length, p = progOf(metiers);
+  const x = RM ? Math.round(p*(n-1)) : clamp(p*1.08 - .04)*(n-1);   // petit temps d'arrêt au début et à la fin
+  track.style.transform = `translate3d(${-x*innerWidth}px,0,0)`;
+  if(!RM) panels.forEach((pn,i) => {
+    const d = i - x;
+    pn.firstChild.style.transform = `translate(${d*-30 + 4}vw,-50%)`;
+    pn.children[1].firstChild.style.transform = `rotate(${d*-30}deg) scale(${1 - Math.min(Math.abs(d),1)*.2})`;
+  });
+  const cur = Math.min(n-1, Math.round(x));
+  if(cur !== lastM){
+    mcount.innerHTML = `Métier ${cur+1} sur ${n}<span aria-hidden="true">${METIERS.map((_,i)=>`<i class="${i===cur?'on':''}"></i>`).join('')}</span>`;
+    panels.forEach((pn,i) => pn.inert = i !== cur);
+    lastM = cur;
+  }
+}
+
+/* ——— galerie : mur de photos ——— */
+function renderWall(){
+  const al = pub('albums'); if(!al.length){ $('#wall').innerHTML = ''; return; }
+  let h = '';
+  for(let c=0;c<5;c++){
+    h += '<div class="wcol">';
+    for(let r=0;r<5;r++){
+      const i = c*5 + r, a = al[i % al.length];
+      h += `<figure class="wph">${a.img ? `<img src="${a.img}" alt="">` : `<div class="dots"></div><div class="dots b" style="--x:${20+(i*29)%60}%;--y:${20+(i*41)%60}%"></div>`}<figcaption>${esc(a.title)} · ${esc(a.year)}</figcaption></figure>`;
+    }
+    h += '</div>';
+  }
+  $('#wall').innerHTML = h;
+}
+function drawWall(){
+  if(view !== 'galerie' || RM) return;
+  const band = $('.wallband'), r = band.getBoundingClientRect();
+  const p = clamp((innerHeight - r.top) / (innerHeight + r.height));
+  $$('.wcol', band).forEach((c,i) => c.style.transform = `translateY(${(i%2 ? 1 : -1)*(p - .5)*46 - (i%2 ? 12 : 0)}vh)`);
+}
+function drawAll(){ drawVol(); drawMetiers(); drawDeck(); drawWall(); }
+addEventListener('resize', () => { drawVol(true); drawMetiers(); drawDeck(); drawWall(); });
+
+/* ——— actualités ——— */
+function renderNews(){
+  const list = pub('posts').slice().sort((a,b) => (b.date||'').localeCompare(a.date||'')).slice(0,3);
+  $('#news').innerHTML = list.length ? list.map((p,i) => `<article class="post"><div class="pic">${p.img ? `<img src="${p.img}" alt="">` : icon(['fishsq','oyster','sail'][i%3],'aria-hidden="true"')}</div><div class="txt"><time datetime="${esc(p.date)}">${fmtDate(p.date)}</time><h3>${esc(p.title)}</h3><p>${esc(p.text)}</p></div></article>`).join('')
+    : `<p class="lead">Pas d'actualité pour le moment.</p>`;
+}
+
+/* ——— adhérents ——— */
+const st = {zone:'Tous', cat:'Tous', q:''};
+function chips(box, key, vals){
+  ['Tous', ...vals].forEach(v => {
+    const b = document.createElement('button'); b.type='button'; b.className='chip'; b.textContent=v; b.dataset.k=key; b.dataset.v=v;
+    b.setAttribute('aria-pressed', v==='Tous');
+    b.addEventListener('click', () => setFilter(key, v));
+    box.appendChild(b);
+  });
+}
+chips($('#fz'),'zone',ZONES.map(z=>z.name));
+chips($('#fc'),'cat',CATS.map(c=>c[0]));
+function setFilter(k,v){
+  st[k]=v;
+  $$(`.chip[data-k="${k}"]`).forEach(c => c.setAttribute('aria-pressed', c.dataset.v===v));
+  renderMembers();
+}
+$('#q').addEventListener('input', e => { st.q = e.target.value.trim().toLowerCase(); renderMembers(); });
+const catOf = m => CATS[+m.cat] || CATS[0];
+function renderMembers(){
+  const list = pub('members').filter(m => (st.zone==='Tous'||m.zone===st.zone) && (st.cat==='Tous'||catOf(m)[0]===st.cat) && (!st.q || m.name.toLowerCase().includes(st.q) || catOf(m)[0].toLowerCase().includes(st.q)));
+  $('#count').textContent = list.length ? `${list.length} adhérent${list.length>1?'s':''}` : '';
+  $('#cards').innerHTML = list.length ? list.map(m => `<article class="mcard">${logoOf(m)}<h3>${esc(m.name)}</h3><p class="pills"><span>${catOf(m)[0]}</span><span>${esc(m.zone)}</span></p><p>${esc(m.addr)}<br>${esc(m.tel)}</p><a class="btn" href="${ficheURL(m)}">Voir la fiche</a></article>`).join('')
+    : `<p class="empty">Aucun adhérent ne correspond. Essayez « Tous ».</p>`;
+  reveal();
+}
+
+/* ——— page d'un commerce, page d'un événement ——— */
+function renderFiche(slug){
+  const m = DB.members.find(x => x.slug === slug);
+  if(!m){ $('#fiche').innerHTML = `<h1 class="h-l">Cette fiche n'existe plus</h1><p class="lead"><a href="${U('adherents/')}">Voir tous les adhérents</a></p>`; return; }
+  $('#fiche-crumb').textContent = m.name;
+  $('#fiche').innerHTML = `<div class="detail"><div class="detail-id">${logoOf(m)}<div><p class="tag">${esc(catOf(m)[0])} · ${esc(m.zone)}</p><h1 class="h-l">${esc(m.name)}</h1></div></div><div class="detail-body">${memberDL(m)}</div><p style="margin-top:26px"><a class="btn ghost" href="${U('adherents/')}">← Tous les adhérents</a></p></div>`;
+  document.title = m.name + ' · ' + catOf(m)[0] + ' à Arzon · UCAA';
+}
+function renderEvent(slug){
+  const e = DB.events.find(x => x.slug === slug);
+  if(!e){ $('#evenement').innerHTML = `<h1 class="h-l">Cet événement n'est plus à l'agenda</h1><p class="lead"><a href="${U('evenements/')}">Voir toutes les animations</a></p>`; return; }
+  $('#ev-crumb').textContent = e.title;
+  $('#evenement').innerHTML = `<div class="detail ev-detail"><div><p class="tag">${esc(e.when || e.group)}</p><h1 class="h-xl">${esc(e.title)}</h1>
+    <p class="info">${e.where?`<span><b>Lieu :</b> ${esc(e.where)}</span>`:''}${e.hours?`<span><b>Horaires :</b> ${esc(e.hours)}</span>`:''}</p>${e.text?`<p class="lead">${esc(e.text)}</p>`:''}${e.tbc?`<p class="tbc">${esc(e.tbc)}</p>`:''}
+    <p style="margin-top:26px"><a class="btn ghost" href="${U('evenements/')}">← Toutes les animations</a></p></div>
+    ${e.poster ? `<img class="ev-poster" src="${esc(e.poster)}" alt="Affiche : ${esc(e.title)}">` : `<div class="poster ev-poster" aria-hidden="true"><div>${icon(e.art||'star')}<br><span>Affiche à venir</span></div></div>`}</div>`;
+  document.title = e.title + ' · Animations à Arzon · UCAA';
+}
+
+/* ——— fenêtre (album) ——— */
+const dlg = $('#dlg'), dlgbody = $('#dlgbody');
+function openDlg(html){ dlgbody.innerHTML = `<button class="btn ghost close" type="button" id="dclose">Fermer</button>` + html; try{ dlg.showModal(); }catch(e){ dlg.setAttribute('open',''); } $('#dclose').focus(); }
+dlg.addEventListener('click', e => { if(e.target.id==='dclose' || e.target===dlg) dlg.close(); });
+
+/* ——— agenda : liste + tickets ——— */
+function renderAgenda(){
+  const groups = new Map();
+  pub('events').forEach(e => { const g = e.group || 'Dates à venir'; if(!groups.has(g)) groups.set(g, []); groups.get(g).push(e); });
+  $('#agenda').innerHTML = [...groups.entries()].map(([m, evs]) => `<div class="month"><h2>${esc(m)}</h2>${evs.map(e => `
+    <article class="ev"><div class="date"><b>${esc(e.when)}</b></div>
+      <div class="body"><h3><a href="${evURL(e)}">${esc(e.title)}</a></h3><p class="info"><span><b>Lieu :</b> ${esc(e.where)}</span><span><b>Horaires :</b> ${esc(e.hours)}</span></p><p>${esc(e.text)}</p>${e.tbc?`<p class="tbc">${esc(e.tbc)}</p>`:''}</div>
+      ${e.poster ? `<a class="poster" href="${esc(e.poster)}" target="_blank" rel="noopener" style="padding:0;overflow:hidden"><img src="${esc(e.poster)}" alt="Affiche : ${esc(e.title)}" style="width:100%;height:100%;object-fit:cover"></a>` : `<div class="poster" aria-hidden="true"><div>${icon(e.art||'star')}<br><span>Affiche à venir</span></div></div>`}
+    </article>`).join('')}</div>`).join('') || `<p class="lead">Aucun événement publié.</p>`;
+  const evs = pub('events'), cls = ['','t-red','t-paper'];
+  $('#deck').innerHTML = evs.map((e,i) => `<article class="ticket ${cls[i%3]}" style="z-index:${evs.length-i}"><p class="when"><span>${esc(e.when)}</span><span>N° ${String(i+1).padStart(2,'0')}</span></p><h3>${esc(e.title)}</h3><p>${esc(e.where)} · ${esc(e.text)}</p><div class="art">${icon(e.art||'star')}</div>${e.tbc?`<p class="tbc">${esc(e.tbc)}</p>`:''}</article>`).join('');
+  $('#deckscene').style.height = Math.max(200, evs.length*55 + 80) + 'vh';
+  drawDeck();
+}
+function drawDeck(){
+  if(view !== 'evenements' || RM) return;
+  const sc = $('#deckscene'), tickets = $$('.ticket', sc); const n = tickets.length; if(!n) return;
+  const r = sc.getBoundingClientRect(); const stageH = innerHeight - 81;
+  const p = clamp(-r.top / Math.max(1, r.height - stageH));
+  const x = p * (n - .6);
+  tickets.forEach((t,i) => {
+    const d = x - i; const j = ((i*37)%11 - 5);
+    if(d >= 0){
+      const k = ease(clamp(d));
+      t.style.transform = `translate(-50%,-50%) translate3d(${k*(i%2?-38:38)}vw, ${-k*90}vh, ${k*160}px) rotateX(${k*30}deg) rotateZ(${j + k*(i%2?-26:26)}deg)`;
+      t.style.opacity = 1 - clamp((d-.75)/.25);
+    } else {
+      const depth = Math.min(-d, 4);
+      t.style.transform = `translate(-50%,-50%) translate3d(${depth*7}px, ${depth*14}px, ${-depth*50}px) rotateZ(${j*(depth>0?1:.4)}deg)`;
+      t.style.opacity = depth > 3.5 ? 0 : 1;
+    }
+  });
+  $('#agcount').firstChild.nodeValue = `${Math.min(n, Math.floor(x)+1)} / ${n}`;
+}
+let ticking = false;
+addEventListener('scroll', () => { if(!ticking){ ticking = true; requestAnimationFrame(() => { ticking = false; drawAll(); }); } }, {passive:true});
+
+/* ——— galerie ——— */
+let yr = 'Tous';
+function renderAlbums(){
+  const years = [...new Set(pub('albums').map(a=>a.year))].sort().reverse();
+  if(yr !== 'Tous' && !years.includes(yr)) yr = 'Tous';
+  $('#fy').innerHTML = `<span class="lab">Année</span>` + ['Tous',...years].map(y => `<button type="button" class="chip" data-y="${esc(y)}" aria-pressed="${y===yr}">${esc(y)}</button>`).join('');
+  $('#albums').innerHTML = pub('albums').filter(a => yr==='Tous'||a.year===yr).map((a,i) => `<button class="album" type="button" data-album="${a.id}"><div class="ph">${a.img?`<img src="${a.img}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">`:`<div class="dots"></div><div class="dots b" style="--x:${20+(i*29)%60}%;--y:${20+(i*41)%60}%"></div><em>[Photo]</em>`}</div><div class="txt"><p class="tag">${esc(a.year)} · ${esc(a.count)} photos</p><h3>${esc(a.title)}</h3></div></button>`).join('');
+  reveal();
+}
+
+function renderPhotos(){ $$('[data-photo]').forEach(el => { const v = DB.site[el.dataset.photo]; el.classList.toggle('has-img', !!v); el.style.backgroundImage = v ? `linear-gradient(rgba(27,35,80,.15),rgba(27,35,80,.15)),url(${v})` : ''; }); }
+function renderAll(){ renderSite(); renderPhotos(); renderNews(); renderMembers(); renderAgenda(); renderAlbums(); renderWall(); if(lastKey) drawVol(true); }
+
+/* ——— clics du site ——— */
+document.addEventListener('click', e => {
+  const jb = e.target.closest('[data-jump]'); if(jb){ jump(jb.dataset.jump); return; }
+  const yb = e.target.closest('[data-y]'); if(yb){ yr = yb.dataset.y; renderAlbums(); return; }
+  const al = e.target.closest('[data-album]'); if(al){ const a = DB.albums.find(x => x.id===al.dataset.album); if(!a) return;
+    openDlg(`<p class="tag">${esc(a.year)} · ${esc(a.count)} photos</p><h2 class="h-l">${esc(a.title)}</h2>${albumGrid(a)}`); }
+});
+$('#form').addEventListener('submit', e => { e.preventDefault(); $('#f-err').hidden = $('#f-ok').checked; if(!$('#f-ok').checked) return; const to = SITE.email || 'ucaa@wanadoo.fr'; const body = $('#f-msg').value + '\n\n' + $('#f-nom').value + ' · ' + $('#f-mail').value; location.href = 'mailto:' + to + '?subject=' + encodeURIComponent($('#f-sujet').value) + '&body=' + encodeURIComponent(body); $('#sent').hidden = false; });
+
+
+load().then(() => {
+renderAll();
+route();
+});
+})();
+</script>
+
+</body></html>

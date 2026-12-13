@@ -1,12 +1,11 @@
-<!doctype html><html lang="fr" data-base="../"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}.ha-note{font-size:15px;color:var(--muted);margin-top:12px}
-
-@media (max-width:600px){header.top .wrap{padding-left:26px;padding-right:26px}}
-</style></head><body>
+<!DOCTYPE html>
+<html lang="fr" data-base="../" data-root="./" data-page="accueil" data-slug="">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="description" content="Union des Commerçants et Artisans d'Arzon : adhérents, agenda des animations, galerie photos.">
-<script>window.UCAA_DEMO = 1; window.UCAA_ADMIN = 'bureau.html';</script>
-<meta name="robots" content="noindex, nofollow">
-<title>UCAA · Commerçants et artisans d'Arzon</title>
+<meta name="description" content="L&#39;Union des Commerçants et Artisans d&#39;Arzon : les commerces de la presqu&#39;île, l&#39;agenda des animations, les photos et l&#39;adhésion.">
+<title>UCAA · Commerçants et artisans d&#39;Arzon, du Crouesty et de Port-Navalo</title>
 <meta name="claude:search" content="Site vitrine d'une union de commerçants et artisans de bord de mer : adhérents filtrables par lieu et métier, agenda des animations, galerie photos, adhésion. Style imprimé bleu marine et rouge sur papier. Le contenu vient de fichiers JSON gérés par un espace d'administration Decap CMS.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="../fonts/survol.css">
@@ -543,32 +542,49 @@ footer nav{display:flex;flex-direction:column;gap:6px}
 .soc-btns{display:flex;flex-wrap:wrap;gap:12px}
 .soc{display:inline-flex;align-items:center;gap:10px;background:var(--navy);color:var(--white);text-decoration:none;font-family:var(--f-cond);font-weight:700;font-size:20px;text-transform:uppercase;letter-spacing:.04em;padding:10px 22px 10px 12px;border-radius:999px;--soc-bg:#27316B}
 .soc:hover{background:var(--red-btn);--soc-bg:#C8303F}
+/* pages d'un commerce et d'un événement */
+.detail-id{display:flex;gap:22px;align-items:center;margin-bottom:22px}.page-detail .tag{margin-bottom:12px}.page-detail h1{overflow-wrap:anywhere}.detail-id .logo-ph{flex:0 0 96px;width:96px;height:96px}
+.detail-body{max-width:46em}.detail-body dl{display:grid;grid-template-columns:max-content 1fr;gap:10px 22px;margin-top:18px;font-size:18px}.detail-body dt{font-family:var(--f-cond);font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--navy)}
+.ev-detail{display:grid;grid-template-columns:1.4fr 1fr;gap:40px;align-items:start}.ev-detail .info{display:flex;flex-wrap:wrap;gap:8px 24px;margin:14px 0;font-size:18px}.ev-poster{width:100%;aspect-ratio:3/4;object-fit:cover;border:3px solid var(--navy);box-shadow:8px 8px 0 var(--navy);display:grid;place-items:center;text-align:center;background:var(--white)}
+.ev-poster svg{width:120px;height:120px}
+.page-detail h1 a,.ev h3 a{color:inherit;text-decoration:none}.ev h3 a:hover{text-decoration:underline}
+@media (max-width:699px){.ev-detail{grid-template-columns:1fr;gap:24px}.detail-id .logo-ph{flex-basis:68px;width:68px;height:68px}.detail-body dl{grid-template-columns:1fr;gap:2px;font-size:17px}.detail-body dd{margin:0 0 10px}}
 @media (max-width:699px){.suivez{padding-block:32px;border-top-width:2px}.soc{flex:1;justify-content:center;font-size:17px}}
+@media (max-width:600px){header.top .wrap{padding-left:26px;padding-right:26px}}
 </style>
+<link rel="canonical" href="https://ucaarzon.fr/survol/">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:type" content="website"><meta property="og:locale" content="fr_FR"><meta property="og:site_name" content="UCAA Arzon">
+<meta property="og:title" content="UCAA · Commerçants et artisans d&#39;Arzon, du Crouesty et de Port-Navalo"><meta property="og:description" content="L&#39;Union des Commerçants et Artisans d&#39;Arzon : les commerces de la presqu&#39;île, l&#39;agenda des animations, les photos et l&#39;adhésion."><meta property="og:url" content="https://ucaarzon.fr/survol/"><meta property="og:image" content="https://ucaarzon.fr/images/arzon-accueil.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"UCAA, Union des Commerçants et Artisans d'Arzon","alternateName":"UCAA","url":"https://ucaarzon.fr/","email":"ucaa@wanadoo.fr","telephone":"06 64 10 63 73","address":{"@type":"PostalAddress","streetAddress":"BP 47, Port du Crouesty","postalCode":"56640","addressLocality":"Arzon","addressCountry":"FR"},"sameAs":["https://www.facebook.com/ucaarzon"]}</script>
+<script>window.UCAA_PAGES = {"adherents":["etablissement-exemple-1","etablissement-exemple-2","etablissement-exemple-3","etablissement-exemple-4","etablissement-exemple-5","etablissement-exemple-6","etablissement-exemple-7","etablissement-exemple-8","etablissement-exemple-9","etablissement-exemple-10"],"evenements":["lundi-matin-du-crouesty","vendredis-des-artisans","marinieres-gourmandes","jours-fous","mille-sabords","nocturne","brocantes","escale-du-pere-noel","foulees-arzonnaises"]}; window.UCAA_DEMO = 1; window.UCAA_ADMIN = 'bureau.html';</script>
+</head>
+<body>
+<style>.pv-bar{position:fixed;right:16px;bottom:16px;z-index:99;display:flex;flex-direction:column;align-items:flex-end;gap:8px}.pv-bar a{font:600 15px Outfit,'Barlow Condensed',sans-serif;padding:10px 18px;border-radius:999px;text-decoration:none;box-shadow:0 8px 20px rgba(0,0,0,.25);white-space:nowrap}.pv-bar .pv-b{background:#fff;color:#27316b;border:2px solid #27316b}.pv-bar .pv-o{color:#fff;background:#27316B}.pv-bar .pv-s{display:none}@media (max-width:699px){.pv-bar{left:10px;right:10px;bottom:10px;flex-direction:row;justify-content:space-between;gap:8px}.pv-bar a{font-size:13px;padding:8px 12px;flex:1;text-align:center}.pv-bar .pv-l{display:none}.pv-bar .pv-s{display:inline}.vhero{padding-bottom:64px!important}.vcard{bottom:62px!important}}</style><div class="pv-bar"><a class="pv-b" href="../bureau.html">Espace bureau (démo)</a><a class="pv-o" href="../"><span class="pv-l">Aperçu : voir la version institutionnelle</span><span class="pv-s">Version institutionnelle</span> →</a></div>
 
-<style>.pv-bar{position:fixed;right:16px;bottom:16px;z-index:99;display:flex;flex-direction:column;align-items:flex-end;gap:8px}.pv-bar a{font:600 15px Outfit,'Barlow Condensed',sans-serif;padding:10px 18px;border-radius:999px;text-decoration:none;box-shadow:0 8px 20px rgba(0,0,0,.25);white-space:nowrap}.pv-bar .pv-b{background:#fff;color:#27316b;border:2px solid #27316b}.pv-bar .pv-o{color:#fff;background:#27316B}.pv-bar .pv-s{display:none}@media (max-width:699px){.pv-bar{left:10px;right:10px;bottom:10px;flex-direction:row;justify-content:space-between;gap:8px}.pv-bar a{font-size:13px;padding:8px 12px;flex:1;text-align:center}.pv-bar .pv-l{display:none}.pv-bar .pv-s{display:inline}.vhero{padding-bottom:64px!important}.vcard{bottom:62px!important}}</style><div class="pv-bar"><a class="pv-b" href="../bureau.html">Espace bureau (démo)</a><a class="pv-o" href="../index.html"><span class="pv-l">Aperçu : voir la version institutionnelle</span><span class="pv-s">Version institutionnelle</span> →</a></div>
+
 <div class="grain" aria-hidden="true"></div>
 
 <header class="top">
   <div class="wrap">
-    <a class="logo" href="#accueil" aria-label="UCAA, accueil">
+    <a class="logo" href="./" aria-label="UCAA, accueil">
       <svg viewBox="70 80 1436 412" aria-hidden="true"><path fill="#27316b" d="M397.87,289.12c0,68.25-55.53,123.78-123.78,123.78s-123.78-55.53-123.78-123.78V92.48h-72.86v196.64c0,108.43,88.21,196.64,196.64,196.64s196.64-88.21,196.64-196.64V92.48h-72.86v196.64Z"/><path fill="#27316b" d="M584.29,289.12c0-68.25,55.53-123.78,123.78-123.78h56.27v-76.07h-62.68c-108.43,0-196.64,88.21-196.64,196.64s88.21,196.64,196.64,196.64h365.9v-69.65h-359.48c-68.25,0-123.78-55.53-123.78-123.78Z"/><path fill="#27316b" d="M1498.01,296.23v-12.43c0-108.98-88.66-197.64-197.64-197.64s-197.64,88.66-197.64,197.64v49.87l.2,10.34v138.6h74.43v-71.22h246.48v71.22h74.43v-186.38h-.25ZM1423.84,333.62v5.81h-246.48l-.33-56.05c.23-67.79,55.56-122.94,123.35-122.94s123.12,55.15,123.34,122.94l.13,50.24Z"/><path fill="#d9384b" d="M1066.49,289.27v-56c0-77.93-63.4-141.32-141.32-141.32s-141.32,63.4-141.32,141.32v56h-.22v81.67h68.52v-37.01h146.06v37.01h68.52v-81.67h-.24ZM852.24,233.27c0-40.21,32.72-72.93,72.93-72.93s72.93,32.72,72.93,72.93v32.27h-145.86v-32.27Z"/></svg>
       <span>Commerçants &amp; artisans<br>d'Arzon</span>
     </a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="tabs">Menu</button>
     <nav class="tabs" id="tabs" aria-label="Rubriques">
-      <a href="#qui">Qui sommes-nous ?</a>
-      <a href="#adherents">Adhérents</a>
-      <a href="#evenements">Événements</a>
-      <a href="#galerie">Galerie photos</a>
-      <a href="#adherer" class="cta">Adhérer</a>
+      <a href="./association/">Qui sommes-nous ?</a>
+      <a href="./adherents/">Adhérents</a>
+      <a href="./evenements/">Événements</a>
+      <a href="./galerie/">Galerie photos</a>
+      <a href="./association/#adherer" class="cta">Adhérer</a>
     </nav>
   </div>
 </header>
 
 <main>
 <!-- ============ ACCUEIL ============ -->
-<div class="view" id="v-accueil">
+<div class="view on" id="v-accueil">
   <section class="vol" id="vol" aria-label="Visite d'Arzon vue d'avion">
     <div class="stage">
       <div class="mapwrap" id="mapwrap">
@@ -619,8 +635,8 @@ footer nav{display:flex;flex-direction:column;gap:6px}
         <h2 class="h-xl">Les commerçants et artisans <em>d'Arzon</em></h2>
         <p class="lead">L'UCAA réunit les restaurants, les boutiques et les artisans de la commune. Retrouvez ici nos adhérents, les animations de l'année et les photos des fêtes passées.</p>
         <div class="btns">
-          <a class="btn red" href="#evenements">Voir les événements</a>
-          <a class="btn ghost" href="#adherents">Trouver un commerce</a>
+          <a class="btn red" href="./evenements/">Voir les événements</a>
+          <a class="btn ghost" href="./adherents/">Trouver un commerce</a>
         </div>
       </div>
       <aside class="next card-posed tilt-r" aria-label="Prochain événement">
@@ -629,7 +645,7 @@ footer nav{display:flex;flex-direction:column;gap:6px}
         <h2>Escale du Père Noël</h2>
         <p>Décembre · lieu et horaires à confirmer</p>
         <p class="hand" style="margin-top:6px">le Père Noël débarque à Arzon</p>
-        <a class="btn" href="#evenements" style="margin-top:16px">Tout l'agenda</a>
+        <a class="btn" href="./evenements/" style="margin-top:16px">Tout l'agenda</a>
       </aside>
     </div>
   </section>
@@ -639,10 +655,10 @@ footer nav{display:flex;flex-direction:column;gap:6px}
       <p class="tag">Le site en quatre rubriques</p>
       <h2 class="h-l">Par où commencer ?</h2>
       <div class="tiles">
-        <a class="tile" href="#qui"><span class="disc" aria-hidden="true"><svg viewBox="0 0 200 200"><use href="#sail"/></svg></span><h3>Qui sommes-nous ?</h3><p>L'histoire de l'UCAA, ses missions, et pourquoi adhérer.</p><span class="go">Lire →</span></a>
-        <a class="tile" href="#adherents"><span class="disc" aria-hidden="true"><svg viewBox="0 0 200 200"><use href="#mariniere"/></svg></span><h3>Adhérents</h3><p>Tous les commerces et artisans membres, avec leurs coordonnées.</p><span class="go">Chercher →</span></a>
-        <a class="tile" href="#evenements"><span class="disc" aria-hidden="true"><svg viewBox="0 0 200 200"><use href="#star"/></svg></span><h3>Événements</h3><p>L'agenda des animations, avec dates, lieux et horaires.</p><span class="go">Voir l'agenda →</span></a>
-        <a class="tile" href="#galerie"><span class="disc" aria-hidden="true"><svg viewBox="0 0 200 200"><use href="#lantern"/></svg></span><h3>Galerie photos</h3><p>Les souvenirs des fêtes passées, par événement et par année.</p><span class="go">Regarder →</span></a>
+        <a class="tile" href="./association/"><span class="disc" aria-hidden="true"><svg viewBox="0 0 200 200"><use href="#sail"/></svg></span><h3>Qui sommes-nous ?</h3><p>L'histoire de l'UCAA, ses missions, et pourquoi adhérer.</p><span class="go">Lire →</span></a>
+        <a class="tile" href="./adherents/"><span class="disc" aria-hidden="true"><svg viewBox="0 0 200 200"><use href="#mariniere"/></svg></span><h3>Adhérents</h3><p>Tous les commerces et artisans membres, avec leurs coordonnées.</p><span class="go">Chercher →</span></a>
+        <a class="tile" href="./evenements/"><span class="disc" aria-hidden="true"><svg viewBox="0 0 200 200"><use href="#star"/></svg></span><h3>Événements</h3><p>L'agenda des animations, avec dates, lieux et horaires.</p><span class="go">Voir l'agenda →</span></a>
+        <a class="tile" href="./galerie/"><span class="disc" aria-hidden="true"><svg viewBox="0 0 200 200"><use href="#lantern"/></svg></span><h3>Galerie photos</h3><p>Les souvenirs des fêtes passées, par événement et par année.</p><span class="go">Regarder →</span></a>
       </div>
     </div>
   </section>
@@ -655,160 +671,35 @@ footer nav{display:flex;flex-direction:column;gap:6px}
         <p class="tag">Vous êtes commerçant ou artisan à Arzon ?</p>
         <h2 class="h-l">Rejoignez l'union</h2>
         <p class="lead" style="margin-top:12px">Votre fiche sur le site, une place sur la carte, et des animations qui font venir du monde.</p>
-        <div class="btns" style="margin-top:22px"><a class="btn red" href="#adherer">Adhérer à l'UCAA</a><a class="btn ghost" data-ha href="#" target="_blank" rel="noopener" hidden>Payer ma cotisation en ligne</a></div>
+        <div class="btns" style="margin-top:22px"><a class="btn red" href="./association/#adherer">Adhérer à l'UCAA</a><a class="btn ghost" data-ha href="#" target="_blank" rel="noopener" hidden>Payer ma cotisation en ligne</a></div>
       </div>
     </div>
   </section>
 </div>
 
 <!-- ============ QUI SOMMES-NOUS ============ -->
-<div class="view" id="v-qui">
-  <div class="crumb"><div class="wrap"><a href="#accueil">Accueil</a> › Qui sommes-nous ?</div></div>
-  <section class="pagehead photo" data-photo="qui">
-    <span class="ph-cap">Emplacement photo : les commerçants</span>
-    <div class="wrap"><div class="card-posed tilt-l">
-      <p class="tag">Qui sommes-nous ?</p>
-      <h1 class="h-xl">Ensemble, on fait vivre Arzon</h1>
-      <p class="lead">Poissonniers, boulangers, restaurateurs, loueurs de bateaux, artisans : l'UCAA rassemble ceux qui tiennent les commerces de la commune, toute l'année.</p>
-    </div></div>
-  </section>
-  <section style="padding-top:0">
-    <div class="wrap">
-      <h2 class="h-m">Notre histoire</h2>
-      <div class="timeline">
-        <div><b>[année]</b>Création de l'UCAA. [Texte à fournir par le bureau.]</div>
-        <div><b>[année]</b>Premières animations. [À compléter.]</div>
-        <div><b>[année]</b>[Étape marquante à compléter.]</div>
-        <div><b>2025</b>Nouveau logo de l'union.</div>
-      </div>
-      <h2 class="h-m" style="margin-top:56px">Nos missions</h2>
-      <div class="blocks">
-        <div class="block"><h3 class="h-m">Animer la commune</h3><p>Organiser des fêtes, des marchés et des rendez-vous qui font venir habitants et visiteurs.</p></div>
-        <div class="block"><h3 class="h-m">Faire connaître nos commerces</h3><p>Mettre en avant les adhérents, sur le site, la carte et les réseaux.</p></div>
-        <div class="block"><h3 class="h-m">Parler d'une seule voix</h3><p>Représenter les commerçants auprès de la mairie et des partenaires.</p></div>
-      </div>
-      <h2 class="h-m" style="margin-top:56px">Nos actions à Arzon</h2>
-      <p class="lead" style="margin-top:10px">Lundi Matin du Crouesty, Vendredis des Artisans, Jours Fous, Nocturne, Brocantes, Escale du Père Noël, Foulées Arzonnaises, et la coordination avec des partenaires comme la Brittany Winter School.</p>
-    </div>
-  </section>
-  <section class="band-white" id="adherer-anchor">
-    <div class="wrap">
-      <p class="tag">Pourquoi adhérer ?</p>
-      <h2 class="h-l">Les avantages de l'adhésion</h2>
-      <ul class="why">
-        <li><span class="dot" aria-hidden="true">1</span><span><b>Être vu</b>Votre fiche sur le site, avec logo, coordonnées, réseaux et lien vers votre site.</span></li>
-        <li><span class="dot" aria-hidden="true">2</span><span><b>Participer aux animations</b>Profiter du monde qu'attirent les fêtes de l'UCAA.</span></li>
-        <li><span class="dot" aria-hidden="true">3</span><span><b>Un réseau local</b>Rencontrer les autres commerçants, s'entraider, monter des projets.</span></li>
-        <li><span class="dot" aria-hidden="true">4</span><span><b>Une voix commune</b>Être représenté auprès de la mairie et des partenaires.</span></li>
-      </ul>
-      <div class="btns" style="margin-top:28px"><a class="btn red" id="helloasso" data-ha href="#" target="_blank" rel="noopener" hidden>Payer ma cotisation en ligne</a><a class="btn ghost" href="#contact">Nous contacter pour adhérer</a></div>
-      <p class="ha-note" data-ha hidden><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" style="vertical-align:-3px;margin-right:6px"><rect x="5" y="10" width="14" height="10" rx="2" fill="currentColor"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/></svg>Paiement sécurisé par carte bancaire avec HelloAsso, la plateforme des associations.</p>
-      <p class="lead" data-txt="cotisation" style="margin-top:18px">Cotisation annuelle par chèque à l'ordre de l'UCAA, à envoyer au BP 47, Port du Crouesty, 56640 Arzon.</p>
-    </div>
-  </section>
-  <section class="band-navy" id="contact">
-    <div class="wrap contact">
-      <div>
-        <p class="tag">Contact</p>
-        <h2 class="h-l">Écrire à l'UCAA</h2>
-        <div class="coords">
-          <div><small>Adresse</small><p>BP 47, Port du Crouesty<br>56640 Arzon</p></div>
-          <div><small>Téléphone</small><p data-txt="telephone">06 64 10 63 73</p></div>
-          <div><small>E-mail</small><p data-txt="email">ucaa@wanadoo.fr</p></div>
-        </div>
-      </div>
-      <form class="card" id="form" novalidate>
-        <div class="row2">
-          <div class="field"><label for="f-nom">Votre nom</label><input id="f-nom" autocomplete="name"></div>
-          <div class="field"><label for="f-mail">Votre e-mail</label><input id="f-mail" type="email" autocomplete="email"></div>
-        </div>
-        <div class="field"><label for="f-sujet">Sujet</label><select id="f-sujet"><option>Je veux adhérer</option><option>Une question sur un événement</option><option>Autre chose</option></select></div>
-        <div class="field"><label for="f-msg">Message</label><textarea id="f-msg"></textarea></div>
-        <label class="check" style="font-size:16px;font-weight:500;align-items:flex-start"><input id="f-ok" type="checkbox" required> <span>J'accepte que l'UCAA utilise ces informations pour me répondre. <a href="../mentions-legales.html#confidentialite">Protection des données</a></span></label>
-        <p class="sent" id="f-err" hidden>Cochez la case pour envoyer votre message.</p>
-        <button class="btn red" type="submit">Envoyer le message</button>
-        <p class="sent" id="sent" hidden>Votre messagerie s'ouvre avec le message prêt à partir.</p>
-      </form>
-    </div>
-  </section>
-</div>
+
 
 <!-- ============ ADHÉRENTS ============ -->
-<div class="view" id="v-adherents">
-  <div class="crumb"><div class="wrap"><a href="#accueil">Accueil</a> › Adhérents</div></div>
-  <section class="pagehead">
-    <div class="wrap">
-      <p class="tag">Adhérents</p>
-      <h1 class="h-xl">Nos commerçants et artisans</h1>
-      <p class="lead">Cherchez par nom, par lieu ou par métier. Chaque fiche donne les coordonnées, les réseaux et le site internet.</p>
-    </div>
-  </section>
-  <section style="padding-top:0">
-    <div class="wrap">
-      <div class="tools">
-        <div class="search"><label for="q">Chercher un nom</label><input id="q" type="search" placeholder="Ex. : boulangerie"></div>
-        <div class="filters" id="fz" role="group" aria-label="Filtrer par lieu"><span class="lab">Où ?</span></div>
-        <div class="filters" id="fc" role="group" aria-label="Filtrer par métier"><span class="lab">Quoi ?</span></div>
-      </div>
-      <p class="count" id="count" aria-live="polite"></p>
-      <div class="cards" id="cards"></div>
-      
-    </div>
-  </section>
-</div>
+
 
 <!-- ============ ÉVÉNEMENTS ============ -->
-<div class="view" id="v-evenements">
-  <div class="crumb"><div class="wrap"><a href="#accueil">Accueil</a> › Événements</div></div>
-  <div class="deckscene" id="deckscene" aria-label="Les tickets de l'agenda">
-    <div class="stage">
-      <div class="ag-intro">
-        <p class="tag">Événements</p>
-        <h1 class="h-xl">Toute l'année, <em>Arzon</em> bouge</h1>
-        <p class="lead">Faites défiler : chaque ticket s'envole pour laisser place au suivant.</p>
-        <p class="ag-count" id="agcount">1 / 9<small>tickets</small></p>
-        <a class="btn" href="#liste-agenda">Voir la liste complète</a>
-      </div>
-      <div class="deck" id="deck" aria-hidden="true"></div>
-    </div>
-  </div>
-  <section class="list-head" id="liste-agenda">
-    <div class="wrap">
-      <h2 class="h-l">L'agenda des animations</h2>
-      <p class="lead" style="margin-top:12px">Toutes les animations de l'UCAA, dans l'ordre de l'année. Les événements passés rejoignent la galerie photos.</p>
-    </div>
-  </section>
-  <section style="padding-top:0">
-    <div class="wrap" id="agenda"></div>
-  </section>
-</div>
+
 
 <!-- ============ ESPACE BUREAU ============ -->
-<div class="view" id="v-admin">
-  <div class="crumb"><div class="wrap"><a href="#accueil">Voir le site</a> › Espace bureau</div></div>
-  <section><div class="wrap" id="adminroot"></div></section>
-</div>
+
 
 <!-- ============ GALERIE ============ -->
-<div class="view" id="v-galerie">
-  <div class="crumb"><div class="wrap"><a href="#accueil">Accueil</a> › Galerie photos</div></div>
-  <section class="wallband" aria-label="Galerie photos">
-    <div class="wall" id="wall" aria-hidden="true"></div>
-    <div class="wrap">
-      <div class="card-posed tilt-l">
-        <p class="tag">Galerie photos</p>
-        <h1 class="h-xl">Souvenirs de quai</h1>
-        <p class="lead">Les photos des animations passées, classées par événement et par année. Touchez un album pour l'ouvrir.</p>
-      </div>
-    </div>
-  </section>
-  <section>
-    <div class="wrap">
-      <div class="filters" id="fy" role="group" aria-label="Filtrer par année"><span class="lab">Année</span></div>
-      <div class="albums" id="albums"></div>
-    </div>
-  </section>
-</div>
+
+
+<!-- ============ FICHE D'UN COMMERCE ============ -->
+
+
+<!-- ============ PAGE D'UN ÉVÉNEMENT ============ -->
+
+
+<!-- ============ PAGE INTROUVABLE ============ -->
+
 </main>
 
 <dialog id="dlg" aria-label="Détail"><div class="dlg" id="dlgbody"></div></dialog>
@@ -825,7 +716,7 @@ footer nav{display:flex;flex-direction:column;gap:6px}
       <svg viewBox="70 80 1436 412" role="img" aria-label="UCAA"><path fill="#fff" d="M397.87,289.12c0,68.25-55.53,123.78-123.78,123.78s-123.78-55.53-123.78-123.78V92.48h-72.86v196.64c0,108.43,88.21,196.64,196.64,196.64s196.64-88.21,196.64-196.64V92.48h-72.86v196.64Z"/><path fill="#fff" d="M584.29,289.12c0-68.25,55.53-123.78,123.78-123.78h56.27v-76.07h-62.68c-108.43,0-196.64,88.21-196.64,196.64s88.21,196.64,196.64,196.64h365.9v-69.65h-359.48c-68.25,0-123.78-55.53-123.78-123.78Z"/><path fill="#fff" d="M1498.01,296.23v-12.43c0-108.98-88.66-197.64-197.64-197.64s-197.64,88.66-197.64,197.64v49.87l.2,10.34v138.6h74.43v-71.22h246.48v71.22h74.43v-186.38h-.25ZM1423.84,333.62v5.81h-246.48l-.33-56.05c.23-67.79,55.56-122.94,123.35-122.94s123.12,55.15,123.34,122.94l.13,50.24Z"/><path fill="#E9493F" d="M1066.49,289.27v-56c0-77.93-63.4-141.32-141.32-141.32s-141.32,63.4-141.32,141.32v56h-.22v81.67h68.52v-37.01h146.06v37.01h68.52v-81.67h-.24ZM852.24,233.27c0-40.21,32.72-72.93,72.93-72.93s72.93,32.72,72.93,72.93v32.27h-145.86v-32.27Z"/></svg>
       <p>Union des Commerçants et Artisans d'Arzon<br>BP 47, Port du Crouesty, 56640 Arzon<br><span data-txt="telephone">06 64 10 63 73</span> · <span data-txt="email">ucaa@wanadoo.fr</span></p>
     </div>
-    <div><h3>Rubriques</h3><nav aria-label="Rubriques, pied de page"><a href="#qui">Qui sommes-nous ?</a><a href="#adherents">Adhérents</a><a href="#evenements">Événements</a><a href="#galerie">Galerie photos</a></nav></div>
+    <div><h3>Rubriques</h3><nav aria-label="Rubriques, pied de page"><a href="./association/">Qui sommes-nous ?</a><a href="./adherents/">Adhérents</a><a href="./evenements/">Événements</a><a href="./galerie/">Galerie photos</a></nav></div>
     <div><h3>Informations</h3><nav aria-label="Informations"><a href="../mentions-legales.html#mentions">Mentions légales</a><a href="../mentions-legales.html#confidentialite">Données personnelles</a><a href="../mentions-legales.html#cookies">Cookies</a><a href="#admin">Espace bureau (admin)</a></nav></div>
   </div>
 </footer>
@@ -853,7 +744,7 @@ footer nav{display:flex;flex-direction:column;gap:6px}
 
 <script>
 (() => {
-const $ = (s, r=document) => r.querySelector(s);
+const $ = (s, r=document) => r.querySelector(s) || document.createElement('div');
 const $$ = (s, r=document) => [...r.querySelectorAll(s)];
 const SVGNS = 'http://www.w3.org/2000/svg';
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -881,6 +772,16 @@ const ARTS = [['star','Étoile'],['fishsq','Poisson'],['oyster','Huître'],['mar
 
 /* ——— contenus : exemples, puis ce que le bureau saisit dans l'espace admin ——— */
 const BASE = document.documentElement.dataset.base || '';
+/* adresses : une vraie page par rubrique, par commerce et par événement (générées par build.js) */
+const ROOT = document.documentElement.dataset.root || './';
+const PAGE = document.documentElement.dataset.page || 'accueil';
+const SLUG = document.documentElement.dataset.slug || '';
+const PAGES = window.UCAA_PAGES || {adherents:[], evenements:[]};
+const U = p => ROOT + p + (window.UCAA_INDEX && (p === '' || p.endsWith('/')) ? 'index.html' : '');
+const slugify = s => String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/&/g,' et ').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'') || 'page';
+const withSlugs = (list, key) => { const seen = {}; return list.map(o => { let s = slugify(o.adresse_page || o[key]); if(seen[s]){ seen[s]++; s += '-' + seen[s]; } else seen[s] = 1; return {...o, _slug:s}; }); };
+const ficheURL = m => PAGES.adherents.includes(m.slug) ? U('adherents/' + m.slug + '/') : U('adherents/') + '?fiche=' + encodeURIComponent(m.slug);
+const evURL = e => PAGES.evenements.includes(e.slug) ? U('evenements/' + e.slug + '/') : U('evenements/') + '?evenement=' + encodeURIComponent(e.slug);
 let DB = {posts:[], events:[], members:[], albums:[], site:{}};
 let SITE = {};
 function toast(msg){ const t = document.createElement('div'); t.className='toast'; t.setAttribute('role','status'); t.textContent = msg; document.body.appendChild(t); setTimeout(()=>t.remove(), 2600); }
@@ -896,12 +797,12 @@ async function load(){
   const [a, e, m, al, s] = await Promise.all(['actualites','evenements','adherents','albums','site'].map(getJSON));
   const on = o => o.publie !== false;
   DB.posts = (a.actualites||[]).map((o,i) => ({id:'p'+i, title:o.titre||'', date:o.date ? String(o.date).slice(0,10) : '', text:o.texte||'', img:img(o.photo), pub:on(o)}));
-  DB.events = (e.evenements||[]).map((o,i) => ({id:'e'+i, title:o.titre||'', when:o.quand||'', group:o.rubrique||'', where:o.lieu||'', hours:o.horaires||'', text:o.description||'', art:o.dessin||'star', poster:img(o.affiche), tbc:o.note||'', une:!!o.a_la_une, pub:on(o)}));
+  DB.events = withSlugs((e.evenements||[]).filter(on), 'titre').map((o,i) => ({id:'e'+i, slug:o._slug, title:o.titre||'', when:o.quand||'', group:o.rubrique||'', where:o.lieu||'', hours:o.horaires||'', text:o.description||'', art:o.dessin||'star', poster:img(o.affiche), tbc:o.note||'', une:!!o.a_la_une, pub:on(o)}));
   const defZone = (ZONES.find(z => z.name==='Port du Crouesty') || ZONES[0]).name;
-  DB.members = (m.adherents||[]).map((o,i) => {
+  DB.members = withSlugs((m.adherents||[]).filter(on), 'nom').map((o,i) => {
     let c = CATS.findIndex(x => x[0]===o.categorie); if(c < 0) c = 0;
     const z = ZONES.some(x => x.name===o.quartier) ? o.quartier : defZone;
-    return {id:'m'+i, name:o.nom||'', cat:String(c), zone:z, addr:o.adresse||'', tel:o.telephone||'', mail:o.email||'', site:o.site||'', fb:o.facebook||'', ig:o.instagram||'', hours:o.horaires||'', desc:o.description||'', logo:img(o.logo), pub:on(o)};
+    return {id:'m'+i, slug:o._slug, name:o.nom||'', cat:String(c), zone:z, addr:o.adresse||'', tel:o.telephone||'', mail:o.email||'', site:o.site||'', fb:o.facebook||'', ig:o.instagram||'', hours:o.horaires||'', desc:o.description||'', logo:img(o.logo), pub:on(o)};
   });
   DB.albums = (al.albums||[]).map((o,i) => {
     const ph = (o.photos||[]).map(x => img(typeof x==='string' ? x : (x && x.photo))).filter(Boolean);
@@ -912,7 +813,7 @@ async function load(){
 }
 function renderSite(){
   $$('[data-txt]').forEach(el => { const v = SITE[el.dataset.txt]; if(v) el.textContent = v; });
-  const nx = $('aside.next');
+  const nx = document.querySelector('aside.next');
   if(nx){ const evs = pub('events'); const e = evs.find(x => x.une) || evs[0];
     if(e){ nx.querySelector('h2').textContent = e.title; const ps = nx.querySelectorAll('p');
       if(ps[1]) ps[1].textContent = [e.when, e.where, e.hours].filter(Boolean).join(' · ');
@@ -939,24 +840,30 @@ function albumGrid(a){
 }
 
 /* ——— onglets ——— */
-const VIEWS = ['accueil','qui','adherents','evenements','galerie','admin'];
+const VIEWS = ['accueil','qui','adherents','evenements','galerie','fiche','evenement','404'];
 const mb = $('.menu-btn'), tabs = $('#tabs');
 mb.addEventListener('click', () => { const o = tabs.classList.toggle('open'); mb.setAttribute('aria-expanded', o); });
-let view = 'accueil';
+let view = PAGE;
+/* anciennes adresses de l'aperçu (#adherents…) : on renvoie vers la vraie page */
+const LEGACY = {qui:'association/', adherents:'adherents/', evenements:'evenements/', galerie:'galerie/', adherer:'association/#adherer', contact:'association/#contact'};
+const TABS = {qui:'association/', adherents:'adherents/', fiche:'adherents/', evenements:'evenements/', evenement:'evenements/', galerie:'galerie/'};
 function route(){
-  let h = location.hash.slice(1) || 'accueil', anchor = null;
-  if(h === 'adherer'){ h = 'qui'; anchor = 'adherer-anchor'; }
-  else if(h === 'contact'){ h = 'qui'; anchor = 'contact'; }
-  else if(h === 'carte'){ h = 'accueil'; anchor = 'vol'; }
-  else if(h === 'liste-agenda'){ h = 'evenements'; anchor = 'liste-agenda'; }
-  if(!VIEWS.includes(h)) h = 'accueil';
-  view = h;
-  VIEWS.forEach(v => $('#v-'+v).classList.toggle('on', v===h));
-  tabs.querySelectorAll('a').forEach(a => { if(a.getAttribute('href')==='#'+h) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
+  const h = location.hash.slice(1);
+  if(h === 'admin'){ location.href = BASE + (window.UCAA_ADMIN || 'admin/'); return; }
+  if(PAGE === 'accueil' && LEGACY[h]){ const [p, a] = LEGACY[h].split('#'); location.replace(U(p) + (a ? '#' + a : '')); return; }
+  const q = new URLSearchParams(location.search);
+  view = PAGE;
+  if(view === 'adherents' && q.get('fiche')) view = 'fiche';
+  if(view === 'evenements' && q.get('evenement')) view = 'evenement';
+  if(view === 'fiche') renderFiche(SLUG || q.get('fiche'));
+  if(view === 'evenement') renderEvent(SLUG || q.get('evenement'));
+  if(view === 'adherents'){ if(q.get('lieu')) setFilter('zone', q.get('lieu')); if(q.get('metier')) setFilter('cat', q.get('metier')); }
+  VIEWS.forEach(v => $('#v-'+v).classList.toggle('on', v===view));
+  const tab = TABS[view] ? U(TABS[view]) : null;
+  tabs.querySelectorAll('a').forEach(a => { if(a.getAttribute('href')===tab) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
   tabs.classList.remove('open'); mb.setAttribute('aria-expanded', false);
-  if(h==='admin'){ location.href = BASE + (window.UCAA_ADMIN || 'admin/'); return; }
   requestAnimationFrame(() => {
-    const t = anchor && document.getElementById(anchor); if(t) t.scrollIntoView(); else scrollTo(0,0);
+    const t = h && document.getElementById(h); if(t) t.scrollIntoView();
     reveal(); lastKey = ''; lastM = -1; vp = null; drawAll();
   });
 }
@@ -1086,9 +993,9 @@ function cardHTML(ph){
   if(ph.kind==='travel') return `<p class="tag">En route vers l'escale ${ph.i+1} sur ${NZ}</p><h2 class="vt">${z.name}</h2><p class="hand">continuez à descendre, on arrive</p>`;
   if(ph.kind==='stop'){
     const n = pub('members').filter(m => m.zone===z.name).length;
-    return `<p class="tag">Escale ${ph.i+1} sur ${NZ}</p><h2 class="vt">${z.name}</h2><p>${z.text}</p><p class="hand">↳ ${NOTES[ph.i]}</p><div class="btns"><a class="btn red" href="#adherents" data-zone="${z.name}">Voir les ${n} commerces</a><button class="btn ghost" type="button" data-jump="${ph.i+1}">${ph.i < NZ-1 ? 'Escale suivante ↓' : 'Fin de la visite ↓'}</button></div>`;
+    return `<p class="tag">Escale ${ph.i+1} sur ${NZ}</p><h2 class="vt">${z.name}</h2><p>${z.text}</p><p class="hand">↳ ${NOTES[ph.i]}</p><div class="btns"><a class="btn red" href="${U('adherents/')}?lieu=${encodeURIComponent(z.name)}">Voir les ${n} commerces</a><button class="btn ghost" type="button" data-jump="${ph.i+1}">${ph.i < NZ-1 ? 'Escale suivante ↓' : 'Fin de la visite ↓'}</button></div>`;
   }
-  return `<p class="tag">Fin de la visite</p><h2 class="vt">Vous avez fait le tour d'Arzon</h2><p>Quatre coins de la commune, des ports jusqu'à Tumiac. Retrouvez tous les commerces dans l'onglet Adhérents.</p><div class="btns"><a class="btn red" href="#adherents">Tous les adhérents</a><button class="btn ghost" type="button" data-jump="0">Revoir la visite</button></div>`;
+  return `<p class="tag">Fin de la visite</p><h2 class="vt">Vous avez fait le tour d'Arzon</h2><p>Quatre coins de la commune, des ports jusqu'à Tumiac. Retrouvez tous les commerces dans l'onglet Adhérents.</p><div class="btns"><a class="btn red" href="./adherents/">Tous les adhérents</a><button class="btn ghost" type="button" data-jump="0">Revoir la visite</button></div>`;
 }
 let lastKey = '';
 let vp = null, vRaf = 0;
@@ -1154,7 +1061,7 @@ const METIERS = [
   {big:'Et aussi', cat:-1, art:'fishsq', cls:'p-paper', h:'Et tout le reste', p:"Poissonniers, boulangers, épiciers, chantiers et artisans : les commerces du quotidien font aussi partie de l'union.", hand:'tout près de chez vous', btn:'Tous les adhérents'},
 ];
 const metiers = $('#metiers'), track = $('#track'), mcount = $('#mcount');
-track.innerHTML = METIERS.map(m => `<div class="panel ${m.cls}"><div class="big" aria-hidden="true">${m.big}</div><div class="disc" aria-hidden="true">${icon(m.art)}</div><div class="txt"><p class="tag">${m.cat < 0 ? "Commerces &amp; artisans" : CATS[m.cat][0]}</p><h3>${m.h}</h3><p>${m.p}</p><p class="hand">${m.hand}</p><a class="btn red" href="#adherents" data-cat="${m.cat}">${m.btn}</a></div></div>`).join('');
+track.innerHTML = METIERS.map(m => `<div class="panel ${m.cls}"><div class="big" aria-hidden="true">${m.big}</div><div class="disc" aria-hidden="true">${icon(m.art)}</div><div class="txt"><p class="tag">${m.cat < 0 ? "Commerces &amp; artisans" : CATS[m.cat][0]}</p><h3>${m.h}</h3><p>${m.p}</p><p class="hand">${m.hand}</p><a class="btn red" href="${U('adherents/')}${m.cat < 0 ? '' : '?metier=' + encodeURIComponent(CATS[m.cat][0])}">${m.btn}</a></div></div>`).join('');
 const panels = [...track.children];
 let lastM = -1;
 function drawMetiers(){
@@ -1227,12 +1134,31 @@ const catOf = m => CATS[+m.cat] || CATS[0];
 function renderMembers(){
   const list = pub('members').filter(m => (st.zone==='Tous'||m.zone===st.zone) && (st.cat==='Tous'||catOf(m)[0]===st.cat) && (!st.q || m.name.toLowerCase().includes(st.q) || catOf(m)[0].toLowerCase().includes(st.q)));
   $('#count').textContent = list.length ? `${list.length} adhérent${list.length>1?'s':''}` : '';
-  $('#cards').innerHTML = list.length ? list.map(m => `<article class="mcard">${logoOf(m)}<h3>${esc(m.name)}</h3><p class="pills"><span>${catOf(m)[0]}</span><span>${esc(m.zone)}</span></p><p>${esc(m.addr)}<br>${esc(m.tel)}</p><button class="btn" type="button" data-m="${m.id}">Voir la fiche</button></article>`).join('')
+  $('#cards').innerHTML = list.length ? list.map(m => `<article class="mcard">${logoOf(m)}<h3>${esc(m.name)}</h3><p class="pills"><span>${catOf(m)[0]}</span><span>${esc(m.zone)}</span></p><p>${esc(m.addr)}<br>${esc(m.tel)}</p><a class="btn" href="${ficheURL(m)}">Voir la fiche</a></article>`).join('')
     : `<p class="empty">Aucun adhérent ne correspond. Essayez « Tous ».</p>`;
   reveal();
 }
 
-/* ——— fenêtre (fiche, album) ——— */
+/* ——— page d'un commerce, page d'un événement ——— */
+function renderFiche(slug){
+  const m = DB.members.find(x => x.slug === slug);
+  if(!m){ $('#fiche').innerHTML = `<h1 class="h-l">Cette fiche n'existe plus</h1><p class="lead"><a href="${U('adherents/')}">Voir tous les adhérents</a></p>`; return; }
+  $('#fiche-crumb').textContent = m.name;
+  $('#fiche').innerHTML = `<div class="detail"><div class="detail-id">${logoOf(m)}<div><p class="tag">${esc(catOf(m)[0])} · ${esc(m.zone)}</p><h1 class="h-l">${esc(m.name)}</h1></div></div><div class="detail-body">${memberDL(m)}</div><p style="margin-top:26px"><a class="btn ghost" href="${U('adherents/')}">← Tous les adhérents</a></p></div>`;
+  document.title = m.name + ' · ' + catOf(m)[0] + ' à Arzon · UCAA';
+}
+function renderEvent(slug){
+  const e = DB.events.find(x => x.slug === slug);
+  if(!e){ $('#evenement').innerHTML = `<h1 class="h-l">Cet événement n'est plus à l'agenda</h1><p class="lead"><a href="${U('evenements/')}">Voir toutes les animations</a></p>`; return; }
+  $('#ev-crumb').textContent = e.title;
+  $('#evenement').innerHTML = `<div class="detail ev-detail"><div><p class="tag">${esc(e.when || e.group)}</p><h1 class="h-xl">${esc(e.title)}</h1>
+    <p class="info">${e.where?`<span><b>Lieu :</b> ${esc(e.where)}</span>`:''}${e.hours?`<span><b>Horaires :</b> ${esc(e.hours)}</span>`:''}</p>${e.text?`<p class="lead">${esc(e.text)}</p>`:''}${e.tbc?`<p class="tbc">${esc(e.tbc)}</p>`:''}
+    <p style="margin-top:26px"><a class="btn ghost" href="${U('evenements/')}">← Toutes les animations</a></p></div>
+    ${e.poster ? `<img class="ev-poster" src="${esc(e.poster)}" alt="Affiche : ${esc(e.title)}">` : `<div class="poster ev-poster" aria-hidden="true"><div>${icon(e.art||'star')}<br><span>Affiche à venir</span></div></div>`}</div>`;
+  document.title = e.title + ' · Animations à Arzon · UCAA';
+}
+
+/* ——— fenêtre (album) ——— */
 const dlg = $('#dlg'), dlgbody = $('#dlgbody');
 function openDlg(html){ dlgbody.innerHTML = `<button class="btn ghost close" type="button" id="dclose">Fermer</button>` + html; try{ dlg.showModal(); }catch(e){ dlg.setAttribute('open',''); } $('#dclose').focus(); }
 dlg.addEventListener('click', e => { if(e.target.id==='dclose' || e.target===dlg) dlg.close(); });
@@ -1243,7 +1169,7 @@ function renderAgenda(){
   pub('events').forEach(e => { const g = e.group || 'Dates à venir'; if(!groups.has(g)) groups.set(g, []); groups.get(g).push(e); });
   $('#agenda').innerHTML = [...groups.entries()].map(([m, evs]) => `<div class="month"><h2>${esc(m)}</h2>${evs.map(e => `
     <article class="ev"><div class="date"><b>${esc(e.when)}</b></div>
-      <div class="body"><h3>${esc(e.title)}</h3><p class="info"><span><b>Lieu :</b> ${esc(e.where)}</span><span><b>Horaires :</b> ${esc(e.hours)}</span></p><p>${esc(e.text)}</p>${e.tbc?`<p class="tbc">${esc(e.tbc)}</p>`:''}</div>
+      <div class="body"><h3><a href="${evURL(e)}">${esc(e.title)}</a></h3><p class="info"><span><b>Lieu :</b> ${esc(e.where)}</span><span><b>Horaires :</b> ${esc(e.hours)}</span></p><p>${esc(e.text)}</p>${e.tbc?`<p class="tbc">${esc(e.tbc)}</p>`:''}</div>
       ${e.poster ? `<a class="poster" href="${esc(e.poster)}" target="_blank" rel="noopener" style="padding:0;overflow:hidden"><img src="${esc(e.poster)}" alt="Affiche : ${esc(e.title)}" style="width:100%;height:100%;object-fit:cover"></a>` : `<div class="poster" aria-hidden="true"><div>${icon(e.art||'star')}<br><span>Affiche à venir</span></div></div>`}
     </article>`).join('')}</div>`).join('') || `<p class="lead">Aucun événement publié.</p>`;
   const evs = pub('events'), cls = ['','t-red','t-paper'];
@@ -1290,11 +1216,7 @@ function renderAll(){ renderSite(); renderPhotos(); renderNews(); renderMembers(
 /* ——— clics du site ——— */
 document.addEventListener('click', e => {
   const jb = e.target.closest('[data-jump]'); if(jb){ jump(jb.dataset.jump); return; }
-  const ca = e.target.closest('a[data-cat]'); if(ca){ setFilter('cat', +ca.dataset.cat < 0 ? 'Tous' : CATS[+ca.dataset.cat][0]); setFilter('zone','Tous'); return; }
-  const za = e.target.closest('a[data-zone]'); if(za){ setFilter('zone', za.dataset.zone); setFilter('cat','Tous'); return; }
   const yb = e.target.closest('[data-y]'); if(yb){ yr = yb.dataset.y; renderAlbums(); return; }
-  const mbt = e.target.closest('[data-m]'); if(mbt){ const m = DB.members.find(x => x.id===mbt.dataset.m); if(!m) return;
-    openDlg(`${logoOf(m)}<h2 class="h-l">${esc(m.name)}</h2><p class="pills"><span>${catOf(m)[0]}</span><span>${esc(m.zone)}</span></p>${memberDL(m)}`); return; }
   const al = e.target.closest('[data-album]'); if(al){ const a = DB.albums.find(x => x.id===al.dataset.album); if(!a) return;
     openDlg(`<p class="tag">${esc(a.year)} · ${esc(a.count)} photos</p><h2 class="h-l">${esc(a.title)}</h2>${albumGrid(a)}`); }
 });

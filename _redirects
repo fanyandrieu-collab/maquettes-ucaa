@@ -1,0 +1,141 @@
+# Redirections 301 de l'ancien site ucaarzon.fr vers le nouveau site
+# Audit du 13 déc. 2026. Format Cloudflare Pages : ancienne-adresse  nouvelle-adresse  code
+# Ce fichier est la SOURCE : build.js en fabrique public/_redirects à chaque mise à jour du site.
+#  - Il place en tête une ligne par fiche adhérent ou événement dont le champ « Ancienne page sur ucaarzon.fr » est rempli
+#    (ex. /le_cap_horn.html -> /adherents/le-cap-horn/), qui passe avant la règle générale de ce fichier.
+#  - Si une destination /adherents/... ou /evenements/... n'existe plus, il la remplace par la rubrique (/adherents/, /evenements/).
+# Les adresses en www et en http:// se règlent dans Cloudflare (règle de redirection), pas ici.
+# À FAIRE avant la mise en ligne : tester 3 ou 4 lignes (voir l'audit, partie 6).
+
+# Association
+/presentation-ucaa.html  /association/  301
+/partenaires.html  /association/  301
+/telechargements.html  /association/  301
+/telechargementlibre.html  /association/  301
+/formulaireinscription.html  /association/#adherer  301
+/offres-emploi.html  /association/  301
+/2020-cr-14-5.html  /association/  301
+/2021-cr-12-2.html  /association/  301
+/publications.php  /association/  301
+
+# Divers
+/motdepasse.html  /  301
+/communearzon.html  /  301
+/fibre-arzon.html  /  301
+/info.html  /  301
+/page11.html  /  301
+/erreur-page.html  /  301
+
+# Événement
+/lesanimations.html  /evenements/  301
+/les-marches.html  /evenements/  301
+/lundi-matin-nocturnes.html  /evenements/lundi-matin-du-crouesty/  301
+/lesbrocantes.html  /evenements/brocantes/  301
+/lesjoursfous.html  /evenements/jours-fous/  301
+/reglement_jours_fous.html  /evenements/jours-fous/  301
+/le_mille_sabords.html  /evenements/mille-sabords/  301
+/mille_sabords_navette.html  /evenements/mille-sabords/  301
+/moules_frites.html  /evenements/  301
+/course_des_garcons_cafe.html  /evenements/  301
+/coursecroisiereedhec.html  /evenements/  301
+/carnaval-arzon.html  /evenements/  301
+/festival-de-musique-irlandaise.html  /evenements/  301
+/jazzenarzon.html  /evenements/  301
+/sondage-jazz-en-arzon.html  /evenements/  301
+/les_lumiere_de_noel.html  /evenements/  301
+/marche-de-noel-arzon.html  /evenements/  301
+/page93.html  /evenements/  301
+/page92.html  /evenements/  301
+/matins-gourmands.html  /evenements/  301
+/retro_mobile_tour.html  /evenements/  301
+/americanrhuystour.html  /evenements/  301
+/semainedugolfe.html  /evenements/  301
+/reglementartisans.html  /evenements/  301
+
+# Vidéos
+/lesvideos.html  /galerie/  301
+
+# Liste des commerces
+/lescommercants.html  /adherents/  301
+
+# Fiche commerce
+/a_tout_prix.html  /adherents/  301
+/atelier_de_l4ocean.html  /adherents/  301
+/banana_moon.html  /adherents/  301
+/beneatetchauvel.html  /adherents/  301
+/boucherie_drean.html  /adherents/  301
+/boulagerie_tremolo.html  /adherents/  301
+/brichabitat.html  /adherents/  301
+/cabane_de_manon.html  /adherents/  301
+/cafe_de_rhuys.html  /adherents/  301
+/campingdubilouris.html  /adherents/  301
+/carte-vieux-puits.html  /adherents/  301
+/cave_fromagere.html  /adherents/  301
+/ciala.html  /adherents/  301
+/class_yachting.html  /adherents/  301
+/clepicerie.html  /adherents/  301
+/creperie_de_broceliande.html  /adherents/  301
+/espace_chaussure_arzon.html  /adherents/  301
+/flo.html  /adherents/  301
+/fumage_artisanal_darzon.html  /adherents/  301
+/gallerie_denis_0zouf.html  /adherents/  301
+/happylife.html  /adherents/  301
+/idp.html  /adherents/  301
+/intemporel.html  /adherents/  301
+/intermarche.html  /adherents/  301
+/joa_casino.html  /adherents/  301
+/kanistell.html  /adherents/  301
+/kerners_kayac.html  /adherents/  301
+/l_epi_dor.html  /adherents/  301
+/l_une_pour_l_autre.html  /adherents/  301
+/la_croisette_arzon.html  /adherents/  301
+/la_sirene.html  /adherents/  301
+/la_transat_arzon.html  /adherents/  301
+/lamagiedesarbres.html  /adherents/  301
+/le_cap_horn.html  /adherents/  301
+/le_dressing.html  /adherents/  301
+/le_voilier.html  /adherents/  301
+/legrandlargue.html  /adherents/  301
+/leptitcrabe.html  /adherents/  301
+/les_dessous_de_betty.html  /adherents/  301
+/manege.html  /adherents/  301
+/marine_and_co.html  /adherents/  301
+/melodie_florale.html  /adherents/  301
+/mlle_angel.html  /adherents/  301
+/mousqueton.html  /adherents/  301
+/nautiloc.html  /adherents/  301
+/o_bistrot.html  /adherents/  301
+/orpi_arzon.html  /adherents/  301
+/page122.html  /adherents/  301
+/page74.html  /adherents/  301
+/papa_pique_et_maman_coud.html  /adherents/  301
+/pbo_le_demoiselles.html  /adherents/  301
+/pirate_bay.html  /adherents/  301
+/pralines_deroche_fort_enterre.html  /adherents/  301
+/saint_james_arzon.html  /adherents/  301
+/salon_de_the_chartier.html  /adherents/  301
+/tabacpresse.html  /adherents/  301
+/tbs.html  /adherents/  301
+/velo_cycle_abbis.html  /adherents/  301
+/version_homme.html  /adherents/  301
+/waimea.html  /adherents/  301
+
+# Documents à garder en ligne : rediriger vers la rubrique correspondante
+/wa_files/bulletins-dadetion-2023.pdf  /association/#adherer  301
+/wa_files/bulletin%20dadhesion%20ucaa%202021.pdf  /association/#adherer  301
+/wa_files/bulletin_adhesion_2020.pdf  /association/#adherer  301
+/wa_files/livret%202022.pdf  /evenements/  301
+/wa_files/programme-2022.pdf  /evenements/  301
+/wa_files/programme%201000%20sabords.pdf  /evenements/mille-sabords/  301
+/wa_files/inscription%20bws.pdf  /evenements/  301
+/wa_files/marche%20du%20livre%20contrat%20de%20participation%202017.pdf  /evenements/  301
+/wa_files/registre%20mache%20du%20livre.pdf  /evenements/  301
+/wa_files/demande%20de%20structures%20commercants.pdf  /evenements/  301
+
+# Tous les autres documents et albums photos (règles « joker »)
+/wa_files/*  /association/  301
+/wa_p_albums/*  /galerie/  301
+/wa_images/*  /  301
+
+# Site E Majuscule hébergé dans un sous-dossier : décision à prendre avec l'UCAA
+# /www/emaj/*  https://ADRESSE-DU-SITE-E-MAJUSCULE/:splat  301

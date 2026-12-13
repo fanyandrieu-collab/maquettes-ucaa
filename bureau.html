@@ -3,7 +3,6 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
 <title>Espace bureau · UCAA</title>
 <meta name="claude:search" content="Espace d'administration de démonstration d'un site d'association de commerçants : le bureau ajoute, modifie et supprime fiches adhérents, événements, actualités, albums photos et coordonnées, puis voit le résultat sur le site. Interface sobre bleu marine et rouge, formulaires simples.">
 <link rel="stylesheet" href="fonts/outfit.css">
@@ -90,13 +89,13 @@ const S = {
     {k:'nom', l:"Nom de l'établissement", req:1}, {k:'categorie', l:'Métier', t:'select', opts:CATS}, {k:'quartier', l:'Lieu', t:'select', opts:ZONES},
     {k:'logo', l:'Logo', t:'image'}, {k:'adresse', l:'Adresse'}, {k:'telephone', l:'Téléphone'}, {k:'email', l:'E-mail'}, {k:'horaires', l:'Horaires'},
     {k:'site', l:'Site internet', h:'Commence par https://'}, {k:'facebook', l:'Page Facebook'}, {k:'instagram', l:'Compte Instagram'},
-    {k:'description', l:'Présentation', t:'text'}, {k:'publie', l:'Afficher sur le site', t:'bool'}]},
+    {k:'description', l:'Présentation', t:'text'}, {k:'adresse_page', l:'Adresse de la page (facultatif, sinon fabriquée à partir du nom)'}, {k:'ancienne_adresse', l:'Ancienne page sur ucaarzon.fr (facultatif, ex. /le_cap_horn.html)'}, {k:'publie', l:'Afficher sur le site', t:'bool'}]},
   evenements: {label:'Événements', one:'Nouvel événement', title:o => o.titre, sub:o => [o.date && new Date(o.date+'T12:00').toLocaleDateString('fr-FR'), o.quand, o.lieu].filter(Boolean).join(' · '), img:o => o.affiche, fields:[
     {k:'titre', l:"Nom de l'événement", req:1}, {k:'date', l:'Date (facultatif)', t:'date', h:"Avec une date, l'événement est classé dans l'agenda et disparaît une fois passé."},
     {k:'quand', l:'Quand ? (texte affiché)', h:'Ex. : Samedi 19 décembre, Les lundis…'}, {k:'rubrique', l:"Rubrique de l'agenda (version survol)", h:'Ex. : Décembre, En saison'},
     {k:'lieu', l:'Lieu'}, {k:'horaires', l:'Horaires'}, {k:'description', l:'Courte description', t:'text'}, {k:'affiche', l:'Affiche', t:'image'},
     {k:'dessin', l:'Dessin du ticket (version survol)', t:'select', opts:ARTS}, {k:'note', l:'Petite note', h:'Ex. : date à confirmer'},
-    {k:'a_la_une', l:"Prochain événement (encart de l'accueil)", t:'bool'}, {k:'publie', l:'Afficher sur le site', t:'bool'}]},
+    {k:'a_la_une', l:"Prochain événement (encart de l'accueil)", t:'bool'}, {k:'adresse_page', l:'Adresse de la page (facultatif, sinon fabriquée à partir du nom)'}, {k:'ancienne_adresse', l:'Ancienne page sur ucaarzon.fr (facultatif, ex. /lesbrocantes.html)'}, {k:'publie', l:'Afficher sur le site', t:'bool'}]},
   actualites: {label:'Actualités', one:'Nouvelle actualité', title:o => o.titre, sub:o => o.date ? new Date(o.date+'T12:00').toLocaleDateString('fr-FR') : '', img:o => o.photo, fields:[
     {k:'titre', l:'Titre', req:1}, {k:'date', l:'Date', t:'date'}, {k:'texte', l:'Texte', t:'text'}, {k:'photo', l:'Photo', t:'image'}, {k:'publie', l:'Afficher sur le site', t:'bool'}]},
   albums: {label:'Galerie photos', one:'Nouvel album', title:o => o.titre, sub:o => `${o.annee || ''} · ${(o.photos||[]).length} photo(s)`, img:o => o.couverture || (o.photos||[])[0], fields:[
