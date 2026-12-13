@@ -86,6 +86,15 @@ nav.main a:hover,nav.main a[aria-current=page]{border-color:var(--red);color:var
 .nextev{position:absolute;left:-14px;bottom:-34px;background:#fff;color:var(--navy);text-decoration:none;border-radius:20px;padding:16px 20px;display:flex;flex-direction:column;gap:2px;box-shadow:0 20px 40px -18px rgba(0,0,0,.5);max-width:270px}
 .nextev b{font-size:20px;line-height:1.2}
 .nextev small{font-size:15px;color:var(--muted)}
+.hero-photo{min-height:min(88vh,760px);align-items:flex-end;background:#1b2350}
+.hero-bg{position:absolute;inset:0;z-index:0}
+.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:60% 45%}
+.hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(27,35,80,.88) 0%,rgba(27,35,80,.6) 42%,rgba(27,35,80,.08) 75%),linear-gradient(0deg,rgba(27,35,80,.55) 0%,rgba(27,35,80,0) 40%)}
+.hero-photo .txt{max-width:620px}
+.hero-photo .pic{display:flex;justify-content:flex-end;align-self:flex-end}
+.hero-photo .nextev{position:relative;left:auto;bottom:auto}
+.hero .credit{position:absolute;right:16px;top:12px;z-index:2;margin:0;font-size:11px;color:rgba(255,255,255,.8);text-shadow:0 1px 2px rgba(0,0,0,.6)}
+@media (max-width:700px){.hero-photo{min-height:auto;padding-top:270px;background:var(--navy)}.hero-bg{bottom:auto;height:320px}.hero-bg img{object-position:55% 50%}.hero-bg::after{background:linear-gradient(180deg,rgba(39,49,107,0) 55%,var(--navy) 100%)}.hero-photo .kick{font-size:13px}.hero-photo .pic{justify-content:stretch;width:100%}.hero-photo .nextev{max-width:none;width:100%}}
 .wave{position:absolute;left:0;bottom:-1px;width:100%;height:64px;z-index:1}
 .wave2{position:absolute;left:0;bottom:0;width:100%;height:90px;z-index:1}
 @media (max-width:600px){.nextev{left:12px;right:12px;max-width:none}}
@@ -207,7 +216,9 @@ footer a{color:#fff}footer a:hover{color:#fff;opacity:.8}
 <main>
 <!-- ACCUEIL -->
 <div class="view" id="v-accueil">
-  <section class="hero">
+  <section class="hero hero-photo">
+    <div class="hero-bg" data-bg="photo_accueil"><img src="images/arzon-accueil.jpg" alt="La côte d'Arzon à l'entrée du golfe du Morbihan, un voilier au large"></div>
+    <p class="credit" data-credit>Photo : Stéphane Batigne, CC BY-SA 3.0, Wikimedia Commons</p>
     <div class="txt">
       <p class="kick">Port du Crouesty · Port-Navalo · Arzon bourg</p>
       <h1 class="h1">Le commerce d'Arzon a le vent en poupe.</h1>
@@ -215,7 +226,6 @@ footer a{color:#fff}footer a:hover{color:#fff;opacity:.8}
       <div class="btns"><a class="btn b-white" href="#evenements">Voir les animations</a><a class="btn b-wline" href="#adherents">Trouver un commerce</a></div>
     </div>
     <div class="pic">
-      <div class="frame" data-photo="photo_accueil">Photo à venir : le Port du Crouesty un jour d'animation</div>
       <a class="nextev" id="nextev" href="#evenements" hidden><span class="when">Prochaine animation</span><b></b><small></small></a>
     </div>
     <svg class="wave2" aria-hidden="true" viewBox="0 0 1200 120" preserveAspectRatio="none"><path fill="#3d477d" d="M0 50 Q150 0 300 50 T600 50 T900 50 T1200 50 V120 H0Z"/></svg>
@@ -431,6 +441,7 @@ function renderSite(){
   $$('[data-txt]').forEach(el => { const v = S[el.dataset.txt]; if(v) el.textContent = v; });
   if(S.telephone) $$('[data-tel]').forEach(a => a.href = 'tel:' + S.telephone.replace(/[^\d+]/g,''));
   if(S.email) $$('[data-mail]').forEach(a => a.href = 'mailto:' + S.email);
+  $$('[data-bg]').forEach(el => { const v = img(S[el.dataset.bg]); if(v){ el.querySelector('img').src = v; const c = $('[data-credit]'); if(c) c.hidden = true; } });
   $$('[data-photo]').forEach(el => { const v = img(S[el.dataset.photo]); if(v){ el.classList.add('has'); el.innerHTML = `<img src="${esc(v)}" alt="">`; } });
   $$('[data-ha]').forEach(el => { el.hidden = !S.helloasso; if(S.helloasso && el.tagName === 'A') el.href = S.helloasso; });
   let closed = false; try{ closed = sessionStorage.getItem('ucaa-banner') === (S.bandeau||''); }catch(e){}
