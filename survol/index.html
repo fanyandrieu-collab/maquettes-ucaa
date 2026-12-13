@@ -15,7 +15,8 @@
 :root{
   --navy:#27316B; --navy-2:#3D477D; --navy-deep:#1B2350;
   --red:#E9493F; --red-ink:#B5302A; --red-btn:#C8303F;
-  --paper:#FBF9F5; --paper-2:#F8F5EE; --white:#FFFDF8; --muted:#4A5280;
+  --paper:#FBF9F5; --paper-2:#F8F5EE;
+  --sable:url("../images/sable.jpg") 0 0/1024px auto repeat; --white:#FFFDF8; --muted:#4A5280;
   --f-display:"Anton","Bebas Neue",Impact,"Arial Narrow",sans-serif;
   --f-cond:"Barlow Condensed","Arial Narrow",sans-serif;
   --f-body:"Barlow",system-ui,sans-serif;
@@ -25,7 +26,7 @@
   color-scheme:light;
 }
 *{box-sizing:border-box}
-body{background:var(--paper);color:var(--navy);font-family:var(--f-body);font-size:19px;line-height:1.55;overflow-x:hidden}
+body{background:var(--sable),var(--paper);color:var(--navy);font-family:var(--f-body);font-size:19px;line-height:1.55;overflow-x:hidden}
 h1,h2,h3,p{margin:0}
 a{color:inherit;text-underline-offset:3px}
 button{font:inherit;color:inherit}
@@ -104,7 +105,7 @@ section{padding-block:72px;scroll-margin-top:84px}
 
 /* ——— survol d'Arzon : hublot puis visite en 4 escales ——— */
 .vol{position:relative;height:620vh;padding:0;background:transparent}
-.vol .stage{position:sticky;top:81px;height:calc(100vh - 81px);height:calc(100svh - 81px);overflow:hidden;background:var(--paper)}
+.vol .stage{position:sticky;top:81px;height:calc(100vh - 81px);height:calc(100svh - 81px);overflow:hidden;background:var(--sable),var(--paper)}
 .mapwrap{position:absolute;inset:0;perspective:1100px;perspective-origin:50% 30%;clip-path:circle(var(--hole,30vmin) at 50% var(--cy,50%));background:var(--navy)}
 .cam{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d}
 .plane{position:absolute;left:0;top:0;width:1000px;height:800px;transform-style:preserve-3d}
@@ -199,7 +200,7 @@ section{padding-block:72px;scroll-margin-top:84px}
 .panel p{font-size:20px}
 .panel .hand{font-size:28px;margin-top:12px;rotate:-2deg}
 .panel .btn{margin-top:20px}
-.p-paper{background:var(--paper);color:var(--navy);--ink:var(--navy)}
+.p-paper{background:var(--sable),var(--paper);color:var(--navy);--ink:var(--navy)}
 .p-navy{background:var(--navy);color:var(--white);--ink:var(--white)}
 .p-red{background:var(--red);color:#141A40;--ink:#141A40}
 .p-paper .disc{background:var(--navy)}
@@ -282,6 +283,7 @@ form.card{background:var(--paper);color:var(--navy);padding:28px;box-shadow:10px
 .chip{min-height:48px;padding:6px 18px;border-radius:999px;border:2px solid var(--navy);background:var(--white);font-family:var(--f-cond);font-weight:600;font-size:19px;cursor:pointer}
 .chip:hover{background:var(--paper)}
 .chip[aria-pressed="true"]{background:var(--navy);color:var(--white)}
+
 .count{font-family:var(--f-cond);font-weight:700;font-size:20px;text-transform:uppercase;margin-top:26px}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:22px;margin-top:16px}
 .mcard{background:var(--white);border:3px solid var(--navy);padding:22px;display:flex;flex-direction:column;gap:10px;min-width:0}
@@ -492,6 +494,54 @@ footer nav{display:flex;flex-direction:column;gap:6px}
   .tile{transition:none}
   .vhero .scrollme svg,.vcard,.vsteps{animation:none;transition:none}
 }
+/* mobile : un dessin plus fin et plus léger */
+@media (max-width:699px){
+  body{font-size:17px}
+  .lead{font-size:18px}
+  .btn{min-height:46px;padding:9px 20px;font-size:17px}
+  .menu-btn{min-height:44px;font-size:17px;padding:0 18px}
+  nav.tabs a{font-size:20px;min-height:50px}
+  .next,.tile,.block,.tools,.mcard,.album,.post,.ev,dialog,.adm-form,.adm-login{border-width:2px}
+  .next{box-shadow:6px 6px 0 var(--red)}
+  form.card{box-shadow:6px 6px 0 var(--red);padding:20px}
+  .tools{padding:16px;gap:12px}
+  .search label,.filters .lab{font-size:14px;letter-spacing:.08em}
+  .search input{font-size:17px;min-height:46px;padding:8px 12px;border-width:1.5px}
+  .filters{gap:6px}
+  .filters .lab{flex-basis:100%;min-width:0;margin-top:6px}
+  .chip{min-height:38px;padding:3px 14px;font-size:16px;border-width:1.5px}
+  .mcard{padding:18px}
+  .mcard h3{font-size:22px}
+  .mcard .btn{min-height:42px;font-size:16px;padding:6px 16px}
+  .h-l{font-size:clamp(34px,10vw,48px)}
+  .field input,.field select,.field textarea{font-size:17px;border-width:1.5px}  section{padding-block:40px}
+  .pagehead{padding-block:30px 18px}
+  .cards{gap:12px}
+  .mcard{display:grid;grid-template-columns:56px minmax(0,1fr);column-gap:14px;row-gap:6px;padding:14px;align-items:start}
+  .mcard .logo-ph{width:56px;height:56px;grid-row:span 3}
+  .mcard .logo-ph svg{width:40px;height:40px}
+  .mcard h3{font-size:20px}
+  .mcard p{font-size:15px;line-height:1.45}
+  .pills{font-size:13px;gap:4px}
+  .pills span{padding:1px 9px;border-width:1.5px}
+  .mcard .btn{grid-column:2;justify-self:start;min-height:38px;font-size:15px;padding:4px 16px}
+  .tiles{gap:12px;margin-top:20px}
+  .tile{display:grid;grid-template-columns:52px minmax(0,1fr);column-gap:14px;row-gap:4px;padding:16px;align-items:start}
+  .tile .disc{width:52px;height:52px;grid-row:span 3}
+  .tile .disc svg{width:38px;height:38px}
+  .tile h3{font-size:21px}
+  .tile p{font-size:15px;line-height:1.45}
+  .tile .go{font-size:15px}
+  .blocks{gap:12px}
+  .block{padding:16px}
+  .block p{font-size:16px}
+}
+.suivez{padding-block:56px;border-top:3px solid var(--navy)}
+.suivez-in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px 32px}
+.soc-btns{display:flex;flex-wrap:wrap;gap:12px}
+.soc{display:inline-flex;align-items:center;gap:10px;background:var(--navy);color:var(--white);text-decoration:none;font-family:var(--f-cond);font-weight:700;font-size:20px;text-transform:uppercase;letter-spacing:.04em;padding:10px 22px 10px 12px;border-radius:999px;--soc-bg:#27316B}
+.soc:hover{background:var(--red-btn);--soc-bg:#C8303F}
+@media (max-width:699px){.suivez{padding-block:32px;border-top-width:2px}.soc{flex:1;justify-content:center;font-size:17px}}
 </style>
 
 <style>.pv-bar{position:fixed;right:16px;bottom:16px;z-index:99;display:flex;flex-direction:column;align-items:flex-end;gap:8px}.pv-bar a{font:600 15px Outfit,'Barlow Condensed',sans-serif;padding:10px 18px;border-radius:999px;text-decoration:none;box-shadow:0 8px 20px rgba(0,0,0,.25);white-space:nowrap}.pv-bar .pv-b{background:#fff;color:#27316b;border:2px solid #27316b}.pv-bar .pv-o{color:#fff;background:#27316B}.pv-bar .pv-s{display:none}@media (max-width:699px){.pv-bar{left:10px;right:10px;bottom:10px;flex-direction:row;justify-content:space-between;gap:8px}.pv-bar a{font-size:13px;padding:8px 12px;flex:1;text-align:center}.pv-bar .pv-l{display:none}.pv-bar .pv-s{display:inline}.vhero{padding-bottom:64px!important}.vcard{bottom:62px!important}}</style><div class="pv-bar"><a class="pv-b" href="../bureau.html">Espace bureau (démo)</a><a class="pv-o" href="../index.html"><span class="pv-l">Aperçu : voir la version institutionnelle</span><span class="pv-s">Version institutionnelle</span> →</a></div>
@@ -761,6 +811,12 @@ footer nav{display:flex;flex-direction:column;gap:6px}
 
 <dialog id="dlg" aria-label="Détail"><div class="dlg" id="dlgbody"></div></dialog>
 
+<section class="suivez" data-soc-band hidden>
+  <div class="wrap suivez-in">
+    <div><p class="tag">Restons en contact</p><h2 class="h-l">Suivez-nous</h2><p class="hand">les animations, les nouveautés, les photos</p></div>
+    <div class="soc-btns"><a class="soc" data-soc="facebook" href="#" target="_blank" rel="noopener" hidden><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="currentColor"/><path d="M13.4 19.5v-6.2h2.1l.3-2.4h-2.4V9.4c0-.7.2-1.2 1.2-1.2h1.3V6.1c-.2 0-1-.1-1.9-.1-1.9 0-3.2 1.2-3.2 3.3v1.7H8.7v2.4h2.1v6.2z" fill="var(--soc-bg,#27316b)"/></svg><span>Facebook</span></a><a class="soc" data-soc="instagram" href="#" target="_blank" rel="noopener" hidden><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="6" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="12" r="4.3" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="17.4" cy="6.6" r="1.4" fill="currentColor"/></svg><span>Instagram</span></a></div>
+  </div>
+</section>
 <footer>
   <div class="wrap">
     <div>
@@ -768,7 +824,7 @@ footer nav{display:flex;flex-direction:column;gap:6px}
       <p>Union des Commerçants et Artisans d'Arzon<br>BP 47, Port du Crouesty, 56640 Arzon<br><span data-txt="telephone">06 64 10 63 73</span> · <span data-txt="email">ucaa@wanadoo.fr</span></p>
     </div>
     <div><h3>Rubriques</h3><nav aria-label="Rubriques, pied de page"><a href="#qui">Qui sommes-nous ?</a><a href="#adherents">Adhérents</a><a href="#evenements">Événements</a><a href="#galerie">Galerie photos</a></nav></div>
-    <div><h3>Informations</h3><nav aria-label="Informations"><a href="https://www.facebook.com/ucaarzon">Facebook UCA Arzon</a><a href="../mentions-legales.html#mentions">Mentions légales</a><a href="../mentions-legales.html#confidentialite">Données personnelles</a><a href="../mentions-legales.html#cookies">Cookies</a><a href="#admin">Espace bureau (admin)</a></nav></div>
+    <div><h3>Informations</h3><nav aria-label="Informations"><a href="../mentions-legales.html#mentions">Mentions légales</a><a href="../mentions-legales.html#confidentialite">Données personnelles</a><a href="../mentions-legales.html#cookies">Cookies</a><a href="#admin">Espace bureau (admin)</a></nav></div>
   </div>
 </footer>
 
@@ -859,7 +915,8 @@ function renderSite(){
     if(e){ nx.querySelector('h2').textContent = e.title; const ps = nx.querySelectorAll('p');
       if(ps[1]) ps[1].textContent = [e.when, e.where, e.hours].filter(Boolean).join(' · ');
       if(ps[2]) ps[2].textContent = e.tbc || e.text; } }
-  $$('[data-ha]').forEach(el => { el.hidden = !SITE.helloasso; if(SITE.helloasso && el.tagName === 'A') el.href = SITE.helloasso; });
+  $$('[data-soc]').forEach(el => { const v = (SITE||{})[el.dataset.soc]; el.hidden = !v; if(v) el.href = v; });
+  $$('[data-soc-band]').forEach(b => { b.hidden = !['facebook','instagram'].some(k => (SITE||{})[k]); }); $$('[data-ha]').forEach(el => { el.hidden = !SITE.helloasso; if(SITE.helloasso && el.tagName === 'A') el.href = SITE.helloasso; });
 }
 const logoOf = m => m.logo ? `<div class="logo-ph" style="background:#fff;border:2px solid var(--navy);overflow:hidden"><img src="${esc(m.logo)}" alt="" style="width:100%;height:100%;object-fit:contain"></div>` : `<div aria-hidden="true" class="logo-ph">${icon(catOf(m)[1])}</div>`;
 const extLink = (u, t) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t || u.replace(/^https?:\/\/(www\.)?/,'').replace(/\/$/,''))}</a>`;

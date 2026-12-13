@@ -192,6 +192,13 @@ footer a{color:#fff}footer a:hover{color:#fff;opacity:.8}
 .view{display:none}.view.on{display:block}
 @media (prefers-reduced-motion:no-preference){.view.on{animation:fade .3s ease-out}@keyframes fade{from{opacity:0}}}
 .fee .ha-note,.ha-note{flex:0 0 100%;width:100%;max-width:none;font-size:14px;color:#5a6188;margin:-4px 0 0}
+.suivez{padding:0 5% 56px}
+.suivez-in{background:var(--grey,#f1f2f7);border-radius:28px;padding:clamp(24px,4vw,44px);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px 32px}
+.suivez-in p{color:var(--muted);margin:6px 0 0;max-width:34em}
+.soc-btns{display:flex;flex-wrap:wrap;gap:12px}
+.soc{display:inline-flex;align-items:center;gap:10px;background:var(--navy);color:#fff;text-decoration:none;font-weight:600;padding:12px 22px 12px 14px;border-radius:999px;--soc-bg:#27316b}
+.soc:hover{background:var(--red);--soc-bg:#d9384b}
+@media (max-width:600px){.suivez{padding:0 16px 36px}.soc{flex:1;justify-content:center}}
 </style>
 </head>
 <body>
@@ -383,13 +390,19 @@ footer a{color:#fff}footer a:hover{color:#fff;opacity:.8}
   <p id="lcap"></p>
 </div></dialog>
 
+<section class="suivez" data-soc-band hidden>
+  <div class="suivez-in">
+    <div><h2 class="h2">Suivez-nous</h2><p>Les animations, les nouveautés des commerçants et les photos de la presqu'île, toute l'année.</p></div>
+    <div class="soc-btns"><a class="soc" data-soc="facebook" href="#" target="_blank" rel="noopener" hidden><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="currentColor"/><path d="M13.4 19.5v-6.2h2.1l.3-2.4h-2.4V9.4c0-.7.2-1.2 1.2-1.2h1.3V6.1c-.2 0-1-.1-1.9-.1-1.9 0-3.2 1.2-3.2 3.3v1.7H8.7v2.4h2.1v6.2z" fill="var(--soc-bg,#27316b)"/></svg><span>Facebook</span></a><a class="soc" data-soc="instagram" href="#" target="_blank" rel="noopener" hidden><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="6" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="12" r="4.3" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="17.4" cy="6.6" r="1.4" fill="currentColor"/></svg><span>Instagram</span></a></div>
+  </div>
+</section>
 <footer>
   <div class="fcols">
     <div><svg viewBox="70 80 1436 412" role="img" aria-label="Logo UCAA, version blanche"><path fill="#fff" d="M397.87,289.12c0,68.25-55.53,123.78-123.78,123.78s-123.78-55.53-123.78-123.78V92.48h-72.86v196.64c0,108.43,88.21,196.64,196.64,196.64s196.64-88.21,196.64-196.64V92.48h-72.86v196.64Z"></path><path fill="#fff" d="M584.29,289.12c0-68.25,55.53-123.78,123.78-123.78h56.27v-76.07h-62.68c-108.43,0-196.64,88.21-196.64,196.64s88.21,196.64,196.64,196.64h365.9v-69.65h-359.48c-68.25,0-123.78-55.53-123.78-123.78Z"></path><path fill="#fff" d="M1498.01,296.23v-12.43c0-108.98-88.66-197.64-197.64-197.64s-197.64,88.66-197.64,197.64v49.87l.2,10.34v138.6h74.43v-71.22h246.48v71.22h74.43v-186.38h-.25ZM1423.84,333.62v5.81h-246.48l-.33-56.05c.23-67.79,55.56-122.94,123.35-122.94s123.12,55.15,123.34,122.94l.13,50.24Z"></path><path fill="#fff" d="M1066.49,289.27v-56c0-77.93-63.4-141.32-141.32-141.32s-141.32,63.4-141.32,141.32v56h-.22v81.67h68.52v-37.01h146.06v37.01h68.52v-81.67h-.24ZM852.24,233.27c0-40.21,32.72-72.93,72.93-72.93s72.93,32.72,72.93,72.93v32.27h-145.86v-32.27Z"></path></svg><p>Les commerçants et artisans d'Arzon, du Port du Crouesty et de Port-Navalo.</p></div>
     <div><h2>Nous contacter</h2><a href="tel:+33664106373" data-txt="telephone" data-tel>06 64 10 63 73</a><a href="mailto:ucaa@wanadoo.fr" data-txt="email" data-mail>ucaa@wanadoo.fr</a><p>BP 47, Port du Crouesty, 56640 Arzon</p></div>
     <div><h2>Le site</h2><a href="#qui">Qui sommes-nous ?</a><a href="#adherents">Adhérents</a><a href="#evenements">Événements</a><a href="#galerie">Galerie photos</a></div>
   </div>
-  <div class="legal"><span>© UCAA, Union des Commerçants et Artisans d'Arzon</span><a href="https://www.facebook.com/ucaarzon" target="_blank" rel="noopener">Facebook</a><a href="mentions-legales.html#mentions">Mentions légales</a><a href="mentions-legales.html#confidentialite">Données personnelles</a><a href="mentions-legales.html#cookies">Cookies</a><a href="#admin">Espace bureau</a></div>
+  <div class="legal"><span>© UCAA, Union des Commerçants et Artisans d'Arzon</span><a href="mentions-legales.html#mentions">Mentions légales</a><a href="mentions-legales.html#confidentialite">Données personnelles</a><a href="mentions-legales.html#cookies">Cookies</a><a href="#admin">Espace bureau</a></div>
 </footer>
 
 <script>
@@ -443,6 +456,8 @@ function renderSite(){
   if(S.email) $$('[data-mail]').forEach(a => a.href = 'mailto:' + S.email);
   $$('[data-bg]').forEach(el => { const v = img(S[el.dataset.bg]); if(v){ el.querySelector('img').src = v; const c = $('[data-credit]'); if(c) c.hidden = true; } });
   $$('[data-photo]').forEach(el => { const v = img(S[el.dataset.photo]); if(v){ el.classList.add('has'); el.innerHTML = `<img src="${esc(v)}" alt="">`; } });
+  $$('[data-soc]').forEach(el => { const v = (S||{})[el.dataset.soc]; el.hidden = !v; if(v) el.href = v; });
+  $$('[data-soc-band]').forEach(b => { b.hidden = !['facebook','instagram'].some(k => (S||{})[k]); });
   $$('[data-ha]').forEach(el => { el.hidden = !S.helloasso; if(S.helloasso && el.tagName === 'A') el.href = S.helloasso; });
   let closed = false; try{ closed = sessionStorage.getItem('ucaa-banner') === (S.bandeau||''); }catch(e){}
   $('#banner').hidden = !S.bandeau || closed; $('#bannertxt').textContent = S.bandeau || '';
