@@ -58,7 +58,7 @@ button.card{padding:0;text-align:left}
 /* bandeau d'information + en-tête */
 .banner{background:var(--navy);color:#fff;display:flex;gap:12px;align-items:center;justify-content:center;padding:6px 5%;font-size:15px;font-weight:500}
 .banner button{flex:none;width:44px;height:44px;border:0;background:none;color:#fff;font-size:22px}
-header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.97);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 28px;padding:12px 5%;border-bottom:1px solid var(--line)}
+header{position:sticky;top:0;z-index:20;background:#fff;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 28px;padding:12px 5%;border-bottom:1px solid var(--line)}
 .brand{display:flex;align-items:center;gap:14px;text-decoration:none}
 .brand svg{height:42px;width:auto}
 .brand span{font-size:11px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;line-height:1.35}
@@ -199,6 +199,8 @@ footer a{color:#fff}footer a:hover{color:#fff;opacity:.8}
 .soc{display:inline-flex;align-items:center;gap:10px;background:var(--navy);color:#fff;text-decoration:none;font-weight:600;padding:12px 22px 12px 14px;border-radius:999px;--soc-bg:#27316b}
 .soc:hover{background:var(--red);--soc-bg:#d9384b}
 @media (max-width:600px){.suivez{padding:0 16px 36px}.soc{flex:1;justify-content:center}}
+
+@media (max-width:600px){header{padding:14px 24px;column-gap:12px}}
 </style>
 </head>
 <body>
